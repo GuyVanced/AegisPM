@@ -1,0 +1,41 @@
+{
+	admin off
+	auto_https disable_redirects
+	default_sni 127.0.0.1
+}
+
+https://127.0.0.1, https://localhost, https://{$APP_DOMAIN:pm.office.local} {
+	tls internal
+
+	request_body {
+		max_size 26MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Block Prometheus /metrics on external/LAN proxy
+	@metrics path /metrics
+	handle @metrics {
+		respond 403
+	}
+
+	@api path /api/* /healthz /readyz /openapi.json
+	handle @api {
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+}

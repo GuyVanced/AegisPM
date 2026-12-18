@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Block forbidden secret files from ever being staged
+FORBIDDEN_STAGED=$(git diff --cached --name-only -- '.env.secrets' '.env.deploy' '.env.slack.incoming' '*.key' 'infra/certs/ca.key' || true)
+if [[ -n "$FORBIDDEN_STAGED" ]]; then
+  echo "PRE-COMMIT ERROR: Forbidden secret file staged: $FORBIDDEN_STAGED" >&2
+  exit 1
+fi
+
+# Enforce LF line endings on blueprints, scripts, and hooks
+STAGED_TEXT=$(git diff --cached --name-only --diff-filter=ACM -- 'docs/blueprint/*' 'scripts/*' '.githooks/*' || true)
+if [[ -n "$STAGED_TEXT" ]]; then
+  python3 -c '
+import pathlib, sys
+for f in sys.argv[1:]:
+    p = pathlib.Path(f)
+    if p.is_file() and b"\r" in p.read_bytes():
+        print(f"PRE-COMMIT ERROR: CRLF detected in {f}", file=sys.stderr)
+        sys.exit(1)
+' $STAGED_TEXT
+fi
+
+if command -v uv >/dev/null 2>&1 && [[ -d apps/api/.venv ]]; then
+  uv run --directory apps/api ruff check src tests
+fi

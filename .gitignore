@@ -1,0 +1,38 @@
+# Secrets and local environment overrides (NEVER commit)
+.env
+.env.local
+.env.secrets
+.env.deploy
+.env.prod
+.env.slack.incoming
+*.key
+*.pem
+infra/certs/ca.key
+infra/certs/*.crt
+
+# Local caches & staging
+.cache/
+imports/staging/
+artifacts/*
+!artifacts/gates/
+dist/
+*.tar.gz
+*.age
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Web / Playwright
+node_modules/
+apps/web/dist/
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+.doctor_probe

@@ -1,0 +1,36 @@
+AegisPM Milestone 0 Verification Proof
+Generated: 2026-12-18T11:25:11Z
+
+1. Preflight Doctor (pwsh -NoProfile -File .\scripts\doctor.ps1 -Strict):
+   - DOC-01 Workspace R/W: PASS (Writable at E:\projects\AegisPM)
+   - DOC-02 Git & LF endings: PASS (git version 2.50.1.windows.1; autocrlf=false)
+   - DOC-03 Docker & Compose v2: PASS (Docker 28.3.2; Compose 2.38.2-desktop.1)
+   - DOC-04 Disk Space: PASS (112.05 GB free on E:)
+   - DOC-05 Host Ports: PASS (Shifted colliding port in .env.local: AEGIS_API_PORT:8000->18000)
+   - DOC-06 User-Space Toolchains: PASS (uv 0.11.19; node v22.20.0; pnpm 9.15.4)
+   - DOC-07 Network & Cache: PASS (PyPI reachable)
+   - DOC-08 Secrets Hygiene: PASS (No secret files tracked in Git)
+   Result: DOCTOR_STATUS=PASS (8/8 checks passed)
+
+2. Bootstrap & Smoke Suite (pwsh -NoProfile -File .\scripts\bootstrap.ps1):
+   - FONTS_VERIFIED count=6 offline_ready=true
+   - Docker Compose 5 services healthy: postgres, fake-slack, api, worker, caddy
+   - Alembic upgrade head & alembic check: No new upgrade operations detected.
+   - Idempotent bootstrap-admin (2x) & seed --profile dev (9 baseline users)
+   - OpenAPI exported -> contracts/openapi.json -> apps/web/src/api/generated.ts
+   - Caddy internal Root CA exported -> infra/certs/aegis-root-ca.crt
+   - Smoke suite: SMOKE_SUITE_PASS (6/6 assertions passed)
+   Result: BOOTSTRAP_COMPLETE (exit 0)
+
+3. Full Local CI Parity (pwsh -NoProfile -File .\scripts\ci.ps1):
+   - stage:lint (LF endings): LF_CHECK_OK
+   - stage:lint (backend): ruff check/format pass, mypy --strict 34 files 0 issues, import-linter 3/3 contracts kept
+   - stage:lint (frontend): tsc --noEmit pass, eslint pass, DESIGN_SYSTEM_OK errors=0, TRACEABILITY_OK rows=105 reqs=85 nfrs=20
+   - stage:contracts: CONTRACTS_OK, alembic check pass
+   - stage:security-scan: SECRET_SCAN_OK
+   - stage:unit-and-db: pytest 8 passed; vitest 1 passed
+   - stage:build-and-budget: vite build OK, WEB_BUNDLE_GZIP_KB=59.4 (< 250 KB)
+   Result: CI_ALL_STAGES_PASS (exit 0)
+
+4. Milestone Traceability (scripts/check_traceability.py --milestone M0):
+   Result: TRACEABILITY_OK rows=105 reqs=85 nfrs=20

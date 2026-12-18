@@ -1,0 +1,115 @@
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aegispm}
+      POSTGRES_USER: ${POSTGRES_USER:-aegis_app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aegis_app} -d ${POSTGRES_DB:-aegispm}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - aegis_internal
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: ${APP_NAME:-AegisPM}
+      APP_ENV: ${APP_ENV:-dev}
+      APP_BASE_URL: ${APP_BASE_URL:-https://127.0.0.1:8443}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aegis_app}:${DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-aegispm}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY}
+      SESSION_SECRET: ${SESSION_SECRET}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:-admin@office.local}
+      INITIAL_ADMIN_NAME: ${INITIAL_ADMIN_NAME:-System Admin}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD}
+      ORG_NAME: ${ORG_NAME:-Office Engineering}
+      ORG_DEFAULT_TIMEZONE: ${ORG_DEFAULT_TIMEZONE:-Asia/Kathmandu}
+      BLOB_STORAGE_DIR: ${BLOB_STORAGE_DIR:-/var/lib/aegispm/blobs}
+      SLACK_MODE: ${SLACK_MODE:-fake}
+      SLACK_API_BASE_URL: ${SLACK_API_BASE_URL:-http://fake-slack:9090/api}
+      SLACK_SOCKET_URL: ${SLACK_SOCKET_URL:-ws://fake-slack:9090/ws/socket-mode}
+    volumes:
+      - blobs:/var/lib/aegispm/blobs
+      - ../contracts:/contracts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - aegis_internal
+
+  worker:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    command: ["aegis-worker"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aegis_app}:${DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-aegispm}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY}
+      BLOB_STORAGE_DIR: ${BLOB_STORAGE_DIR:-/var/lib/aegispm/blobs}
+      SLACK_MODE: ${SLACK_MODE:-fake}
+      SLACK_API_BASE_URL: ${SLACK_API_BASE_URL:-http://fake-slack:9090/api}
+      SLACK_SOCKET_URL: ${SLACK_SOCKET_URL:-ws://fake-slack:9090/ws/socket-mode}
+    volumes:
+      - blobs:/var/lib/aegispm/blobs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib, time; p = pathlib.Path('/tmp/aegis_worker_heartbeat'); assert p.is_file() and (time.time() - p.stat().st_mtime) < 30"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
+    networks:
+      - aegis_internal
+
+  caddy:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      target: caddy-runtime
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-pm.office.local}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -qO- https://127.0.0.1/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    networks:
+      - aegis_internal
+
+volumes:
+  pgdata:
+  blobs:
+  caddy_data:
+  caddy_config:
+
+networks:
+  aegis_internal:
+    driver: bridge

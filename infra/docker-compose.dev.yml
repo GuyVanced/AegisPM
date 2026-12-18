@@ -1,0 +1,49 @@
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${AEGIS_PG_PORT:-54329}:5432"
+
+  api:
+    ports:
+      - "127.0.0.1:${AEGIS_API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      fake-slack:
+        condition: service_healthy
+
+  worker:
+    depends_on:
+      postgres:
+        condition: service_healthy
+      fake-slack:
+        condition: service_healthy
+
+  caddy:
+    ports:
+      - "127.0.0.1:${AEGIS_HTTPS_PORT:-8443}:443"
+
+  fake-slack:
+    build:
+      context: ../tools/fake-slack
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${AEGIS_SLACK_PORT:-9090}:9090"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9090/healthz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 8
+      start_period: 3s
+    networks:
+      - aegis_internal
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    profiles: ["mail"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks:
+      - aegis_internal

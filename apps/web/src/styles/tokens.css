@@ -1,0 +1,136 @@
+/* Design System: Industrial Slate & Precision Amber — Source of Truth */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+
+:root {
+  /* Surfaces (Light Mode) */
+  --surface-canvas: #F8F9FB;
+  --surface-1: #FFFFFF;
+  --surface-2: #F1F4F8;
+  --surface-3: #E6EBF2;
+  --surface-inverse: #11161F;
+
+  /* Ink / Typography */
+  --ink-primary: #111827;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+  --ink-inverse: #F9FAFB;
+
+  /* Borders */
+  --border-hairline: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-focus: #1D5FD6;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #1D5FD6;
+  --accent-primary-hover: #174DB0;
+  --accent-primary-soft: #EBF2FE;
+
+  --signal-blocked: #B45309;
+  --signal-blocked-bg: #FEF3C7;
+  --signal-danger: #B91C1C;
+  --signal-danger-bg: #FEE2E2;
+  --signal-success: #15803D;
+  --signal-success-bg: #DCFCE7;
+  --signal-review: #0369A1;
+  --signal-review-bg: #E0F2FE;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+
+  /* Radii & Elevation */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-popover: 0 4px 16px -2px rgba(15, 23, 42, 0.10), 0 0 0 1px var(--border-hairline);
+  --shadow-modal: 0 16px 40px -8px rgba(15, 23, 42, 0.22), 0 0 0 1px var(--border-strong);
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 100ms;
+  --dur-base: 160ms;
+}
+
+[data-theme="dark"] {
+  --surface-canvas: #0E1116;
+  --surface-1: #151A22;
+  --surface-2: #1C232E;
+  --surface-3: #252E3D;
+  --surface-inverse: #F8FAFC;
+
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #7C8CA3;
+  --ink-inverse: #0F172A;
+
+  --border-hairline: #263041;
+  --border-strong: #37455C;
+  --border-focus: #5B9BFF;
+
+  --accent-primary: #3B82F6;
+  --accent-primary-hover: #60A5FA;
+  --accent-primary-soft: #172540;
+
+  --signal-blocked: #F59E0B;
+  --signal-blocked-bg: #2E210A;
+  --signal-danger: #F87171;
+  --signal-danger-bg: #311518;
+  --signal-success: #4ADE80;
+  --signal-success-bg: #12291C;
+  --signal-review: #38BDF8;
+  --signal-review-bg: #102636;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}

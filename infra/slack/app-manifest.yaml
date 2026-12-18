@@ -1,0 +1,27 @@
+display_information:
+  name: AegisPM
+  description: Locally hosted office project management alerts (isolated per project)
+  background_color: "#181C24"
+features:
+  bot_user:
+    display_name: AegisPM
+    always_online: true
+  slash_commands:
+    - command: /aegis
+      description: Query or create tickets in this project's bound channel (v1)
+      usage_hint: "[my | blocked | create <title>]"
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - groups:read
+      - groups:write
+      - channels:read
+      - users:read
+      - users:read.email
+      - commands
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

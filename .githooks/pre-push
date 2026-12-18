@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Reject test-weakening markers introduced in diff against HEAD~1 (if commits exist)
+if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  ADDED=$(git diff HEAD -- 'apps/*/tests/*' 'tests/*' 2>/dev/null | grep -E '^\+.*(@pytest\.mark\.skip|pytest\.mark\.xfail|test\.skip|it\.skip)' || true)
+  if [[ -n "$ADDED" ]]; then
+    echo "PRE-PUSH ERROR: Test weakening/skipping detected:" >&2
+    echo "$ADDED" >&2
+    exit 1
+  fi
+fi
+
+if command -v uv >/dev/null 2>&1 && [[ -d apps/api/.venv ]]; then
+  uv run --directory apps/api ruff check src tests
+  uv run --directory apps/api mypy --strict src tests
+  uv run --directory apps/api lint-imports
+fi

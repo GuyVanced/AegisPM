@@ -1,0 +1,116 @@
+[project]
+name = "aegispm-api"
+version = "0.1.0"
+description = "AegisPM FastAPI modular monolith, background worker, and CLI"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14.0,<2.0.0",
+    "argon2-cffi>=23.1.0,<25.0.0",
+    "cryptography>=44.0.0,<46.0.0",
+    "fastapi>=0.115.6,<1.0.0",
+    "httpx>=0.28.0,<1.0.0",
+    "psycopg[binary]>=3.2.3,<4.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "sqlalchemy[asyncio]>=2.0.36,<3.0.0",
+    "structlog>=24.4.0,<26.0.0",
+    "typer>=0.15.0,<1.0.0",
+    "uuid6>=2024.7.10",
+    "uvicorn[standard]>=0.32.1,<1.0.0",
+    "websockets>=14.1,<15.0",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.1,<3.0",
+    "mypy>=1.13.0,<2.0.0",
+    "pip-audit>=2.7.3,<3.0.0",
+    "pytest>=8.3.4,<9.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "ruff>=0.8.2,<1.0.0",
+]
+
+[project.scripts]
+aegis-cli = "aegispm.cli:app"
+aegis-worker = "aegispm.worker:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegispm"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108"]
+"alembic/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+mypy_path = "src"
+packages = ["aegispm"]
+
+[[tool.mypy.overrides]]
+module = ["uuid6.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.importlinter]
+root_package = "aegispm"
+
+[[tool.importlinter.contracts]]
+name = "Shared module cannot import domain modules"
+type = "forbidden"
+source_modules = ["aegispm.shared"]
+forbidden_modules = [
+    "aegispm.identity",
+    "aegispm.rbac",
+    "aegispm.audit",
+    "aegispm.projects",
+    "aegispm.workflows",
+    "aegispm.sprints",
+    "aegispm.tickets",
+    "aegispm.attachments",
+    "aegispm.notifications",
+    "aegispm.reports",
+    "aegispm.imports",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain modules are isolated from internal models"
+type = "forbidden"
+source_modules = ["aegispm.audit"]
+forbidden_modules = [
+    "aegispm.identity.models",
+    "aegispm.projects",
+    "aegispm.tickets",
+]
+
+[[tool.importlinter.contracts]]
+name = "Identity cannot import downstream domain modules"
+type = "forbidden"
+source_modules = ["aegispm.identity"]
+forbidden_modules = [
+    "aegispm.projects",
+    "aegispm.workflows",
+    "aegispm.sprints",
+    "aegispm.tickets",
+    "aegispm.attachments",
+    "aegispm.notifications",
+    "aegispm.reports",
+    "aegispm.imports",
+]
