@@ -1,30 +1,59 @@
 import { AlertTriangle, Lock, Moon, Shield, Sun } from "lucide-react";
 import { FormEvent, KeyboardEvent, useState } from "react";
+import { ApiError, apiFetch, setCsrfToken } from "../../shared/apiClient";
+import { NavUser } from "../../shared/AppShell";
 import { ThemeMode } from "../../shared/theme";
+
+interface LoginResponse {
+  user: NavUser;
+  csrf_token: string;
+}
 
 interface LoginPageProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
+  onAuthenticated?: (user: NavUser) => void;
 }
 
-export function LoginPage({ theme, onToggleTheme }: LoginPageProps) {
+export function LoginPage({ theme, onToggleTheme, onAuthenticated }: LoginPageProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [capsLockOn, setCapsLockOn] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [requestId, setRequestId] = useState<string | null>(null);
 
   const handleKeyEvent = (e: KeyboardEvent<HTMLInputElement>) => {
     setCapsLockOn(e.getModifierState("CapsLock"));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrorMsg(null);
+    setRequestId(null);
     if (!email.trim() || !password) {
-      setNotice("Enter your work email and password to sign in.");
+      setErrorMsg("Enter your work email and password to sign in.");
       return;
     }
-    // M0 walking skeleton stub: M1 TASK-001 wires POST /api/v1/auth/login
-    setNotice("Authentication endpoints unlock in Milestone 1 after Gate HG-002.");
+
+    setSubmitting(true);
+    try {
+      const res = await apiFetch<LoginResponse>("/api/v1/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+      setCsrfToken(res.csrf_token);
+      onAuthenticated?.(res.user);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setErrorMsg(`${err.title}: ${err.detail}`);
+        setRequestId(err.requestId);
+      } else {
+        setErrorMsg("Unable to reach the authentication service.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -53,9 +82,7 @@ export function LoginPage({ theme, onToggleTheme }: LoginPageProps) {
         </div>
 
         <h1 className="text-lg font-semibold text-ink-primary mb-1">Sign in to AegisPM</h1>
-        <p className="text-sm text-ink-secondary mb-5">
-          Local office workspace authentication.
-        </p>
+        <p className="text-sm text-ink-secondary mb-5">Local office workspace authentication.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
@@ -103,21 +130,23 @@ export function LoginPage({ theme, onToggleTheme }: LoginPageProps) {
             </div>
           )}
 
-          {notice && (
+          {errorMsg && (
             <div
               role="alert"
-              className="px-3 py-2 rounded text-xs bg-surface-2 text-ink-secondary border border-border-hairline"
+              className="px-3 py-2 rounded text-xs bg-signal-danger-bg text-signal-danger border border-border-hairline space-y-1"
             >
-              {notice}
+              <div>{errorMsg}</div>
+              {requestId && <div className="font-mono text-xs opacity-80">ID: {requestId}</div>}
             </div>
           )}
 
           <button
             type="submit"
-            className="w-full h-9 px-4 rounded text-sm font-medium bg-accent-primary hover:bg-accent-primary-hover text-ink-inverse flex items-center justify-center gap-2"
+            disabled={submitting}
+            className="w-full h-9 px-4 rounded text-sm font-medium bg-accent-primary hover:bg-accent-primary-hover text-ink-inverse flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <Lock className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            <span>Sign in</span>
+            <span>{submitting ? "Signing in..." : "Sign in"}</span>
           </button>
         </form>
       </div>

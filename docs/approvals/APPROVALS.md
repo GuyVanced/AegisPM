@@ -9,3 +9,11 @@
 - **Verified By:** Setup / Orchestrator Agent (`scripts/doctor.ps1 -Strict`)
 - **Timestamp (UTC):** 2026-12-18T11:10:34Z
 - **Details:** `DOC-03` passed (`Docker 28.3.2; Compose 2.38.2-desktop.1`), `DOCTOR_STATUS=PASS (8/8 checks passed)`.
+
+## HG-002 — Blueprint, ADRs & RBAC Policy Sign-Off
+- **Status:** APPROVED_WITH_OVERRIDES
+- **Approved By:** User
+- **Timestamp (UTC):** 2026-12-18T11:44:31Z
+- **Artifact Commit / Hash:** `b20fc36`
+- **Overrides / Notes:** Accepted all defaults `ASM-001`–`ASM-025` and `ADR-001`–`ADR-014`, with override on Decision #9 (`ASM-005` / `ASM-013` / `HG-005`): Ubuntu 24.04 is NOT a hard constraint; production deployment must also support Windows hosts running Docker Engine/Desktop + Compose v2 (PowerShell parity `deploy.ps1`, `backup.ps1`, `restore-verify.ps1`, `rollback.ps1` alongside Linux `.sh` scripts at M4 / `HG-005`).
+- **Post-Gate Verification:** `PASS` (verified by Orchestrator at `2026-12-18T11:44:31Z` via `check_traceability.py --init` and `doctor.ps1 -Strict`)

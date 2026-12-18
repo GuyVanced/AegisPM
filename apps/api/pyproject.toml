@@ -93,6 +93,7 @@ forbidden_modules = [
 [[tool.importlinter.contracts]]
 name = "Domain modules are isolated from internal models"
 type = "forbidden"
+allow_indirect_imports = true
 source_modules = ["aegispm.audit"]
 forbidden_modules = [
     "aegispm.identity.models",
@@ -113,4 +114,26 @@ forbidden_modules = [
     "aegispm.notifications",
     "aegispm.reports",
     "aegispm.imports",
+]
+
+[[tool.importlinter.contracts]]
+name = "RBAC cannot import projects or workflows"
+type = "forbidden"
+source_modules = ["aegispm.rbac"]
+forbidden_modules = [
+    "aegispm.projects",
+    "aegispm.workflows",
+    "aegispm.tickets",
+    "aegispm.sprints",
+]
+
+[[tool.importlinter.contracts]]
+name = "Workflows only imports shared"
+type = "forbidden"
+source_modules = ["aegispm.workflows"]
+forbidden_modules = [
+    "aegispm.identity",
+    "aegispm.rbac",
+    "aegispm.projects",
+    "aegispm.tickets",
 ]

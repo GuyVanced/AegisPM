@@ -2,22 +2,14 @@
 
 from __future__ import annotations
 
-import os
 import uuid
 
 import psycopg
 import pytest
 
 
-def _sync_dsn() -> str:
-    url = os.environ.get("DATABASE_URL", "")
-    if not url:
-        raise RuntimeError("DATABASE_URL must be set to run DB integration tests")
-    return url.replace("postgresql+psycopg://", "postgresql://")
-
-
-def test_audit_events_update_and_delete_blocked_by_trigger() -> None:
-    dsn = _sync_dsn()
+def test_audit_events_update_and_delete_blocked_by_trigger(test_database_url: str) -> None:
+    dsn = test_database_url.replace("postgresql+psycopg://", "postgresql://")
     org_id = uuid.uuid4()
     audit_id = uuid.uuid4()
 

@@ -1,14 +1,14 @@
 # AegisPM Progress Board
 
-- **ACTIVE_MILESTONE:** `M0` (Complete; awaiting `HG-002` sign-off to advance to `M1`)
-- **FORBIDDEN_HORIZON:** `[M1, M2, M3, M4, M5, v1, Later]`
-- **Current Phase:** Milestone 0 Verified & Packaged; Gate `HG-002` Surfaced
-- **Pending Human Gate:** `HG-002` (`artifacts/gates/HG-002/HG-002-pack.md`)
+- **ACTIVE_MILESTONE:** `M1` (Complete — ready to compile `M2-brief.md` and decompose M2 tasks)
+- **FORBIDDEN_HORIZON:** `[M2, M3, M4, M5, v1, Later]`
+- **Current Phase:** Milestone 1 Verified & Complete (`TASK-001`–`TASK-015` in `tasks/done/`)
+- **Pending Human Gate:** None (`HG-002` signed with cross-platform Windows + Linux deployment override)
 
 ## Milestone Status
-- [x] **M0** — Harness, Infrastructure & Walking Skeleton (`DONE`, verified by `bootstrap.ps1` + `ci.ps1` + `smoke.py`)
-- [ ] **M1** — Identity, RBAC PDP, Projects & Audit Spine (`READY_FOR_HG-002_SIGN_OFF`: `TASK-001`..`TASK-015` in `tasks/backlog/`)
-- [ ] **M2** — Tickets, FSM, Subtasks, Attachments, Search & My Work (`LOCKED`)
+- [x] **M0** — Harness, Infrastructure & Walking Skeleton (`DONE`, commit `b20fc36`)
+- [x] **M1** — Identity, RBAC PDP, Projects & Audit Spine (`DONE`, `TASK-001`–`TASK-015`)
+- [ ] **M2** — Tickets, FSM, Subtasks, Attachments, Search & My Work (`NEXT`)
 - [ ] **M3** — Sprints, Real-Time Board, Bulk Actions & Isolated Slack (`LOCKED`)
 - [ ] **M4** — Reports, Importer, Diagnostics, Visual Polish & MVP Pilot Cut (`LOCKED`)
 - [ ] **M5** — Post-Pilot Hardening & v1 Enhancements (`LOCKED`)

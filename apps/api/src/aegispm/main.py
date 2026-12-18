@@ -14,6 +14,13 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel
 from sqlalchemy import text
 
+from aegispm.audit.router import router as audit_router
+from aegispm.identity.admin_router import router as admin_users_router
+from aegispm.identity.router import router as auth_router
+from aegispm.identity.setup_router import router as setup_router
+from aegispm.projects.feature_flags_router import router as feature_flags_router
+from aegispm.projects.members_router import router as project_members_router
+from aegispm.projects.router import router as projects_router
 from aegispm.shared.config import get_settings
 from aegispm.shared.db import get_engine
 from aegispm.shared.errors import register_exception_handlers
@@ -30,6 +37,13 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 register_exception_handlers(app)
+app.include_router(auth_router)
+app.include_router(admin_users_router)
+app.include_router(setup_router)
+app.include_router(projects_router)
+app.include_router(project_members_router)
+app.include_router(feature_flags_router)
+app.include_router(audit_router)
 
 
 class HealthResponse(BaseModel):

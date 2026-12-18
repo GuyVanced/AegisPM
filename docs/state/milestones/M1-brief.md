@@ -1,7 +1,7 @@
 # Milestone 1 Brief — Identity, RBAC PDP, Projects & Audit Spine
 
 - **Milestone ID:** `M1`
-- **Status:** `PLANNED (Unlocks upon Gate HG-002 Approval)`
+- **Status:** `DONE`
 - **Forbidden Horizon (DO NOT implement or add schema for):** `M2`, `M3`, `M4`, `M5`, `v1`, `Later` (no `tickets`, `comments`, `attachments`, `sprints`, `notification_outbox`, `project_slack_bindings`, `reports`, `imports`, TOTP MFA, OIDC, or custom fields in M1).
 
 ## 1. Requirements Covered in M1

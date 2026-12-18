@@ -1,0 +1,265 @@
+import {
+  ClipboardList,
+  FolderKanban,
+  Home,
+  LayoutGrid,
+  LogOut,
+  Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
+  ScrollText,
+  Settings,
+  Shield,
+  Sliders,
+  Sun,
+  UserCog,
+  Users,
+} from "lucide-react";
+import { ReactNode, useEffect, useState } from "react";
+import { ThemeMode } from "./theme";
+
+export interface NavUser {
+  id: string;
+  email: string;
+  display_name: string;
+  global_role: string;
+  timezone: string;
+  preferences_json: Record<string, unknown>;
+}
+
+export interface NavProject {
+  id: string;
+  key: string;
+  name: string;
+  template_type: string;
+  status: string;
+  sprints_enabled: boolean;
+  qa_gate_enabled: boolean;
+}
+
+interface AppShellProps {
+  user: NavUser;
+  projects: NavProject[];
+  activeProjectKey: string | null;
+  currentPath: string;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  onNavigate: (path: string) => void;
+  onLogout: () => void;
+  children: ReactNode;
+}
+
+export function AppShell({
+  user,
+  projects,
+  activeProjectKey,
+  currentPath,
+  theme,
+  onToggleTheme,
+  onNavigate,
+  onLogout,
+  children,
+}: AppShellProps) {
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.tagName === "SELECT";
+      if (!inInput && e.key === "[") {
+        e.preventDefault();
+        setCollapsed((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const activeProject = projects.find((p) => p.key === activeProjectKey) ?? projects[0] ?? null;
+  const isAdminOrAuditor = user.global_role === "ORG_ADMIN" || user.global_role === "ORG_AUDITOR";
+
+  const linkClass = (path: string) => {
+    const active = currentPath === path;
+    return `w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm transition-colors ${
+      active
+        ? "bg-accent-primary-soft text-accent-primary font-medium"
+        : "text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
+    }`;
+  };
+
+  return (
+    <div className="min-h-screen bg-surface-canvas text-ink-primary flex">
+      <aside
+        aria-label="Primary navigation"
+        className={`${
+          collapsed ? "w-14" : "w-56"
+        } shrink-0 bg-surface-1 border-r border-border-hairline flex flex-col justify-between transition-all`}
+      >
+        <div className="p-3 space-y-4">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => onNavigate("/my-work")}
+              className="flex items-center gap-2 text-left"
+            >
+              <Shield className="w-5 h-5 text-accent-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              {!collapsed && <span className="font-semibold text-sm tracking-tight">AegisPM</span>}
+            </button>
+            <button
+              type="button"
+              onClick={() => setCollapsed((c) => !c)}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className="p-1 rounded text-ink-muted hover:text-ink-primary hover:bg-surface-2"
+            >
+              {collapsed ? (
+                <PanelLeftOpen className="w-4 h-4" strokeWidth={1.75} />
+              ) : (
+                <PanelLeftClose className="w-4 h-4" strokeWidth={1.75} />
+              )}
+            </button>
+          </div>
+
+          <nav className="space-y-1">
+            <button type="button" onClick={() => onNavigate("/my-work")} className={linkClass("/my-work")}>
+              <Home className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              {!collapsed && <span>My Work</span>}
+            </button>
+          </nav>
+
+          <div className="pt-2 border-t border-border-hairline space-y-2">
+            {!collapsed && (
+              <div className="px-2 text-xs font-medium uppercase tracking-wider text-ink-muted">
+                Projects
+              </div>
+            )}
+            {!collapsed && projects.length > 0 && (
+              <select
+                aria-label="Active project switcher"
+                value={activeProject?.key ?? ""}
+                onChange={(e) => onNavigate(`/p/${e.target.value}/overview`)}
+                className="w-full h-8 px-2 text-xs rounded bg-surface-canvas border border-border-strong text-ink-primary font-mono"
+              >
+                {projects.map((p) => (
+                  <option key={p.id} value={p.key}>
+                    {p.key} — {p.name}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            {activeProject && (
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate(`/p/${activeProject.key}/overview`)}
+                  className={linkClass(`/p/${activeProject.key}/overview`)}
+                >
+                  <LayoutGrid className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Overview</span>}
+                </button>
+                {activeProject.sprints_enabled && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(`/p/${activeProject.key}/overview`)}
+                    className={linkClass(`/p/${activeProject.key}/sprints`)}
+                  >
+                    <ClipboardList className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    {!collapsed && <span>Sprint Planning</span>}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onNavigate(`/p/${activeProject.key}/settings/general`)}
+                  className={linkClass(`/p/${activeProject.key}/settings/general`)}
+                >
+                  <Settings className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Project Settings</span>}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(`/p/${activeProject.key}/settings/members`)}
+                  className={linkClass(`/p/${activeProject.key}/settings/members`)}
+                >
+                  <Users className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Members & Roles</span>}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {isAdminOrAuditor && (
+            <div className="pt-2 border-t border-border-hairline space-y-1">
+              {!collapsed && (
+                <div className="px-2 text-xs font-medium uppercase tracking-wider text-ink-muted">
+                  Admin Console
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => onNavigate("/admin/users")}
+                className={linkClass("/admin/users")}
+              >
+                <UserCog className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {!collapsed && <span>Users</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate("/admin/projects")}
+                className={linkClass("/admin/projects")}
+              >
+                <FolderKanban className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {!collapsed && <span>Projects</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate("/admin/audit")}
+                className={linkClass("/admin/audit")}
+              >
+                <ScrollText className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {!collapsed && <span>Audit Log</span>}
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="p-3 border-t border-border-hairline space-y-1">
+          <button
+            type="button"
+            onClick={() => onNavigate("/settings/profile")}
+            className={linkClass("/settings/profile")}
+          >
+            <Sliders className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            {!collapsed && <span className="truncate">{user.display_name}</span>}
+          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4" strokeWidth={1.75} />
+              ) : (
+                <Moon className="w-4 h-4" strokeWidth={1.75} />
+              )}
+              {!collapsed && <span>Theme</span>}
+            </button>
+            <button
+              type="button"
+              onClick={onLogout}
+              aria-label="Sign out"
+              className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs text-ink-secondary hover:text-signal-danger hover:bg-surface-2"
+            >
+              <LogOut className="w-4 h-4" strokeWidth={1.75} />
+              {!collapsed && <span>Sign out</span>}
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main className="flex-1 min-w-0 p-6">{children}</main>
+    </div>
+  );
+}

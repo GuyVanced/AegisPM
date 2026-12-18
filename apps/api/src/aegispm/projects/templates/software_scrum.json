@@ -1,0 +1,34 @@
+{
+  "template_type": "SOFTWARE_SCRUM",
+  "sprints_enabled": true,
+  "qa_gate_enabled": true,
+  "ticket_types": ["EPIC", "STORY", "TASK", "BUG"],
+  "statuses": [
+    {"status_key": "BACKLOG", "display_name": "Backlog", "category": "TODO", "position": 1, "wip_limit": null},
+    {"status_key": "TODO", "display_name": "Todo", "category": "TODO", "position": 2, "wip_limit": null},
+    {"status_key": "IN_PROGRESS", "display_name": "In Progress", "category": "IN_PROGRESS", "position": 3, "wip_limit": 8},
+    {"status_key": "BLOCKED", "display_name": "Blocked", "category": "BLOCKED", "position": 4, "wip_limit": null},
+    {"status_key": "IN_REVIEW", "display_name": "In Review", "category": "REVIEW", "position": 5, "wip_limit": 5},
+    {"status_key": "QA_READY", "display_name": "QA Ready", "category": "REVIEW", "position": 6, "wip_limit": 5},
+    {"status_key": "DONE", "display_name": "Done", "category": "DONE", "position": 7, "wip_limit": null},
+    {"status_key": "CANCELLED", "display_name": "Cancelled", "category": "CANCELLED", "position": 8, "wip_limit": null}
+  ],
+  "transitions": [
+    {"from_status": "BACKLOG", "to_status": "TODO", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "BACKLOG", "to_status": "IN_PROGRESS", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "TODO", "to_status": "BACKLOG", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "TODO", "to_status": "IN_PROGRESS", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "TODO", "to_status": "BLOCKED", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": true},
+    {"from_status": "IN_PROGRESS", "to_status": "TODO", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "IN_PROGRESS", "to_status": "BLOCKED", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": true},
+    {"from_status": "IN_PROGRESS", "to_status": "IN_REVIEW", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "IN_PROGRESS", "to_status": "QA_READY", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "BLOCKED", "to_status": "IN_PROGRESS", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "IN_REVIEW", "to_status": "IN_PROGRESS", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "IN_REVIEW", "to_status": "QA_READY", "allowed_roles": ["CONTRIBUTOR", "QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "IN_REVIEW", "to_status": "DONE", "allowed_roles": ["QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "QA_READY", "to_status": "IN_PROGRESS", "allowed_roles": ["QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": true},
+    {"from_status": "QA_READY", "to_status": "DONE", "allowed_roles": ["QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": false},
+    {"from_status": "DONE", "to_status": "IN_PROGRESS", "allowed_roles": ["QA_REVIEWER", "PROJECT_LEAD", "PROJECT_ADMIN"], "requires_reason": true}
+  ]
+}

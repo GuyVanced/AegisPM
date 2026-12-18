@@ -12,11 +12,25 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-# Import all M0 ORM models so Base.metadata is complete for alembic check
+# Import all M0+M1 ORM models so Base.metadata is complete for alembic check
 from aegispm.audit.models import AuditEvent  # noqa: F401
-from aegispm.identity.models import Organization, User, UserIdentity  # noqa: F401
+from aegispm.identity.models import (  # noqa: F401
+    ApiToken,
+    OneTimeToken,
+    Organization,
+    User,
+    UserIdentity,
+    UserSession,
+)
+from aegispm.projects.models import FeatureFlag, Label, Project  # noqa: F401
+from aegispm.rbac.models import ProjectMembership  # noqa: F401
 from aegispm.shared.config import get_settings
 from aegispm.shared.db import Base
+from aegispm.workflows.models import (  # noqa: F401
+    WorkflowConfig,
+    WorkflowStatus,
+    WorkflowTransition,
+)
 
 config = context.config
 if config.config_file_name is not None:

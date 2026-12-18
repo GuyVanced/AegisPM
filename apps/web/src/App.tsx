@@ -1,17 +1,195 @@
-import { useEffect, useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { FolderKanban } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { AdminProjectsPage } from "./features/admin/AdminProjectsPage";
+import { AdminUsersPage } from "./features/admin/AdminUsersPage";
+import { AuditLogPage } from "./features/admin/AuditLogPage";
 import { LoginPage } from "./features/auth/LoginPage";
+import { ProfileSettingsPage } from "./features/profile/ProfileSettingsPage";
+import { ProjectGeneralSettingsPage } from "./features/projects/ProjectGeneralSettingsPage";
+import { ProjectMembersPage } from "./features/projects/ProjectMembersPage";
+import { ProjectOverviewPage } from "./features/projects/ProjectOverviewPage";
+import { SetupWizardPage } from "./features/setup/SetupWizardPage";
+import { apiFetch, setCsrfToken } from "./shared/apiClient";
+import { AppShell, NavProject, NavUser } from "./shared/AppShell";
 import { applyTheme, getInitialTheme, ThemeMode } from "./shared/theme";
+
+const queryClient = new QueryClient();
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
+  const [user, setUser] = useState<NavUser | null>(null);
+  const [projects, setProjects] = useState<NavProject[]>([]);
+  const [initialized, setInitialized] = useState<boolean | null>(null);
+  const [path, setPath] = useState<string>(() => window.location.pathname || "/my-work");
 
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
 
+  const navigate = useCallback((nextPath: string) => {
+    window.history.pushState({}, "", nextPath);
+    setPath(nextPath);
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => setPath(window.location.pathname || "/my-work");
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const loadProjects = useCallback(async () => {
+    const list = await apiFetch<NavProject[]>("/api/v1/projects");
+    setProjects(list);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const status = await apiFetch<{ initialized: boolean }>("/api/v1/setup/status");
+        if (!active) return;
+        setInitialized(status.initialized);
+        if (!status.initialized) {
+          navigate("/setup");
+          return;
+        }
+        const [me, csrf] = await Promise.all([
+          apiFetch<NavUser>("/api/v1/auth/me"),
+          apiFetch<{ csrf_token: string }>("/api/v1/auth/csrf"),
+        ]);
+        if (!active) return;
+        setCsrfToken(csrf.csrf_token);
+        setUser(me);
+        await loadProjects();
+      } catch {
+        if (active) setUser(null);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [loadProjects, navigate]);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
-  return <LoginPage theme={theme} onToggleTheme={toggleTheme} />;
+  if (initialized === false || path === "/setup") {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <SetupWizardPage
+          onSetupComplete={() => {
+            setInitialized(true);
+            navigate("/login");
+          }}
+        />
+      </QueryClientProvider>
+    );
+  }
+
+  if (!user) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <LoginPage
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onAuthenticated={async (authedUser) => {
+            setUser(authedUser);
+            await loadProjects();
+            navigate("/my-work");
+          }}
+        />
+      </QueryClientProvider>
+    );
+  }
+
+  const projectMatch = path.match(/^\/p\/([A-Z0-9]+)(?:\/(.*))?$/);
+  const activeProjectKey = projectMatch?.[1] ?? projects[0]?.key ?? null;
+
+  const renderContent = () => {
+    if (path === "/settings/profile") {
+      return <ProfileSettingsPage user={user} onUserUpdated={setUser} />;
+    }
+    if (path === "/admin/users") {
+      return <AdminUsersPage />;
+    }
+    if (path === "/admin/projects") {
+      return <AdminProjectsPage onNavigate={navigate} onProjectsChanged={() => void loadProjects()} />;
+    }
+    if (path === "/admin/audit") {
+      return <AuditLogPage />;
+    }
+    if (projectMatch) {
+      const pKey = projectMatch[1] ?? "";
+      const sub = projectMatch[2] ?? "overview";
+      if (sub === "settings/general") {
+        return <ProjectGeneralSettingsPage projectKey={pKey} onProjectMutated={() => void loadProjects()} />;
+      }
+      if (sub === "settings/members") {
+        return <ProjectMembersPage projectKey={pKey} />;
+      }
+      return <ProjectOverviewPage projectKey={pKey} onNavigate={navigate} />;
+    }
+
+    return (
+      <div className="max-w-4xl space-y-6">
+        <div>
+          <h1 className="text-xl font-semibold">My Work</h1>
+          <p className="text-sm text-ink-secondary">
+            Authorized projects for {user.display_name}. Ticket workspaces unlock in Milestone 2.
+          </p>
+        </div>
+        {projects.length === 0 ? (
+          <div className="bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
+            <h2 className="text-sm font-semibold">No project memberships yet</h2>
+            <p className="text-xs text-ink-secondary">
+              Ask a Project Admin or ORG_ADMIN to add you to a project.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {projects.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => navigate(`/p/${p.key}/overview`)}
+                className="text-left bg-surface-1 border border-border-hairline hover:border-border-strong rounded-md p-4 space-y-1.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-2">{p.key}</span>
+                  <FolderKanban className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />
+                </div>
+                <div className="font-medium text-sm">{p.name}</div>
+                <div className="text-xs text-ink-muted">{p.template_type}</div>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AppShell
+        user={user}
+        projects={projects}
+        activeProjectKey={activeProjectKey}
+        currentPath={path}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onNavigate={navigate}
+        onLogout={async () => {
+          await apiFetch("/api/v1/auth/logout", { method: "POST" }).catch(() => undefined);
+          setCsrfToken(null);
+          setUser(null);
+          setProjects([]);
+          navigate("/login");
+        }}
+      >
+        {renderContent()}
+      </AppShell>
+    </QueryClientProvider>
+  );
 }

@@ -20,5 +20,6 @@ class AuditEventRead(BaseModel):
     resource_type: str
     resource_id: str
     override_flag: bool
-    after_json: dict[str, Any] | None
+    before_json: dict[str, Any] | None = None
+    after_json: dict[str, Any] | None = None
     created_at: datetime

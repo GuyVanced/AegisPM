@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Black-box HTTPS + fake-slack smoke test suite for AegisPM M0."""
+"""Black-box HTTPS + fake-slack + RBAC isolation smoke test suite for AegisPM M1."""
 
 from __future__ import annotations
 
 import argparse
+import os
 import pathlib
 import sys
 
@@ -11,7 +12,7 @@ import httpx
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run AegisPM M0 smoke test suite")
+    parser = argparse.ArgumentParser(description="Run AegisPM M1 smoke test suite")
     parser.add_argument("--base-url", default="https://127.0.0.1:8443")
     parser.add_argument("--ca-cert", default="infra/certs/aegis-root-ca.crt")
     parser.add_argument("--fake-slack-url", default="http://127.0.0.1:9090")
@@ -24,6 +25,7 @@ def main() -> int:
 
     base = args.base_url.rstrip("/")
     slack_base = args.fake_slack_url.rstrip("/")
+    seed_pw = os.environ.get("INITIAL_ADMIN_PASSWORD", "AegisDevSeed#2026!")
     passed = 0
 
     with httpx.Client(base_url=base, verify=str(ca_path), timeout=10.0) as client:
@@ -67,7 +69,20 @@ def main() -> int:
         assert r5.json().get("initialized") is True, r5.text
         passed += 1
 
-    # 6. fake-slack isolation check
+        # 6. Live login as dev.arjun + strict 404 isolation on non-member DES project
+        login = client.post(
+            "/api/v1/auth/login",
+            json={"email": "dev.arjun@office.local", "password": seed_pw},
+        )
+        assert login.status_code == 200, f"login failed: {login.status_code} {login.text}"
+        assert "__Host-aegis_session" in client.cookies, f"Missing __Host-aegis_session cookie: {client.cookies}"
+        core_resp = client.get("/api/v1/projects/CORE")
+        assert core_resp.status_code == 200, f"CORE expected 200, got {core_resp.status_code}"
+        des_resp = client.get("/api/v1/projects/DES")
+        assert des_resp.status_code == 404, f"DES expected 404 isolation, got {des_resp.status_code}"
+        passed += 1
+
+    # 7. fake-slack isolation check
     with httpx.Client(base_url=slack_base, timeout=10.0) as fs:
         fs.post("/_admin/reset").raise_for_status()
         auth = fs.get("/api/auth.test")
@@ -80,7 +95,7 @@ def main() -> int:
         fs.post("/_admin/reset").raise_for_status()
         passed += 1
 
-    print(f"SMOKE_SUITE_PASS ({passed}/6 assertions passed)")
+    print(f"SMOKE_SUITE_PASS ({passed}/7 assertions passed)")
     return 0
 
 

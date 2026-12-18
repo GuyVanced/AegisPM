@@ -10,6 +10,7 @@ COPY apps/api/pyproject.toml apps/api/uv.lock* /app/
 RUN uv sync --no-install-project --no-dev
 
 COPY apps/api/src /app/src
+COPY apps/api/data /app/data
 COPY apps/api/alembic.ini /app/alembic.ini
 COPY apps/api/alembic /app/alembic
 RUN uv sync --no-dev
