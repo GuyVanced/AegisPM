@@ -2,7 +2,7 @@
 
 - **Date (UTC):** `2026-12-18T11:25:11Z`
 - **Branch:** `main`
-- **Commit SHA:** `PENDING_COMMIT` (updated on commit)
+- **Commit SHA:** `c3bc571` (M0 baseline commit on `main`)
 - **Active Milestone:** `M0` (`DONE`) -> Awaiting `HG-002` to unlock `M1`
 - **Pending Human Gate:** `HG-002` (`artifacts/gates/HG-002/HG-002-pack.md`)
 - **Open Blockers:** None (`HG-001` skipped automatically — Docker 28.3.2 & Compose v2.38.2 verified).
