@@ -20,6 +20,10 @@ def _scrub_value(val: Any) -> Any:
         return {
             k: ("[REDACTED]" if str(k).lower() in _SECRET_KEYS else _scrub_value(v)) for k, v in val.items()
         }
+    if isinstance(val, list):
+        return [_scrub_value(item) for item in val]
+    if isinstance(val, tuple):
+        return tuple(_scrub_value(item) for item in val)
     return val
 
 

@@ -10,6 +10,8 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.notifications.channels import DomainNotificationEvent
+from aegispm.notifications.outbox_service import enqueue_event
 from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
@@ -141,6 +143,7 @@ async def _mutate_single_ticket(
     ticket_key = ticket.key
     ticket_title = ticket.title
     prev_assignee_id = ticket.assignee_id
+    prev_status = ticket.status_key
 
     before_diff: dict[str, Any] = {}
     after_diff: dict[str, Any] = {}
@@ -186,6 +189,87 @@ async def _mutate_single_ticket(
 
         if "priority" in fields_set and payload.priority is not None:
             _apply_field("priority", payload.priority)
+
+        if transition_result is not None and ticket.status_key != prev_status:
+            if ticket.status_key == "BLOCKED" and prev_status != "BLOCKED":
+                await enqueue_event(
+                    session,
+                    DomainNotificationEvent(
+                        org_id=project.org_id,
+                        project_id=project.id,
+                        project_key=project.key,
+                        event_type="ticket.blocked",
+                        actor_id=actor.user_id,
+                        actor_name=actor.display_name,
+                        ticket_id=ticket_id,
+                        ticket_key=ticket_key,
+                        ticket_title=ticket_title,
+                        priority=ticket.priority,
+                        status_key=ticket.status_key,
+                        from_status_key=prev_status,
+                        blocker_reason=ticket.blocker_reason,
+                        assignee_id=ticket.assignee_id,
+                    ),
+                )
+            elif prev_status == "BLOCKED":
+                await enqueue_event(
+                    session,
+                    DomainNotificationEvent(
+                        org_id=project.org_id,
+                        project_id=project.id,
+                        project_key=project.key,
+                        event_type="ticket.unblocked",
+                        actor_id=actor.user_id,
+                        actor_name=actor.display_name,
+                        ticket_id=ticket_id,
+                        ticket_key=ticket_key,
+                        ticket_title=ticket_title,
+                        priority=ticket.priority,
+                        status_key=ticket.status_key,
+                        from_status_key=prev_status,
+                        assignee_id=ticket.assignee_id,
+                    ),
+                )
+            await enqueue_event(
+                session,
+                DomainNotificationEvent(
+                    org_id=project.org_id,
+                    project_id=project.id,
+                    project_key=project.key,
+                    event_type="ticket.status_changed",
+                    actor_id=actor.user_id,
+                    actor_name=actor.display_name,
+                    ticket_id=ticket_id,
+                    ticket_key=ticket_key,
+                    ticket_title=ticket_title,
+                    priority=ticket.priority,
+                    status_key=ticket.status_key,
+                    from_status_key=prev_status,
+                    assignee_id=ticket.assignee_id,
+                ),
+            )
+        if (
+            "assignee_id" in fields_set
+            and payload.assignee_id is not None
+            and payload.assignee_id != prev_assignee_id
+            and payload.assignee_id != actor.user_id
+        ):
+            await enqueue_event(
+                session,
+                DomainNotificationEvent(
+                    org_id=project.org_id,
+                    project_id=project.id,
+                    project_key=project.key,
+                    event_type="ticket.assigned",
+                    actor_id=actor.user_id,
+                    actor_name=actor.display_name,
+                    ticket_id=ticket_id,
+                    ticket_key=ticket_key,
+                    ticket_title=ticket_title,
+                    priority=ticket.priority,
+                    assignee_id=payload.assignee_id,
+                ),
+            )
 
         if sprint_changed:
             _apply_field("sprint_id", payload.sprint_id)

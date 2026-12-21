@@ -9,6 +9,8 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.notifications.channels import DomainNotificationEvent
+from aegispm.notifications.outbox_service import enqueue_event
 from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
@@ -161,6 +163,9 @@ async def transition_ticket(
 
     ticket_id = ticket.id
     ticket_key = ticket.key
+    ticket_title = ticket.title
+    ticket_priority = ticket.priority
+    prev_status = ticket.status_key
     project_id = project.id
     project_org_id = project.org_id
     project_key = project.key
@@ -246,6 +251,64 @@ async def transition_ticket(
             recipient_ids=watcher_ids,
             title=f"{ticket_key} moved to {nxt.status_key}",
             body=f"{actor.display_name} moved {ticket_key} to {nxt.status_key}",
+        )
+    if nxt.status_key == "BLOCKED" and prev_status != "BLOCKED":
+        await enqueue_event(
+            session,
+            DomainNotificationEvent(
+                org_id=project_org_id,
+                project_id=project_id,
+                project_key=project_key,
+                event_type="ticket.blocked",
+                actor_id=actor.user_id,
+                actor_name=actor.display_name,
+                ticket_id=ticket_id,
+                ticket_key=ticket_key,
+                ticket_title=ticket_title,
+                priority=ticket_priority,
+                status_key=nxt.status_key,
+                from_status_key=prev_status,
+                blocker_reason=nxt.blocker_reason,
+                assignee_id=nxt.assignee_id,
+            ),
+        )
+    elif prev_status == "BLOCKED" and nxt.status_key != "BLOCKED":
+        await enqueue_event(
+            session,
+            DomainNotificationEvent(
+                org_id=project_org_id,
+                project_id=project_id,
+                project_key=project_key,
+                event_type="ticket.unblocked",
+                actor_id=actor.user_id,
+                actor_name=actor.display_name,
+                ticket_id=ticket_id,
+                ticket_key=ticket_key,
+                ticket_title=ticket_title,
+                priority=ticket_priority,
+                status_key=nxt.status_key,
+                from_status_key=prev_status,
+                assignee_id=nxt.assignee_id,
+            ),
+        )
+    if nxt.status_key != prev_status:
+        await enqueue_event(
+            session,
+            DomainNotificationEvent(
+                org_id=project_org_id,
+                project_id=project_id,
+                project_key=project_key,
+                event_type="ticket.status_changed",
+                actor_id=actor.user_id,
+                actor_name=actor.display_name,
+                ticket_id=ticket_id,
+                ticket_key=ticket_key,
+                ticket_title=ticket_title,
+                priority=ticket_priority,
+                status_key=nxt.status_key,
+                from_status_key=prev_status,
+                assignee_id=nxt.assignee_id,
+            ),
         )
     await emit_project_event(
         session,

@@ -16,6 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from aegispm.audit.models import AuditEvent
 from aegispm.audit.service import record_audit_event
 from aegispm.identity.models import User
+from aegispm.notifications.channels import DomainNotificationEvent
+from aegispm.notifications.outbox_service import enqueue_event
 from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.models import Project
 from aegispm.projects.service import get_membership_role, to_project_context
@@ -714,6 +716,39 @@ async def create_ticket_comment(
             title=f"Mentioned in {ticket.key}",
             body=f"{actor.display_name} mentioned you on {ticket.key}: {ticket.title}",
         )
+        await enqueue_event(
+            session,
+            DomainNotificationEvent(
+                org_id=project.org_id,
+                project_id=project.id,
+                project_key=project.key,
+                event_type="ticket.mentioned",
+                actor_id=actor.user_id,
+                actor_name=actor.display_name,
+                ticket_id=ticket.id,
+                ticket_key=ticket.key,
+                ticket_title=ticket.title,
+                priority=ticket.priority,
+                mentioned_user_ids=tuple(mentioned_ids),
+                comment_excerpt=payload.body_md[:240],
+            ),
+        )
+    await enqueue_event(
+        session,
+        DomainNotificationEvent(
+            org_id=project.org_id,
+            project_id=project.id,
+            project_key=project.key,
+            event_type="ticket.comment_added",
+            actor_id=actor.user_id,
+            actor_name=actor.display_name,
+            ticket_id=ticket.id,
+            ticket_key=ticket.key,
+            ticket_title=ticket.title,
+            priority=ticket.priority,
+            comment_excerpt=payload.body_md[:240],
+        ),
+    )
     mentioned_set = set(mentioned_ids)
     watcher_ids = [
         uid

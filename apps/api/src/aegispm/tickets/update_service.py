@@ -10,6 +10,8 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.notifications.channels import DomainNotificationEvent
+from aegispm.notifications.outbox_service import enqueue_event
 from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
@@ -293,6 +295,8 @@ async def update_ticket(
     if "assignee_id" in fields_set and payload.assignee_id is not None:
         await _ensure_watcher(session, ticket_id, payload.assignee_id)
         if payload.assignee_id != prev_assignee_id:
+            eff_title = str(update_values.get("title", ticket_title))
+            eff_priority = str(update_values.get("priority", ticket.priority))
             await notify_ticket_event(
                 session,
                 project_id=project.id,
@@ -301,7 +305,23 @@ async def update_ticket(
                 event_type="assigned",
                 recipient_ids=[payload.assignee_id],
                 title=f"Assigned to {ticket_key}",
-                body=f"{actor.display_name} assigned you to {ticket_key}: {ticket_title}",
+                body=f"{actor.display_name} assigned you to {ticket_key}: {eff_title}",
+            )
+            await enqueue_event(
+                session,
+                DomainNotificationEvent(
+                    org_id=project.org_id,
+                    project_id=project.id,
+                    project_key=project.key,
+                    event_type="ticket.assigned",
+                    actor_id=actor.user_id,
+                    actor_name=actor.display_name,
+                    ticket_id=ticket_id,
+                    ticket_key=ticket_key,
+                    ticket_title=eff_title,
+                    priority=eff_priority,
+                    assignee_id=payload.assignee_id,
+                ),
             )
 
     if needs_rebal:

@@ -10,6 +10,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.notifications.channels import DomainNotificationEvent
+from aegispm.notifications.outbox_service import enqueue_event
 from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
@@ -128,6 +130,24 @@ async def start_sprint(
             "start_date": start_date.isoformat(),
             "end_date": end_date.isoformat(),
         },
+    )
+    await enqueue_event(
+        session,
+        DomainNotificationEvent(
+            org_id=project.org_id,
+            project_id=project.id,
+            project_key=project.key,
+            event_type="sprint.started",
+            actor_id=actor.user_id,
+            actor_name=actor.display_name,
+            sprint_id=sprint.id,
+            sprint_name=sprint.name,
+            sprint_goal=sprint.goal,
+            sprint_start_date=start_date.isoformat(),
+            sprint_end_date=end_date.isoformat(),
+            ticket_count=len(tickets),
+            committed_points=committed,
+        ),
     )
     await emit_project_event(
         session,

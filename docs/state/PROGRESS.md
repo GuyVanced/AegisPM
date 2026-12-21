@@ -2,7 +2,7 @@
 
 - **ACTIVE_MILESTONE:** `M3`
 - **FORBIDDEN_HORIZON:** `[M4, M5, v1, Later]`
-- **Current Phase:** Milestone 3 Active — Sprints, Real-Time Board, Bulk Actions & Isolated Slack (`TASK-028`–`TASK-031` done; next ready: `TASK-032`)
+- **Current Phase:** Milestone 3 Active — Sprints, Real-Time Board, Bulk Actions & Isolated Slack (`TASK-028`–`TASK-032` done; next ready: `TASK-033`)
 - **Pending Human Gate:** None (`HG-002` signed with cross-platform Windows + Linux deployment override; `HG-003` Slack tokens optional during M2–M3, `SLACK_MODE=fake` active)
 
 ## Milestone Status

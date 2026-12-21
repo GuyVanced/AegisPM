@@ -10,6 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
 from aegispm.identity.models import User
+from aegispm.notifications.channels import DomainNotificationEvent
+from aegispm.notifications.outbox_service import enqueue_event
 from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
@@ -197,6 +199,22 @@ async def create_ticket(
             recipient_ids=[assignee_id],
             title=f"Assigned to {ticket.key}",
             body=f"{actor.display_name} assigned you to {ticket.key}: {ticket.title}",
+        )
+        await enqueue_event(
+            session,
+            DomainNotificationEvent(
+                org_id=project.org_id,
+                project_id=project.id,
+                project_key=project.key,
+                event_type="ticket.assigned",
+                actor_id=actor.user_id,
+                actor_name=actor.display_name,
+                ticket_id=ticket.id,
+                ticket_key=ticket.key,
+                ticket_title=ticket.title,
+                priority=ticket.priority,
+                assignee_id=assignee_id,
+            ),
         )
     await emit_project_event(
         session,
