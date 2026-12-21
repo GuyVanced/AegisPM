@@ -23,11 +23,13 @@ from aegispm.notifications.router import router as notifications_router
 from aegispm.projects.feature_flags_router import router as feature_flags_router
 from aegispm.projects.members_router import router as project_members_router
 from aegispm.projects.router import router as projects_router
+from aegispm.reports import models as _reports_models  # noqa: F401
 from aegispm.shared.config import get_settings
 from aegispm.shared.db import get_engine
 from aegispm.shared.errors import register_exception_handlers
 from aegispm.shared.ids import new_uuid7
 from aegispm.shared.logging import configure_logging
+from aegispm.sprints import models as _sprints_models  # noqa: F401
 from aegispm.tickets.collaboration_router import router as ticket_collaboration_router
 from aegispm.tickets.router import router as tickets_router
 from aegispm.tickets.search_router import router as ticket_search_router

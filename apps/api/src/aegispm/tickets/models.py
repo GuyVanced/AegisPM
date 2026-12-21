@@ -25,6 +25,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from aegispm.shared.db import Base
 from aegispm.shared.ids import new_uuid7
+from aegispm.sprints import models as _sprints_models  # noqa: F401
 
 
 class ProjectCounter(Base):
@@ -57,6 +58,7 @@ class Ticket(Base):
         ),
         CheckConstraint("version >= 1", name="ck_tickets_version_pos"),
         CheckConstraint("blocked_duration_sec >= 0", name="ck_tickets_blocked_dur_nonneg"),
+        CheckConstraint("rollover_count >= 0", name="ck_tickets_rollover_count_nonneg"),
         CheckConstraint(
             "parent_ticket_id IS NULL OR parent_ticket_id <> id",
             name="ck_tickets_no_self_parent",
@@ -66,6 +68,13 @@ class Ticket(Base):
             "idx_tickets_project_status_rank",
             "project_id",
             "status_key",
+            "rank",
+            postgresql_where=text("deleted_at IS NULL"),
+        ),
+        Index(
+            "idx_tickets_project_sprint_rank",
+            "project_id",
+            "sprint_id",
             "rank",
             postgresql_where=text("deleted_at IS NULL"),
         ),
@@ -128,6 +137,9 @@ class Ticket(Base):
     reporter_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
     )
+    sprint_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("sprints.id", ondelete="SET NULL"), nullable=True
+    )
     epic_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("tickets.id", ondelete="SET NULL"), nullable=True
     )
@@ -135,6 +147,7 @@ class Ticket(Base):
         UUID(as_uuid=True), ForeignKey("tickets.id", ondelete="SET NULL"), nullable=True
     )
     story_points: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rollover_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default=text("0"))
     due_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     rank: Mapped[str] = mapped_column(Text(collation="C"), nullable=False)
     blocker_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
