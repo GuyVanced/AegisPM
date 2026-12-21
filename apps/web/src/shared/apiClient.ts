@@ -5,6 +5,7 @@ export interface ProblemDetailsErrorPayload {
   detail: string;
   error_code?: string;
   request_id?: string | null;
+  latest_server_state?: unknown;
 }
 
 export class ApiError extends Error {
@@ -13,6 +14,7 @@ export class ApiError extends Error {
   readonly detail: string;
   readonly errorCode: string;
   readonly requestId: string | null;
+  readonly latestServerState?: unknown;
 
   constructor(payload: ProblemDetailsErrorPayload) {
     super(payload.detail || payload.title);
@@ -21,6 +23,7 @@ export class ApiError extends Error {
     this.detail = payload.detail;
     this.errorCode = payload.error_code ?? "API_ERROR";
     this.requestId = payload.request_id ?? null;
+    this.latestServerState = payload.latest_server_state;
   }
 }
 
@@ -65,6 +68,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
       detail: p.detail ?? "An unexpected error occurred.",
       error_code: p.error_code,
       request_id: p.request_id,
+      latest_server_state: p.latest_server_state,
     });
   }
 

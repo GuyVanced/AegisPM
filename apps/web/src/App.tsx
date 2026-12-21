@@ -14,6 +14,8 @@ import { GlobalSearchPage } from "./features/search/GlobalSearchPage";
 import { SetupWizardPage } from "./features/setup/SetupWizardPage";
 import { BacklogPage } from "./features/tickets/BacklogPage";
 import { QuickCreateModal } from "./features/tickets/QuickCreateModal";
+import { TicketDetailDrawer } from "./features/tickets/TicketDetailDrawer";
+import { TicketDetailPage } from "./features/tickets/TicketDetailPage";
 import { apiFetch, setCsrfToken } from "./shared/apiClient";
 import { AppShell, NavProject, NavUser } from "./shared/AppShell";
 import { createAppQueryClient, isEditableTarget } from "./shared/queryKeys";
@@ -147,6 +149,15 @@ export function App() {
 
   const projectMatch = path.match(/^\/p\/([A-Z0-9]+)(?:\/(.*))?$/);
   const activeProjectKey = projectMatch?.[1] ?? projects[0]?.key ?? null;
+  const drawerTicketKey = new URLSearchParams(search).get("ticket")?.trim() || null;
+  const fullPageTicketMatch = projectMatch?.[2]?.match(/^tickets\/([^/]+)$/) ?? null;
+  const fullPageTicketKey = fullPageTicketMatch?.[1] ? decodeURIComponent(fullPageTicketMatch[1]) : null;
+
+  const closeTicketDrawer = () => {
+    const params = new URLSearchParams(search);
+    params.delete("ticket");
+    navigate(params.toString() ? `${path}?${params.toString()}` : path);
+  };
 
   const renderContent = () => {
     if (path === "/search") {
@@ -174,6 +185,16 @@ export function App() {
             searchQueryString={search}
             onNavigate={navigate}
             onOpenQuickCreate={() => setQuickCreateOpen(true)}
+          />
+        );
+      }
+      if (fullPageTicketKey) {
+        return (
+          <TicketDetailPage
+            projectKey={pKey}
+            ticketKey={fullPageTicketKey}
+            currentUserId={user.id}
+            onNavigate={navigate}
           />
         );
       }
@@ -265,6 +286,15 @@ export function App() {
         onOpenQuickCreate={() => setQuickCreateOpen(true)}
         onToggleTheme={toggleTheme}
       />
+      {drawerTicketKey && drawerTicketKey !== fullPageTicketKey && (
+        <TicketDetailDrawer
+          ticketKey={drawerTicketKey}
+          projectKey={activeProjectKey}
+          currentUserId={user.id}
+          onClose={closeTicketDrawer}
+          onNavigate={navigate}
+        />
+      )}
     </QueryClientProvider>
   );
 }

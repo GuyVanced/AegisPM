@@ -41,6 +41,13 @@ export const queryKeys = {
       ["projects", projectKey, "tickets", "list", filters] as const,
     detail: (projectKey: string, ticketKey: string) =>
       ["projects", projectKey, "tickets", "detail", ticketKey] as const,
+    byKey: (ticketKey: string) => ["tickets", ticketKey] as const,
+    transitions: (ticketKey: string) => ["tickets", ticketKey, "transitions"] as const,
+    links: (ticketKey: string) => ["tickets", ticketKey, "links"] as const,
+    watchers: (ticketKey: string) => ["tickets", ticketKey, "watchers"] as const,
+    comments: (ticketKey: string) => ["tickets", ticketKey, "comments"] as const,
+    activity: (ticketKey: string) => ["tickets", ticketKey, "activity"] as const,
+    attachments: (ticketKey: string) => ["tickets", ticketKey, "attachments"] as const,
   },
   search: {
     query: (params: SearchQueryParams) => ["search", params] as const,
