@@ -362,6 +362,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/my-work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Work Route */
+        get: operations["my_work_route_api_v1_my_work_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects": {
         parameters: {
             query?: never;
@@ -503,6 +520,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{key}/saved-views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Saved Views Route */
+        get: operations["list_saved_views_route_api_v1_projects__key__saved_views_get"];
+        put?: never;
+        /** Create Saved View Route */
+        post: operations["create_saved_view_route_api_v1_projects__key__saved_views_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/saved-views/{view_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Saved View Route */
+        delete: operations["delete_saved_view_route_api_v1_projects__key__saved_views__view_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{key}/settings": {
         parameters: {
             query?: never;
@@ -549,6 +601,23 @@ export interface paths {
         put?: never;
         /** Unarchive Project Route */
         post: operations["unarchive_project_route_api_v1_projects__key__unarchive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Tickets Route */
+        get: operations["search_tickets_route_api_v1_search_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1265,6 +1334,73 @@ export interface components {
              */
             role: "PROJECT_ADMIN" | "PROJECT_LEAD" | "QA_REVIEWER" | "CONTRIBUTOR" | "VIEWER";
         };
+        /** MyWorkResponse */
+        MyWorkResponse: {
+            /** Assigned Active */
+            assigned_active: components["schemas"]["MyWorkTicketItem"][];
+            summary: components["schemas"]["MyWorkSummary"];
+            /** Urgent Or Blocked */
+            urgent_or_blocked: components["schemas"]["MyWorkTicketItem"][];
+            /** Watched */
+            watched: components["schemas"]["MyWorkTicketItem"][];
+        };
+        /** MyWorkSummary */
+        MyWorkSummary: {
+            /** Assigned Active Count */
+            assigned_active_count: number;
+            /** Overdue Count */
+            overdue_count: number;
+            /** Unread Mentions Count */
+            unread_mentions_count: number;
+            /** Unread Notifications Count */
+            unread_notifications_count: number;
+            /** Urgent Or Blocked Count */
+            urgent_or_blocked_count: number;
+            /** Watched Count */
+            watched_count: number;
+        };
+        /** MyWorkTicketItem */
+        MyWorkTicketItem: {
+            /** Assignee Id */
+            assignee_id: string | null;
+            /** Blocker Reason */
+            blocker_reason: string | null;
+            /** Due Date */
+            due_date: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Overdue */
+            is_overdue: boolean;
+            /** Is Watching */
+            is_watching: boolean;
+            /** Key */
+            key: string;
+            /** Priority */
+            priority: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Key */
+            project_key: string;
+            /** Project Name */
+            project_name: string;
+            /** Status Key */
+            status_key: string;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** PatCreateRequest */
         PatCreateRequest: {
             /**
@@ -1454,6 +1590,131 @@ export interface components {
             reset_token: string;
             /** Reset Url */
             reset_url: string;
+        };
+        /** SavedViewCreateRequest */
+        SavedViewCreateRequest: {
+            /** Name */
+            name: string;
+            /** Query Params */
+            query_params?: {
+                [key: string]: string | string[] | boolean | number | null;
+            };
+            /**
+             * Scope
+             * @default PERSONAL
+             * @enum {string}
+             */
+            scope: "PERSONAL" | "PROJECT";
+        };
+        /** SavedViewListResponse */
+        SavedViewListResponse: {
+            /** Items */
+            items: components["schemas"]["SavedViewRead"][];
+            /** Total Count */
+            total_count: number;
+        };
+        /** SavedViewRead */
+        SavedViewRead: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Owner User Id
+             * Format: uuid
+             */
+            owner_user_id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Query Params */
+            query_params: {
+                [key: string]: unknown;
+            };
+            /** Scope */
+            scope: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** SearchFacets */
+        SearchFacets: {
+            /** By Priority */
+            by_priority?: {
+                [key: string]: number;
+            };
+            /** By Project */
+            by_project?: {
+                [key: string]: number;
+            };
+            /** By Status */
+            by_status?: {
+                [key: string]: number;
+            };
+        };
+        /** SearchResponse */
+        SearchResponse: {
+            facets: components["schemas"]["SearchFacets"];
+            /** Items */
+            items: components["schemas"]["SearchTicketItem"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+            /** Query */
+            query: string;
+            /** Total Count */
+            total_count: number;
+        };
+        /** SearchTicketItem */
+        SearchTicketItem: {
+            /** Assignee Id */
+            assignee_id: string | null;
+            /** Due Date */
+            due_date: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Priority */
+            priority: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Key */
+            project_key: string;
+            /** Project Name */
+            project_name: string;
+            /** Score */
+            score: number;
+            /** Snippet */
+            snippet?: string | null;
+            /** Status Key */
+            status_key: string;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** SessionRead */
         SessionRead: {
@@ -2772,6 +3033,26 @@ export interface operations {
             };
         };
     };
+    my_work_route_api_v1_my_work_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyWorkResponse"];
+                };
+            };
+        };
+    };
     list_my_projects_api_v1_projects_get: {
         parameters: {
             query?: {
@@ -3198,6 +3479,102 @@ export interface operations {
             };
         };
     };
+    list_saved_views_route_api_v1_projects__key__saved_views_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedViewListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_saved_view_route_api_v1_projects__key__saved_views_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedViewCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedViewRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_saved_view_route_api_v1_projects__key__saved_views__view_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                view_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     update_project_settings_api_v1_projects__key__settings_patch: {
         parameters: {
             query?: never;
@@ -3334,6 +3711,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_tickets_route_api_v1_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                project_key?: string | null;
+                status?: string[] | null;
+                priority?: string[] | null;
+                type?: string[] | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
                 };
             };
             /** @description Validation Error */

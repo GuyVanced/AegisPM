@@ -855,6 +855,189 @@
         "title": "MemberRoleUpdateRequest",
         "type": "object"
       },
+      "MyWorkResponse": {
+        "properties": {
+          "assigned_active": {
+            "items": {
+              "$ref": "#/components/schemas/MyWorkTicketItem"
+            },
+            "title": "Assigned Active",
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/MyWorkSummary"
+          },
+          "urgent_or_blocked": {
+            "items": {
+              "$ref": "#/components/schemas/MyWorkTicketItem"
+            },
+            "title": "Urgent Or Blocked",
+            "type": "array"
+          },
+          "watched": {
+            "items": {
+              "$ref": "#/components/schemas/MyWorkTicketItem"
+            },
+            "title": "Watched",
+            "type": "array"
+          }
+        },
+        "required": [
+          "urgent_or_blocked",
+          "assigned_active",
+          "watched",
+          "summary"
+        ],
+        "title": "MyWorkResponse",
+        "type": "object"
+      },
+      "MyWorkSummary": {
+        "properties": {
+          "assigned_active_count": {
+            "title": "Assigned Active Count",
+            "type": "integer"
+          },
+          "overdue_count": {
+            "title": "Overdue Count",
+            "type": "integer"
+          },
+          "unread_mentions_count": {
+            "title": "Unread Mentions Count",
+            "type": "integer"
+          },
+          "unread_notifications_count": {
+            "title": "Unread Notifications Count",
+            "type": "integer"
+          },
+          "urgent_or_blocked_count": {
+            "title": "Urgent Or Blocked Count",
+            "type": "integer"
+          },
+          "watched_count": {
+            "title": "Watched Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "urgent_or_blocked_count",
+          "assigned_active_count",
+          "watched_count",
+          "overdue_count",
+          "unread_mentions_count",
+          "unread_notifications_count"
+        ],
+        "title": "MyWorkSummary",
+        "type": "object"
+      },
+      "MyWorkTicketItem": {
+        "properties": {
+          "assignee_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "blocker_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocker Reason"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_overdue": {
+            "title": "Is Overdue",
+            "type": "boolean"
+          },
+          "is_watching": {
+            "title": "Is Watching",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "status_key": {
+            "title": "Status Key",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "project_id",
+          "project_key",
+          "project_name",
+          "type",
+          "title",
+          "status_key",
+          "priority",
+          "assignee_id",
+          "due_date",
+          "is_overdue",
+          "blocker_reason",
+          "updated_at",
+          "is_watching"
+        ],
+        "title": "MyWorkTicketItem",
+        "type": "object"
+      },
       "PatCreateRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1445,6 +1628,302 @@
           "expires_at"
         ],
         "title": "ResetLinkResponse",
+        "type": "object"
+      },
+      "SavedViewCreateRequest": {
+        "properties": {
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "query_params": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Query Params",
+            "type": "object"
+          },
+          "scope": {
+            "default": "PERSONAL",
+            "enum": [
+              "PERSONAL",
+              "PROJECT"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "SavedViewCreateRequest",
+        "type": "object"
+      },
+      "SavedViewListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SavedViewRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total_count": {
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total_count"
+        ],
+        "title": "SavedViewListResponse",
+        "type": "object"
+      },
+      "SavedViewRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "owner_user_id": {
+            "format": "uuid",
+            "title": "Owner User Id",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "query_params": {
+            "additionalProperties": true,
+            "title": "Query Params",
+            "type": "object"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "owner_user_id",
+          "name",
+          "scope",
+          "query_params",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SavedViewRead",
+        "type": "object"
+      },
+      "SearchFacets": {
+        "properties": {
+          "by_priority": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Priority",
+            "type": "object"
+          },
+          "by_project": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Project",
+            "type": "object"
+          },
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Status",
+            "type": "object"
+          }
+        },
+        "title": "SearchFacets",
+        "type": "object"
+      },
+      "SearchResponse": {
+        "properties": {
+          "facets": {
+            "$ref": "#/components/schemas/SearchFacets"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SearchTicketItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "total_count": {
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query",
+          "items",
+          "total_count",
+          "facets"
+        ],
+        "title": "SearchResponse",
+        "type": "object"
+      },
+      "SearchTicketItem": {
+        "properties": {
+          "assignee_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snippet"
+          },
+          "status_key": {
+            "title": "Status Key",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "project_id",
+          "project_key",
+          "project_name",
+          "type",
+          "title",
+          "status_key",
+          "priority",
+          "assignee_id",
+          "due_date",
+          "updated_at",
+          "score"
+        ],
+        "title": "SearchTicketItem",
         "type": "object"
       },
       "SessionRead": {
@@ -4345,6 +4824,27 @@
         ]
       }
     },
+    "/api/v1/my-work": {
+      "get": {
+        "operationId": "my_work_route_api_v1_my_work_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyWorkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Work Route",
+        "tags": [
+          "search"
+        ]
+      }
+    },
     "/api/v1/projects": {
       "get": {
         "operationId": "list_my_projects_api_v1_projects_get",
@@ -4992,6 +5492,143 @@
         ]
       }
     },
+    "/api/v1/projects/{key}/saved-views": {
+      "get": {
+        "operationId": "list_saved_views_route_api_v1_projects__key__saved_views_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedViewListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Saved Views Route",
+        "tags": [
+          "search"
+        ]
+      },
+      "post": {
+        "operationId": "create_saved_view_route_api_v1_projects__key__saved_views_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedViewCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedViewRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Saved View Route",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/saved-views/{view_id}": {
+      "delete": {
+        "operationId": "delete_saved_view_route_api_v1_projects__key__saved_views__view_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "view_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "View Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Saved View Route",
+        "tags": [
+          "search"
+        ]
+      }
+    },
     "/api/v1/projects/{key}/settings": {
       "patch": {
         "operationId": "update_project_settings_api_v1_projects__key__settings_patch",
@@ -5413,6 +6050,152 @@
         "summary": "Unarchive Project Route",
         "tags": [
           "projects"
+        ]
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "search_tickets_route_api_v1_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Key"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "priority",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Priority"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Tickets Route",
+        "tags": [
+          "search"
         ]
       }
     },

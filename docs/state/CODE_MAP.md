@@ -88,6 +88,7 @@
 - `audit.router` -> `/api/v1/admin/audit-events` tags=['audit']
 - `tickets.router` -> `/api/v1` tags=['tickets']
 - `tickets.collaboration_router` -> `/api/v1` tags=['tickets']
+- `tickets.search_router` -> `/api/v1` tags=['search']
 - `attachments.router` -> `/api/v1` tags=['attachments']
 
 ## 4. Module Boundaries (`pyproject.toml` `import-linter`)

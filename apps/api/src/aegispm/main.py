@@ -29,6 +29,7 @@ from aegispm.shared.ids import new_uuid7
 from aegispm.shared.logging import configure_logging
 from aegispm.tickets.collaboration_router import router as ticket_collaboration_router
 from aegispm.tickets.router import router as tickets_router
+from aegispm.tickets.search_router import router as ticket_search_router
 
 configure_logging()
 log = structlog.get_logger(__name__)
@@ -49,6 +50,7 @@ app.include_router(feature_flags_router)
 app.include_router(audit_router)
 app.include_router(tickets_router)
 app.include_router(ticket_collaboration_router)
+app.include_router(ticket_search_router)
 app.include_router(attachments_router)
 
 
