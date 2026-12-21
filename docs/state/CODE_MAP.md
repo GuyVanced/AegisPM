@@ -103,6 +103,7 @@
 - `tickets.search_router` -> `/api/v1` tags=['search']
 - `attachments.router` -> `/api/v1` tags=['attachments']
 - `notifications.router` -> `/api/v1/notifications` tags=['notifications']
+- `notifications.slack_router` -> `/api/v1` tags=['slack']
 - `sprints.router` -> `/api/v1` tags=['sprints']
 
 ## 4. Module Boundaries (`pyproject.toml` `import-linter`)

@@ -20,6 +20,7 @@ from aegispm.identity.admin_router import router as admin_users_router
 from aegispm.identity.router import router as auth_router
 from aegispm.identity.setup_router import router as setup_router
 from aegispm.notifications.router import router as notifications_router
+from aegispm.notifications.slack_router import router as slack_router
 from aegispm.projects.feature_flags_router import router as feature_flags_router
 from aegispm.projects.members_router import router as project_members_router
 from aegispm.projects.router import router as projects_router
@@ -56,6 +57,7 @@ app.include_router(ticket_collaboration_router)
 app.include_router(ticket_search_router)
 app.include_router(attachments_router)
 app.include_router(notifications_router)
+app.include_router(slack_router)
 app.include_router(sprints_router)
 
 

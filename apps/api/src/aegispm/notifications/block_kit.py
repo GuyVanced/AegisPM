@@ -219,6 +219,7 @@ def render_block_kit_payload(
             mentioned_refs=mentioned_refs,
         )
     return {
+        "project_id": str(event.project_id),
         "channel": channel_id,
         "text": fallback_text,
         "blocks": blocks,

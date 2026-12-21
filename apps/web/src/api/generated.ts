@@ -657,6 +657,111 @@ export interface paths {
         patch: operations["update_project_settings_api_v1_projects__key__settings_patch"];
         trace?: never;
     };
+    "/api/v1/projects/{key}/slack/bindings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Slack Bindings Route */
+        get: operations["list_slack_bindings_route_api_v1_projects__key__slack_bindings_get"];
+        put?: never;
+        /** Create Slack Binding Route */
+        post: operations["create_slack_binding_route_api_v1_projects__key__slack_bindings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/slack/bindings/{binding_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Slack Binding Route */
+        delete: operations["delete_slack_binding_route_api_v1_projects__key__slack_bindings__binding_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Slack Binding Route */
+        patch: operations["update_slack_binding_route_api_v1_projects__key__slack_bindings__binding_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/slack/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Slack Deliveries Route */
+        get: operations["list_slack_deliveries_route_api_v1_projects__key__slack_deliveries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/slack/outbox/{outbox_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Slack Outbox Route */
+        post: operations["retry_slack_outbox_route_api_v1_projects__key__slack_outbox__outbox_id__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/slack/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Slack Rules Route */
+        get: operations["list_slack_rules_route_api_v1_projects__key__slack_rules_get"];
+        /** Update Slack Rules Route */
+        put: operations["update_slack_rules_route_api_v1_projects__key__slack_rules_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/slack/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Test Slack Binding Route */
+        post: operations["test_slack_binding_route_api_v1_projects__key__slack_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{key}/sprints": {
         parameters: {
             query?: never;
@@ -1744,6 +1849,77 @@ export interface components {
              */
             user_id: string;
         };
+        /** NotificationRuleItemUpdate */
+        NotificationRuleItemUpdate: {
+            /**
+             * Delivery Mode
+             * @default REALTIME
+             * @enum {string}
+             */
+            delivery_mode: "REALTIME" | "DIGEST";
+            /** Enabled */
+            enabled: boolean;
+            /** Event Type */
+            event_type: string;
+            /** Filter Json */
+            filter_json?: {
+                [key: string]: unknown;
+            };
+        };
+        /** NotificationRuleListResponse */
+        NotificationRuleListResponse: {
+            /** Items */
+            items: components["schemas"]["NotificationRuleRead"][];
+        };
+        /** NotificationRuleRead */
+        NotificationRuleRead: {
+            /**
+             * Binding Id
+             * Format: uuid
+             */
+            binding_id: string;
+            /** Coalesce Sec */
+            coalesce_sec: number;
+            /**
+             * Delivery Mode
+             * @enum {string}
+             */
+            delivery_mode: "REALTIME" | "DIGEST";
+            /** Enabled */
+            enabled: boolean;
+            /** Event Type */
+            event_type: string;
+            /** Filter Json */
+            filter_json: {
+                [key: string]: unknown;
+            };
+            /** Id */
+            id: string | null;
+        };
+        /** NotificationRulesUpdateRequest */
+        NotificationRulesUpdateRequest: {
+            /** Binding Id */
+            binding_id?: string | null;
+            /** Rules */
+            rules: components["schemas"]["NotificationRuleItemUpdate"][];
+        };
+        /** OutboxRetryResponse */
+        OutboxRetryResponse: {
+            /** Attempts */
+            attempts: number;
+            /**
+             * Next Attempt At
+             * Format: date-time
+             */
+            next_attempt_at: string;
+            /**
+             * Outbox Id
+             * Format: uuid
+             */
+            outbox_id: string;
+            /** Status */
+            status: string;
+        };
         /** PatCreateRequest */
         PatCreateRequest: {
             /**
@@ -2119,6 +2295,184 @@ export interface components {
             app_name: string;
             /** Initialized */
             initialized: boolean;
+        };
+        /** SlackBindingCreateRequest */
+        SlackBindingCreateRequest: {
+            /**
+             * Allow Public Channel
+             * @default false
+             */
+            allow_public_channel: boolean;
+            /**
+             * Digest Time Local
+             * @default 09:15
+             */
+            digest_time_local: string;
+            /** Override Bot Token */
+            override_bot_token?: string | null;
+            /** Quiet Hours Json */
+            quiet_hours_json?: {
+                [key: string]: unknown;
+            };
+            /** Slack Channel Id */
+            slack_channel_id: string;
+        };
+        /** SlackBindingListResponse */
+        SlackBindingListResponse: {
+            /** Items */
+            items: components["schemas"]["SlackBindingRead"][];
+        };
+        /** SlackBindingRead */
+        SlackBindingRead: {
+            /** Allow Public Channel */
+            allow_public_channel: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Digest Time Local */
+            digest_time_local: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Private */
+            is_private: boolean;
+            /** Last Verified At */
+            last_verified_at: string | null;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Quiet Hours Json */
+            quiet_hours_json: {
+                [key: string]: unknown;
+            };
+            /** Slack Channel Id */
+            slack_channel_id: string;
+            /** Slack Channel Name */
+            slack_channel_name: string;
+            /** Status */
+            status: string;
+            /** Token Configured */
+            token_configured: boolean;
+            /** Token Fingerprint */
+            token_fingerprint: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** SlackBindingUpdateRequest */
+        SlackBindingUpdateRequest: {
+            /** Allow Public Channel */
+            allow_public_channel?: boolean | null;
+            /**
+             * Clear Override Token
+             * @default false
+             */
+            clear_override_token: boolean;
+            /** Digest Time Local */
+            digest_time_local?: string | null;
+            /** Override Bot Token */
+            override_bot_token?: string | null;
+            /** Quiet Hours Json */
+            quiet_hours_json?: {
+                [key: string]: unknown;
+            } | null;
+            /** Status */
+            status?: ("ACTIVE" | "DISABLED") | null;
+        };
+        /** SlackDeliveryListResponse */
+        SlackDeliveryListResponse: {
+            /** Items */
+            items: components["schemas"]["SlackDeliveryRead"][];
+            /** Total Count */
+            total_count: number;
+        };
+        /** SlackDeliveryRead */
+        SlackDeliveryRead: {
+            /** Attempt Number */
+            attempt_number: number;
+            /**
+             * Binding Id
+             * Format: uuid
+             */
+            binding_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Error Code */
+            error_code: string | null;
+            /** Error Message */
+            error_message: string | null;
+            /** Event Type */
+            event_type: string;
+            /** Http Status */
+            http_status: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Latency Ms */
+            latency_ms: number | null;
+            /**
+             * Outbox Id
+             * Format: uuid
+             */
+            outbox_id: string;
+            /** Outbox Status */
+            outbox_status: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Provider Message Ts */
+            provider_message_ts: string | null;
+            /** Status */
+            status: string;
+        };
+        /** SlackTestRequest */
+        SlackTestRequest: {
+            /**
+             * Allow Public Channel
+             * @default false
+             */
+            allow_public_channel: boolean;
+            /** Binding Id */
+            binding_id?: string | null;
+            /** Override Bot Token */
+            override_bot_token?: string | null;
+            /** Slack Channel Id */
+            slack_channel_id?: string | null;
+        };
+        /** SlackTestResponse */
+        SlackTestResponse: {
+            /** Channel Id */
+            channel_id: string;
+            /** Channel Name */
+            channel_name?: string | null;
+            /** Is Member */
+            is_member?: boolean | null;
+            /** Is Private */
+            is_private?: boolean | null;
+            /** Message Ts */
+            message_ts?: string | null;
+            /** Ok */
+            ok: boolean;
+            /**
+             * Verified At
+             * Format: date-time
+             */
+            verified_at: string;
         };
         /** SprintCompleteRequest */
         SprintCompleteRequest: {
@@ -4402,6 +4756,308 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProjectRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_slack_bindings_route_api_v1_projects__key__slack_bindings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlackBindingListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_slack_binding_route_api_v1_projects__key__slack_bindings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SlackBindingCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlackBindingRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_slack_binding_route_api_v1_projects__key__slack_bindings__binding_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                binding_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_slack_binding_route_api_v1_projects__key__slack_bindings__binding_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                binding_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SlackBindingUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlackBindingRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_slack_deliveries_route_api_v1_projects__key__slack_deliveries_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                event_type?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlackDeliveryListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_slack_outbox_route_api_v1_projects__key__slack_outbox__outbox_id__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                outbox_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutboxRetryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_slack_rules_route_api_v1_projects__key__slack_rules_get: {
+        parameters: {
+            query?: {
+                binding_id?: string | null;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationRuleListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_slack_rules_route_api_v1_projects__key__slack_rules_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationRulesUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationRuleListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_slack_binding_route_api_v1_projects__key__slack_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SlackTestRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlackTestResponse"];
                 };
             };
             /** @description Validation Error */

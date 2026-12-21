@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     slack_mode: str = "fake"
     slack_api_base_url: str = "http://fake-slack:9090/api"
     slack_socket_url: str = "ws://fake-slack:9090/ws/socket-mode"
+    slack_bot_token: str = ""
+    slack_app_token: str = ""
 
 
 @lru_cache(maxsize=1)
