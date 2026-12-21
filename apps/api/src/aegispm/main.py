@@ -29,7 +29,7 @@ from aegispm.shared.db import get_engine
 from aegispm.shared.errors import register_exception_handlers
 from aegispm.shared.ids import new_uuid7
 from aegispm.shared.logging import configure_logging
-from aegispm.sprints import models as _sprints_models  # noqa: F401
+from aegispm.sprints.router import router as sprints_router
 from aegispm.tickets.collaboration_router import router as ticket_collaboration_router
 from aegispm.tickets.router import router as tickets_router
 from aegispm.tickets.search_router import router as ticket_search_router
@@ -56,6 +56,7 @@ app.include_router(ticket_collaboration_router)
 app.include_router(ticket_search_router)
 app.include_router(attachments_router)
 app.include_router(notifications_router)
+app.include_router(sprints_router)
 
 
 class HealthResponse(BaseModel):

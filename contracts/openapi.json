@@ -2205,6 +2205,623 @@
         "title": "SetupStatusResponse",
         "type": "object"
       },
+      "SprintCompleteRequest": {
+        "properties": {
+          "rollover_destination": {
+            "enum": [
+              "BACKLOG",
+              "NEXT_SPRINT"
+            ],
+            "title": "Rollover Destination",
+            "type": "string"
+          },
+          "target_sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Sprint Id"
+          }
+        },
+        "required": [
+          "rollover_destination"
+        ],
+        "title": "SprintCompleteRequest",
+        "type": "object"
+      },
+      "SprintCompleteResponse": {
+        "properties": {
+          "rolled_over_ticket_count": {
+            "title": "Rolled Over Ticket Count",
+            "type": "integer"
+          },
+          "rolled_over_ticket_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rolled Over Ticket Keys",
+            "type": "array"
+          },
+          "rollover_destination": {
+            "enum": [
+              "BACKLOG",
+              "NEXT_SPRINT"
+            ],
+            "title": "Rollover Destination",
+            "type": "string"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/SprintSnapshotRead"
+          },
+          "sprint": {
+            "$ref": "#/components/schemas/SprintRead"
+          },
+          "target_sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Sprint Id"
+          }
+        },
+        "required": [
+          "sprint",
+          "snapshot",
+          "rolled_over_ticket_count",
+          "rolled_over_ticket_keys",
+          "rollover_destination",
+          "target_sprint_id"
+        ],
+        "title": "SprintCompleteResponse",
+        "type": "object"
+      },
+      "SprintCreateRequest": {
+        "properties": {
+          "capacity_points": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity Points"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "goal": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Goal",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "SprintCreateRequest",
+        "type": "object"
+      },
+      "SprintListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SprintRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "SprintListResponse",
+        "type": "object"
+      },
+      "SprintRead": {
+        "properties": {
+          "capacity_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity Points"
+          },
+          "committed_points": {
+            "title": "Committed Points",
+            "type": "integer"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "goal": {
+            "title": "Goal",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/SprintSummaryMetrics"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "name",
+          "goal",
+          "status",
+          "start_date",
+          "end_date",
+          "capacity_points",
+          "committed_points",
+          "started_at",
+          "completed_at",
+          "version",
+          "created_at",
+          "updated_at",
+          "metrics"
+        ],
+        "title": "SprintRead",
+        "type": "object"
+      },
+      "SprintScopeEventListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SprintScopeEventRead"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "SprintScopeEventListResponse",
+        "type": "object"
+      },
+      "SprintScopeEventRead": {
+        "properties": {
+          "actor_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Id"
+          },
+          "change_type": {
+            "title": "Change Type",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "sprint_id": {
+            "format": "uuid",
+            "title": "Sprint Id",
+            "type": "string"
+          },
+          "story_points_at_change": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Story Points At Change"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "ticket_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket Key"
+          }
+        },
+        "required": [
+          "id",
+          "sprint_id",
+          "project_id",
+          "ticket_id",
+          "ticket_key",
+          "change_type",
+          "story_points_at_change",
+          "actor_id",
+          "created_at"
+        ],
+        "title": "SprintScopeEventRead",
+        "type": "object"
+      },
+      "SprintSnapshotRead": {
+        "properties": {
+          "completed_points": {
+            "title": "Completed Points",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "metrics_json": {
+            "additionalProperties": true,
+            "title": "Metrics Json",
+            "type": "object"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "scope_added_points": {
+            "title": "Scope Added Points",
+            "type": "integer"
+          },
+          "scope_removed_points": {
+            "title": "Scope Removed Points",
+            "type": "integer"
+          },
+          "snapshot_date": {
+            "format": "date",
+            "title": "Snapshot Date",
+            "type": "string"
+          },
+          "sprint_id": {
+            "format": "uuid",
+            "title": "Sprint Id",
+            "type": "string"
+          },
+          "total_points": {
+            "title": "Total Points",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "sprint_id",
+          "project_id",
+          "snapshot_date",
+          "total_points",
+          "completed_points",
+          "scope_added_points",
+          "scope_removed_points",
+          "metrics_json",
+          "created_at"
+        ],
+        "title": "SprintSnapshotRead",
+        "type": "object"
+      },
+      "SprintStartRequest": {
+        "properties": {
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          }
+        },
+        "title": "SprintStartRequest",
+        "type": "object"
+      },
+      "SprintSummaryMetrics": {
+        "properties": {
+          "completed_points": {
+            "default": 0,
+            "title": "Completed Points",
+            "type": "integer"
+          },
+          "completed_tickets": {
+            "default": 0,
+            "title": "Completed Tickets",
+            "type": "integer"
+          },
+          "incomplete_points": {
+            "default": 0,
+            "title": "Incomplete Points",
+            "type": "integer"
+          },
+          "incomplete_tickets": {
+            "default": 0,
+            "title": "Incomplete Tickets",
+            "type": "integer"
+          },
+          "scope_added_count": {
+            "default": 0,
+            "title": "Scope Added Count",
+            "type": "integer"
+          },
+          "scope_removed_count": {
+            "default": 0,
+            "title": "Scope Removed Count",
+            "type": "integer"
+          },
+          "total_points": {
+            "default": 0,
+            "title": "Total Points",
+            "type": "integer"
+          },
+          "total_tickets": {
+            "default": 0,
+            "title": "Total Tickets",
+            "type": "integer"
+          }
+        },
+        "title": "SprintSummaryMetrics",
+        "type": "object"
+      },
+      "SprintTicketAssignRequest": {
+        "properties": {
+          "ticket_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Ticket Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ticket_ids"
+        ],
+        "title": "SprintTicketAssignRequest",
+        "type": "object"
+      },
+      "SprintUpdateRequest": {
+        "properties": {
+          "capacity_points": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity Points"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          }
+        },
+        "title": "SprintUpdateRequest",
+        "type": "object"
+      },
       "SubtaskCreateRequest": {
         "additionalProperties": false,
         "properties": {
@@ -6024,6 +6641,683 @@
         "summary": "Update Project Settings",
         "tags": [
           "projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints": {
+      "get": {
+        "operationId": "list_sprints_endpoint_api_v1_projects__key__sprints_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_archived",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Archived",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Sprints Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      },
+      "post": {
+        "operationId": "create_sprint_endpoint_api_v1_projects__key__sprints_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SprintCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Sprint Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}": {
+      "get": {
+        "operationId": "get_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Sprint Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      },
+      "patch": {
+        "operationId": "update_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SprintUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Sprint Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/archive": {
+      "post": {
+        "operationId": "archive_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__archive_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Archive Sprint Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/cancel": {
+      "post": {
+        "operationId": "cancel_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Sprint Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/complete": {
+      "post": {
+        "operationId": "complete_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__complete_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SprintCompleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintCompleteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete Sprint Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/scope-events": {
+      "get": {
+        "operationId": "list_sprint_scope_events_endpoint_api_v1_projects__key__sprints__sprint_id__scope_events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintScopeEventListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Sprint Scope Events Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/snapshot": {
+      "get": {
+        "operationId": "get_sprint_snapshot_endpoint_api_v1_projects__key__sprints__sprint_id__snapshot_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintSnapshotRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Sprint Snapshot Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/start": {
+      "post": {
+        "operationId": "start_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__start_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SprintStartRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Sprint Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/tickets": {
+      "post": {
+        "operationId": "assign_sprint_tickets_endpoint_api_v1_projects__key__sprints__sprint_id__tickets_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SprintTicketAssignRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Assign Sprint Tickets Endpoint",
+        "tags": [
+          "sprints"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/sprints/{sprint_id}/tickets/{ticket_id}": {
+      "delete": {
+        "operationId": "remove_sprint_ticket_endpoint_api_v1_projects__key__sprints__sprint_id__tickets__ticket_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sprint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sprint Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Sprint Ticket Endpoint",
+        "tags": [
+          "sprints"
         ]
       }
     },

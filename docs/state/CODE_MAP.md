@@ -47,6 +47,11 @@
 - `authorize_global(actor: Actor, action: str, *, target_user_id: UUID | None=…, members_can_create_projects: bool=…) -> None`
 - `authorize_project(actor: Actor, action: str, project: ProjectContext | None, membership_role: str | None, *, override: bool=…) -> bool`
 - `compute_project_permissions(actor: Actor, project: ProjectContext, membership_role: str | None) -> PermissionSummary`
+### `sprints/service.py`
+- `async list_project_sprints(session: Session, *, project: Project, include_archived: bool=…) -> SprintListResponse`
+- `async get_sprint_detail(session: Session, *, project: Project, sprint_id: UUID) -> SprintRead`
+- `async create_sprint(session: Session, *, project: Project, actor: Actor, payload: SprintCreateRequest, actor_ip: str | None=…, request_id: str | None=…) -> SprintRead`
+- `async update_sprint(session: Session, *, project: Project, sprint_id: UUID, actor: Actor, payload: SprintUpdateRequest, actor_ip: str | None=…, request_id: str | None=…) -> SprintRead`
 ### `tickets/collaboration_service.py`
 - `async list_ticket_links(session: Session, *, ticket: Ticket, actor: Actor) -> TicketLinkListResponse`
 - `async create_ticket_link(session: Session, *, ticket: Ticket, project: Project, actor: Actor, payload: TicketLinkCreateRequest, actor_ip: str | None=…, request_id: str | None=…) -> TicketLinkRead`
@@ -97,6 +102,7 @@
 - `tickets.search_router` -> `/api/v1` tags=['search']
 - `attachments.router` -> `/api/v1` tags=['attachments']
 - `notifications.router` -> `/api/v1/notifications` tags=['notifications']
+- `sprints.router` -> `/api/v1` tags=['sprints']
 
 ## 4. Module Boundaries (`pyproject.toml` `import-linter`)
 - `shared` !-> `identity, rbac, audit, projects, workflows, sprints, tickets, attachments, notifications, reports, imports`
