@@ -345,6 +345,34 @@
         "title": "Body_upload_ticket_attachment_route_api_v1_tickets__ticket_key__attachments_post",
         "type": "object"
       },
+      "BulkTicketFailure": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "default": 422,
+            "title": "Status",
+            "type": "integer"
+          },
+          "ticket_key": {
+            "title": "Ticket Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_key",
+          "code",
+          "reason"
+        ],
+        "title": "BulkTicketFailure",
+        "type": "object"
+      },
       "CommentCreateRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3067,6 +3095,198 @@
         "title": "TicketActivityListResponse",
         "type": "object"
       },
+      "TicketBulkMutateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assignee_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Id"
+          },
+          "blocker_reason": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocker Reason"
+          },
+          "fast_close": {
+            "default": false,
+            "title": "Fast Close",
+            "type": "boolean"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 50,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label Ids"
+          },
+          "label_mode": {
+            "default": "replace",
+            "enum": [
+              "replace",
+              "add",
+              "remove"
+            ],
+            "title": "Label Mode",
+            "type": "string"
+          },
+          "override_unfinished_subtasks": {
+            "default": false,
+            "title": "Override Unfinished Subtasks",
+            "type": "boolean"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "enum": [
+                  "URGENT",
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Id"
+          },
+          "status_key": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Key"
+          },
+          "ticket_keys": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Ticket Keys",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ticket_keys"
+        ],
+        "title": "TicketBulkMutateRequest",
+        "type": "object"
+      },
+      "TicketBulkMutateResponse": {
+        "properties": {
+          "failed_count": {
+            "title": "Failed Count",
+            "type": "integer"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/BulkTicketFailure"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "succeeded": {
+            "items": {
+              "$ref": "#/components/schemas/TicketRead"
+            },
+            "title": "Succeeded",
+            "type": "array"
+          },
+          "succeeded_count": {
+            "title": "Succeeded Count",
+            "type": "integer"
+          },
+          "succeeded_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Succeeded Keys",
+            "type": "array"
+          },
+          "total_requested": {
+            "title": "Total Requested",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "succeeded",
+          "succeeded_keys",
+          "failures",
+          "total_requested",
+          "succeeded_count",
+          "failed_count"
+        ],
+        "title": "TicketBulkMutateResponse",
+        "type": "object"
+      },
       "TicketCreateRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3167,6 +3387,18 @@
             ],
             "title": "Priority",
             "type": "string"
+          },
+          "sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Id"
           },
           "status_key": {
             "anyOf": [
@@ -3376,6 +3608,22 @@
             ],
             "title": "Resolution"
           },
+          "rollover_count": {
+            "title": "Rollover Count",
+            "type": "integer"
+          },
+          "sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Id"
+          },
           "started_at": {
             "anyOf": [
               {
@@ -3455,7 +3703,9 @@
           "reporter_id",
           "epic_id",
           "parent_ticket_id",
+          "sprint_id",
           "story_points",
+          "rollover_count",
           "due_date",
           "rank",
           "blocker_reason",
@@ -3764,6 +4014,22 @@
             ],
             "title": "Resolution"
           },
+          "rollover_count": {
+            "title": "Rollover Count",
+            "type": "integer"
+          },
+          "sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Id"
+          },
           "started_at": {
             "anyOf": [
               {
@@ -3836,7 +4102,9 @@
           "reporter_id",
           "epic_id",
           "parent_ticket_id",
+          "sprint_id",
           "story_points",
+          "rollover_count",
           "due_date",
           "rank",
           "blocker_reason",
@@ -4173,6 +4441,22 @@
             ],
             "title": "Resolution"
           },
+          "rollover_count": {
+            "title": "Rollover Count",
+            "type": "integer"
+          },
+          "sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Id"
+          },
           "started_at": {
             "anyOf": [
               {
@@ -4259,7 +4543,9 @@
           "reporter_id",
           "epic_id",
           "parent_ticket_id",
+          "sprint_id",
           "story_points",
+          "rollover_count",
           "due_date",
           "rank",
           "blocker_reason",
@@ -4399,6 +4685,18 @@
               }
             ],
             "title": "Priority"
+          },
+          "sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Id"
           },
           "story_points": {
             "anyOf": [
@@ -7471,6 +7769,33 @@
           },
           {
             "in": "query",
+            "name": "sprint_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sprint Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "backlog_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Backlog Only",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
             "name": "top_level_only",
             "required": false,
             "schema": {
@@ -7646,6 +7971,58 @@
           }
         },
         "summary": "Create Ticket Route",
+        "tags": [
+          "tickets"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/tickets/bulk": {
+      "post": {
+        "operationId": "bulk_mutate_tickets_route_api_v1_projects__key__tickets_bulk_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketBulkMutateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketBulkMutateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Bulk Mutate Tickets Route",
         "tags": [
           "tickets"
         ]

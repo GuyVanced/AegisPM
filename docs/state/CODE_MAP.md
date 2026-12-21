@@ -65,11 +65,12 @@
 - `async list_ticket_activity(session: Session, *, ticket: Ticket, project: Project, actor: Actor, limit: int=…) -> TicketActivityListResponse`
 ### `tickets/service.py`
 - `async allocate_next_ticket_number(session: Session, project_id: UUID) -> int`
+- `async bulk_mutate_tickets(session: Session, *, project: Project, role: str | None, actor: Actor, payload: TicketBulkMutateRequest, actor_ip: str | None=…, request_id: str | None=…) -> TicketBulkMutateResponse`
 - `async create_ticket(session: Session, *, project: Project, role: str | None, actor: Actor, payload: TicketCreateRequest, actor_ip: str | None=…, request_id: str | None=…) -> TicketDetailResponse`
 - `async get_ticket_allowed_transitions(session: Session, *, ticket: Ticket, project: Project, role: str | None, actor: Actor) -> AllowedTransitionsResponse`
 - `async hydrate_ticket_detail(session: Session, *, ticket: Ticket, project_key: str, actor_id: UUID) -> TicketDetailResponse`
 - `async hydrate_tickets(session: Session, *, tickets: list[Ticket], project_key: str, actor_id: UUID) -> list[TicketRead]`
-- `async list_project_tickets(session: Session, *, project: Project, actor_id: UUID, statuses: list[str] | None=…, priorities: list[str] | None=…, types: list[str] | None=…, assignee_id: UUID | None=…, unassigned: bool=…, label_id: UUID | None=…, epic_id: UUID | None=…, parent_ticket_id: UUID | None=…, top_level_only: bool=…, q: str | None=…, sort: TicketSortField=…, order: SortOrder=…, cursor: str | None=…, limit: int=…) -> TicketListResponse`
+- `async list_project_tickets(session: Session, *, project: Project, actor_id: UUID, statuses: list[str] | None=…, priorities: list[str] | None=…, types: list[str] | None=…, assignee_id: UUID | None=…, unassigned: bool=…, label_id: UUID | None=…, epic_id: UUID | None=…, parent_ticket_id: UUID | None=…, sprint_id: UUID | None=…, backlog_only: bool=…, top_level_only: bool=…, q: str | None=…, sort: TicketSortField=…, order: SortOrder=…, cursor: str | None=…, limit: int=…) -> TicketListResponse`
 - `async load_and_authorize_ticket(session: Session, *, actor: Actor, ticket_key: str, action: str) -> tuple[Ticket, Project, str | None]`
 - `async rebalance_project_ranks(session: Session, project_id: UUID) -> None`
 - `async soft_delete_ticket(session: Session, *, ticket: Ticket, project: Project, role: str | None, actor: Actor, if_match: str | None=…, actor_ip: str | None=…, request_id: str | None=…) -> None`

@@ -21,6 +21,11 @@ from aegispm.tickets._helpers import (
     _serialize_audit_value,
     rebalance_project_ranks,
 )
+from aegispm.tickets._sprint_sync import (
+    load_and_check_removable_sprint,
+    record_ticket_sprint_scope_change,
+    validate_target_sprint,
+)
 from aegispm.tickets._validators import (
     _check_contributor_assignee_change,
     _validate_assignee,
@@ -183,6 +188,23 @@ async def update_ticket(
         fields_set=fields_set,
     )
 
+    sprint_changed = "sprint_id" in fields_set and payload.sprint_id != ticket.sprint_id
+    new_sprint = None
+    old_sprint = None
+    if sprint_changed:
+        if payload.sprint_id is not None:
+            new_sprint = await validate_target_sprint(
+                session,
+                project_id=project.id,
+                sprint_id=payload.sprint_id,
+            )
+        if ticket.sprint_id is not None:
+            old_sprint = await load_and_check_removable_sprint(
+                session,
+                project_id=project.id,
+                sprint_id=ticket.sprint_id,
+            )
+
     update_values: dict[str, Any] = {}
     before_diff: dict[str, Any] = {}
     after_diff: dict[str, Any] = {}
@@ -197,7 +219,7 @@ async def update_ticket(
     for non_null in ("title", "description_md", "type", "priority"):
         if non_null in fields_set and getattr(payload, non_null) is not None:
             _stage(non_null, getattr(payload, non_null))
-    for nullable in ("assignee_id", "epic_id", "parent_ticket_id", "story_points", "due_date"):
+    for nullable in ("assignee_id", "epic_id", "parent_ticket_id", "sprint_id", "story_points", "due_date"):
         if nullable in fields_set:
             _stage(nullable, getattr(payload, nullable))
 
@@ -240,6 +262,15 @@ async def update_ticket(
             session,
             ticket_id=ticket_id,
             project_key=project_key,
+            actor_id=actor.user_id,
+        )
+
+    if sprint_changed:
+        record_ticket_sprint_scope_change(
+            session,
+            ticket=ticket,
+            old_sprint=old_sprint,
+            new_sprint=new_sprint,
             actor_id=actor.user_id,
         )
 

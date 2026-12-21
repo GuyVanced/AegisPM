@@ -68,6 +68,8 @@ function makeTicket(overrides: Partial<TicketItem>): TicketItem {
     reporter_id: "u1",
     epic_id: null,
     parent_ticket_id: null,
+    sprint_id: null,
+    rollover_count: 0,
     story_points: 3,
     due_date: "2026-12-30",
     rank: "0|hzzzzz:",

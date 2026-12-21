@@ -640,6 +640,178 @@ export interface paths {
         patch: operations["update_project_settings_api_v1_projects__key__settings_patch"];
         trace?: never;
     };
+    "/api/v1/projects/{key}/sprints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sprints Endpoint */
+        get: operations["list_sprints_endpoint_api_v1_projects__key__sprints_get"];
+        put?: never;
+        /** Create Sprint Endpoint */
+        post: operations["create_sprint_endpoint_api_v1_projects__key__sprints_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Sprint Endpoint */
+        get: operations["get_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Sprint Endpoint */
+        patch: operations["update_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Archive Sprint Endpoint */
+        post: operations["archive_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__archive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Sprint Endpoint */
+        post: operations["cancel_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complete Sprint Endpoint */
+        post: operations["complete_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/scope-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sprint Scope Events Endpoint */
+        get: operations["list_sprint_scope_events_endpoint_api_v1_projects__key__sprints__sprint_id__scope_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Sprint Snapshot Endpoint */
+        get: operations["get_sprint_snapshot_endpoint_api_v1_projects__key__sprints__sprint_id__snapshot_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Sprint Endpoint */
+        post: operations["start_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__start_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Assign Sprint Tickets Endpoint */
+        post: operations["assign_sprint_tickets_endpoint_api_v1_projects__key__sprints__sprint_id__tickets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/sprints/{sprint_id}/tickets/{ticket_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Sprint Ticket Endpoint */
+        delete: operations["remove_sprint_ticket_endpoint_api_v1_projects__key__sprints__sprint_id__tickets__ticket_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{key}/tickets": {
         parameters: {
             query?: never;
@@ -652,6 +824,23 @@ export interface paths {
         put?: never;
         /** Create Ticket Route */
         post: operations["create_ticket_route_api_v1_projects__key__tickets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/tickets/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bulk Mutate Tickets Route */
+        post: operations["bulk_mutate_tickets_route_api_v1_projects__key__tickets_bulk_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1183,6 +1372,20 @@ export interface components {
              * Format: binary
              */
             file: string;
+        };
+        /** BulkTicketFailure */
+        BulkTicketFailure: {
+            /** Code */
+            code: string;
+            /** Reason */
+            reason: string;
+            /**
+             * Status
+             * @default 422
+             */
+            status: number;
+            /** Ticket Key */
+            ticket_key: string;
         };
         /** CommentCreateRequest */
         CommentCreateRequest: {
@@ -1900,6 +2103,250 @@ export interface components {
             /** Initialized */
             initialized: boolean;
         };
+        /** SprintCompleteRequest */
+        SprintCompleteRequest: {
+            /**
+             * Rollover Destination
+             * @enum {string}
+             */
+            rollover_destination: "BACKLOG" | "NEXT_SPRINT";
+            /** Target Sprint Id */
+            target_sprint_id?: string | null;
+        };
+        /** SprintCompleteResponse */
+        SprintCompleteResponse: {
+            /** Rolled Over Ticket Count */
+            rolled_over_ticket_count: number;
+            /** Rolled Over Ticket Keys */
+            rolled_over_ticket_keys: string[];
+            /**
+             * Rollover Destination
+             * @enum {string}
+             */
+            rollover_destination: "BACKLOG" | "NEXT_SPRINT";
+            snapshot: components["schemas"]["SprintSnapshotRead"];
+            sprint: components["schemas"]["SprintRead"];
+            /** Target Sprint Id */
+            target_sprint_id: string | null;
+        };
+        /** SprintCreateRequest */
+        SprintCreateRequest: {
+            /** Capacity Points */
+            capacity_points?: number | null;
+            /** End Date */
+            end_date?: string | null;
+            /**
+             * Goal
+             * @default
+             */
+            goal: string;
+            /** Name */
+            name: string;
+            /** Start Date */
+            start_date?: string | null;
+        };
+        /** SprintListResponse */
+        SprintListResponse: {
+            /** Items */
+            items: components["schemas"]["SprintRead"][];
+            /** Total */
+            total: number;
+        };
+        /** SprintRead */
+        SprintRead: {
+            /** Capacity Points */
+            capacity_points: number | null;
+            /** Committed Points */
+            committed_points: number;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** End Date */
+            end_date: string | null;
+            /** Goal */
+            goal: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            metrics: components["schemas"]["SprintSummaryMetrics"];
+            /** Name */
+            name: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Start Date */
+            start_date: string | null;
+            /** Started At */
+            started_at: string | null;
+            /** Status */
+            status: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+        };
+        /** SprintScopeEventListResponse */
+        SprintScopeEventListResponse: {
+            /** Items */
+            items: components["schemas"]["SprintScopeEventRead"][];
+        };
+        /** SprintScopeEventRead */
+        SprintScopeEventRead: {
+            /** Actor Id */
+            actor_id: string | null;
+            /** Change Type */
+            change_type: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Sprint Id
+             * Format: uuid
+             */
+            sprint_id: string;
+            /** Story Points At Change */
+            story_points_at_change: number | null;
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+            /** Ticket Key */
+            ticket_key: string | null;
+        };
+        /** SprintSnapshotRead */
+        SprintSnapshotRead: {
+            /** Completed Points */
+            completed_points: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Metrics Json */
+            metrics_json: {
+                [key: string]: unknown;
+            };
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Scope Added Points */
+            scope_added_points: number;
+            /** Scope Removed Points */
+            scope_removed_points: number;
+            /**
+             * Snapshot Date
+             * Format: date
+             */
+            snapshot_date: string;
+            /**
+             * Sprint Id
+             * Format: uuid
+             */
+            sprint_id: string;
+            /** Total Points */
+            total_points: number;
+        };
+        /** SprintStartRequest */
+        SprintStartRequest: {
+            /** End Date */
+            end_date?: string | null;
+            /** Goal */
+            goal?: string | null;
+            /** Start Date */
+            start_date?: string | null;
+        };
+        /** SprintSummaryMetrics */
+        SprintSummaryMetrics: {
+            /**
+             * Completed Points
+             * @default 0
+             */
+            completed_points: number;
+            /**
+             * Completed Tickets
+             * @default 0
+             */
+            completed_tickets: number;
+            /**
+             * Incomplete Points
+             * @default 0
+             */
+            incomplete_points: number;
+            /**
+             * Incomplete Tickets
+             * @default 0
+             */
+            incomplete_tickets: number;
+            /**
+             * Scope Added Count
+             * @default 0
+             */
+            scope_added_count: number;
+            /**
+             * Scope Removed Count
+             * @default 0
+             */
+            scope_removed_count: number;
+            /**
+             * Total Points
+             * @default 0
+             */
+            total_points: number;
+            /**
+             * Total Tickets
+             * @default 0
+             */
+            total_tickets: number;
+        };
+        /** SprintTicketAssignRequest */
+        SprintTicketAssignRequest: {
+            /** Ticket Ids */
+            ticket_ids: string[];
+        };
+        /** SprintUpdateRequest */
+        SprintUpdateRequest: {
+            /** Capacity Points */
+            capacity_points?: number | null;
+            /** End Date */
+            end_date?: string | null;
+            /** Goal */
+            goal?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Start Date */
+            start_date?: string | null;
+        };
         /** SubtaskCreateRequest */
         SubtaskCreateRequest: {
             /** Assignee Id */
@@ -1999,6 +2446,58 @@ export interface components {
             /** Ticket Key */
             ticket_key: string;
         };
+        /** TicketBulkMutateRequest */
+        TicketBulkMutateRequest: {
+            /** Assignee Id */
+            assignee_id?: string | null;
+            /** Blocker Reason */
+            blocker_reason?: string | null;
+            /**
+             * Fast Close
+             * @default false
+             */
+            fast_close: boolean;
+            /** Label Ids */
+            label_ids?: string[] | null;
+            /**
+             * Label Mode
+             * @default replace
+             * @enum {string}
+             */
+            label_mode: "replace" | "add" | "remove";
+            /**
+             * Override Unfinished Subtasks
+             * @default false
+             */
+            override_unfinished_subtasks: boolean;
+            /** Priority */
+            priority?: ("URGENT" | "HIGH" | "MEDIUM" | "LOW") | null;
+            /** Reason */
+            reason?: string | null;
+            /** Resolution */
+            resolution?: string | null;
+            /** Sprint Id */
+            sprint_id?: string | null;
+            /** Status Key */
+            status_key?: string | null;
+            /** Ticket Keys */
+            ticket_keys: string[];
+        };
+        /** TicketBulkMutateResponse */
+        TicketBulkMutateResponse: {
+            /** Failed Count */
+            failed_count: number;
+            /** Failures */
+            failures: components["schemas"]["BulkTicketFailure"][];
+            /** Succeeded */
+            succeeded: components["schemas"]["TicketRead"][];
+            /** Succeeded Count */
+            succeeded_count: number;
+            /** Succeeded Keys */
+            succeeded_keys: string[];
+            /** Total Requested */
+            total_requested: number;
+        };
         /** TicketCreateRequest */
         TicketCreateRequest: {
             /** After Ticket Key */
@@ -2026,6 +2525,8 @@ export interface components {
              * @enum {string}
              */
             priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
+            /** Sprint Id */
+            sprint_id?: string | null;
             /** Status Key */
             status_key?: string | null;
             /** Story Points */
@@ -2098,6 +2599,10 @@ export interface components {
             reporter_id: string;
             /** Resolution */
             resolution: string | null;
+            /** Rollover Count */
+            rollover_count: number;
+            /** Sprint Id */
+            sprint_id: string | null;
             /** Started At */
             started_at: string | null;
             /** Status Key */
@@ -2237,6 +2742,10 @@ export interface components {
             reporter_id: string;
             /** Resolution */
             resolution: string | null;
+            /** Rollover Count */
+            rollover_count: number;
+            /** Sprint Id */
+            sprint_id: string | null;
             /** Started At */
             started_at: string | null;
             /** Status Key */
@@ -2370,6 +2879,10 @@ export interface components {
             reporter_id: string;
             /** Resolution */
             resolution: string | null;
+            /** Rollover Count */
+            rollover_count: number;
+            /** Sprint Id */
+            sprint_id: string | null;
             /** Started At */
             started_at: string | null;
             /** Status Key */
@@ -2417,6 +2930,8 @@ export interface components {
             parent_ticket_id?: string | null;
             /** Priority */
             priority?: ("URGENT" | "HIGH" | "MEDIUM" | "LOW") | null;
+            /** Sprint Id */
+            sprint_id?: string | null;
             /** Story Points */
             story_points?: number | null;
             /** Title */
@@ -3849,6 +4364,411 @@ export interface operations {
             };
         };
     };
+    list_sprints_endpoint_api_v1_projects__key__sprints_get: {
+        parameters: {
+            query?: {
+                include_archived?: boolean;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_sprint_endpoint_api_v1_projects__key__sprints_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SprintCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SprintUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__archive_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SprintCompleteRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintCompleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sprint_scope_events_endpoint_api_v1_projects__key__sprints__sprint_id__scope_events_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintScopeEventListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_sprint_snapshot_endpoint_api_v1_projects__key__sprints__sprint_id__snapshot_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintSnapshotRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_sprint_endpoint_api_v1_projects__key__sprints__sprint_id__start_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SprintStartRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assign_sprint_tickets_endpoint_api_v1_projects__key__sprints__sprint_id__tickets_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SprintTicketAssignRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_sprint_ticket_endpoint_api_v1_projects__key__sprints__sprint_id__tickets__ticket_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                sprint_id: string;
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_tickets_route_api_v1_projects__key__tickets_get: {
         parameters: {
             query?: {
@@ -3860,6 +4780,8 @@ export interface operations {
                 label_id?: string | null;
                 epic_id?: string | null;
                 parent_ticket_id?: string | null;
+                sprint_id?: string | null;
+                backlog_only?: boolean;
                 top_level_only?: boolean;
                 q?: string | null;
                 sort?: "rank" | "created_at" | "updated_at" | "priority" | "due_date" | "ticket_number";
@@ -3919,6 +4841,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TicketDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    bulk_mutate_tickets_route_api_v1_projects__key__tickets_bulk_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketBulkMutateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketBulkMutateResponse"];
                 };
             };
             /** @description Validation Error */

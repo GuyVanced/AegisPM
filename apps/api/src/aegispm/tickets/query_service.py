@@ -33,6 +33,8 @@ async def list_project_tickets(
     label_id: uuid.UUID | None = None,
     epic_id: uuid.UUID | None = None,
     parent_ticket_id: uuid.UUID | None = None,
+    sprint_id: uuid.UUID | None = None,
+    backlog_only: bool = False,
     top_level_only: bool = False,
     q: str | None = None,
     sort: TicketSortField = "rank",
@@ -61,6 +63,10 @@ async def list_project_tickets(
         filters.append(Ticket.assignee_id == assignee_id)
     if epic_id is not None:
         filters.append(Ticket.epic_id == epic_id)
+    if backlog_only:
+        filters.append(Ticket.sprint_id.is_(None))
+    elif sprint_id is not None:
+        filters.append(Ticket.sprint_id == sprint_id)
     if parent_ticket_id is not None:
         filters.append(Ticket.parent_ticket_id == parent_ticket_id)
     elif top_level_only:

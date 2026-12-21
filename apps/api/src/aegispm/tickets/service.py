@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from aegispm.tickets._helpers import allocate_next_ticket_number, rebalance_project_ranks
+from aegispm.tickets.bulk_service import bulk_mutate_tickets
 from aegispm.tickets.create_delete_service import create_ticket, soft_delete_ticket
 from aegispm.tickets.hydration_service import (
     hydrate_ticket_detail,
@@ -15,6 +16,7 @@ from aegispm.tickets.update_service import update_ticket
 
 __all__ = [
     "allocate_next_ticket_number",
+    "bulk_mutate_tickets",
     "create_ticket",
     "get_ticket_allowed_transitions",
     "hydrate_ticket_detail",

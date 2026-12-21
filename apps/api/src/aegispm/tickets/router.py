@@ -20,6 +20,8 @@ from aegispm.tickets.schemas import (
     AllowedTransitionsResponse,
     SortOrder,
     SubtaskCreateRequest,
+    TicketBulkMutateRequest,
+    TicketBulkMutateResponse,
     TicketCreateRequest,
     TicketDetailResponse,
     TicketListResponse,
@@ -29,6 +31,7 @@ from aegispm.tickets.schemas import (
     TicketUpdateRequest,
 )
 from aegispm.tickets.service import (
+    bulk_mutate_tickets,
     create_ticket,
     get_ticket_allowed_transitions,
     hydrate_ticket_detail,
@@ -70,6 +73,8 @@ async def list_tickets_route(
     label_id: Annotated[uuid.UUID | None, Query()] = None,
     epic_id: Annotated[uuid.UUID | None, Query()] = None,
     parent_ticket_id: Annotated[uuid.UUID | None, Query()] = None,
+    sprint_id: Annotated[uuid.UUID | None, Query()] = None,
+    backlog_only: Annotated[bool, Query()] = False,
     top_level_only: Annotated[bool, Query()] = False,
     q: Annotated[str | None, Query(max_length=200)] = None,
     sort: Annotated[TicketSortField, Query()] = "rank",
@@ -90,6 +95,8 @@ async def list_tickets_route(
         label_id=label_id,
         epic_id=epic_id,
         parent_ticket_id=parent_ticket_id,
+        sprint_id=sprint_id,
+        backlog_only=backlog_only,
         top_level_only=top_level_only,
         q=q,
         sort=sort,
@@ -344,3 +351,23 @@ async def transition_ticket_route(
     )
     response.headers["ETag"] = format_weak_etag(detail.version)
     return detail
+
+
+@router.post("/projects/{key}/tickets/bulk", response_model=TicketBulkMutateResponse)
+async def bulk_mutate_tickets_route(
+    key: str,
+    payload: TicketBulkMutateRequest,
+    request: Request,
+    actor: Annotated[Actor, Depends(require_project_policy("ticket:bulk_mutate"))],
+    session: Annotated[AsyncSession, Depends(get_db_session)],
+) -> TicketBulkMutateResponse:
+    project, role = await _load_and_authorize_project(session, actor, key, "ticket:bulk_mutate")
+    return await bulk_mutate_tickets(
+        session,
+        project=project,
+        role=role,
+        actor=actor,
+        payload=payload,
+        actor_ip=request.client.host if request.client else None,
+        request_id=getattr(request.state, "request_id", None),
+    )
