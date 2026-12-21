@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
 from aegispm.identity.models import User
+from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.models import Project
 from aegispm.rbac.models import ProjectMembership
 from aegispm.rbac.schemas import Actor
@@ -185,6 +186,17 @@ async def create_ticket(
             "epic_id": _serialize_audit_value(ticket.epic_id),
         },
     )
+    if assignee_id is not None and assignee_id != actor.user_id:
+        await notify_ticket_event(
+            session,
+            project_id=project.id,
+            ticket_id=ticket.id,
+            actor_id=actor.user_id,
+            event_type="assigned",
+            recipient_ids=[assignee_id],
+            title=f"Assigned to {ticket.key}",
+            body=f"{actor.display_name} assigned you to {ticket.key}: {ticket.title}",
+        )
     await session.flush()
     await session.refresh(ticket)
     return await hydrate_ticket_detail(

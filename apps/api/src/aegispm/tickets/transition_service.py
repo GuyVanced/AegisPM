@@ -9,6 +9,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.shared.idempotency import resolve_expected_version
@@ -25,7 +26,7 @@ from aegispm.tickets.hydration_service import (
     _rollback_and_raise_version_conflict,
     hydrate_ticket_detail,
 )
-from aegispm.tickets.models import Ticket
+from aegispm.tickets.models import Ticket, TicketWatcher
 from aegispm.tickets.schemas import (
     AllowedTransitionRead,
     AllowedTransitionsResponse,
@@ -158,6 +159,7 @@ async def transition_ticket(
     }
 
     ticket_id = ticket.id
+    ticket_key = ticket.key
     project_id = project.id
     project_org_id = project.org_id
     project_key = project.key
@@ -228,6 +230,22 @@ async def transition_ticket(
         before_json=before_snapshot,
         after_json=after_snapshot,
     )
+    watcher_ids = list(
+        (
+            await session.scalars(select(TicketWatcher.user_id).where(TicketWatcher.ticket_id == ticket_id))
+        ).all()
+    )
+    if watcher_ids:
+        await notify_ticket_event(
+            session,
+            project_id=project_id,
+            ticket_id=ticket_id,
+            actor_id=actor.user_id,
+            event_type="watched_update",
+            recipient_ids=watcher_ids,
+            title=f"{ticket_key} moved to {nxt.status_key}",
+            body=f"{actor.display_name} moved {ticket_key} to {nxt.status_key}",
+        )
     await session.commit()
 
     refreshed = await session.scalar(

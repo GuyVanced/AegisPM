@@ -10,6 +10,7 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.shared.errors import AegisError
@@ -222,8 +223,8 @@ async def update_ticket(
     update_values["version"] = Ticket.version + 1
     update_values["updated_at"] = now
 
-    ticket_id = ticket.id
-    project_key = project.key
+    ticket_id, project_key = ticket.id, project.key
+    prev_assignee_id, ticket_key, ticket_title = ticket.assignee_id, ticket.key, ticket.title
     updated_id = await session.scalar(
         update(Ticket)
         .where(
@@ -258,7 +259,18 @@ async def update_ticket(
             after_diff["label_ids"] = new_label_ids_sorted
 
     if "assignee_id" in fields_set and payload.assignee_id is not None:
-        await _ensure_watcher(session, ticket.id, payload.assignee_id)
+        await _ensure_watcher(session, ticket_id, payload.assignee_id)
+        if payload.assignee_id != prev_assignee_id:
+            await notify_ticket_event(
+                session,
+                project_id=project.id,
+                ticket_id=ticket_id,
+                actor_id=actor.user_id,
+                event_type="assigned",
+                recipient_ids=[payload.assignee_id],
+                title=f"Assigned to {ticket_key}",
+                body=f"{actor.display_name} assigned you to {ticket_key}: {ticket_title}",
+            )
 
     if needs_rebal:
         await rebalance_project_ranks(session, project.id)

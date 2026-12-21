@@ -23,6 +23,12 @@
 - `async issue_one_time_token(session: Session, *, user_id: UUID, purpose: str, created_by: UUID | None, ttl_hours: int=…) -> tuple[str, OneTimeToken]`
 - `async redeem_one_time_token(session: Session, *, raw_token: str, new_password: str, actor_ip: str | None, request_id: str | None) -> User`
 - `validate_timezone(tz: str) -> str`
+### `notifications/service.py`
+- `async create_in_app_notification(session: Session, *, recipient_user_id: UUID, project_id: UUID, ticket_id: UUID | None, event_type: str, title: str, body: str, actor_id: UUID | None=…) -> InAppNotification`
+- `async notify_ticket_event(session: Session, *, project_id: UUID, ticket_id: UUID, actor_id: UUID, event_type: str, recipient_ids: Iterable[UUID], title: str, body: str) -> int`
+- `async list_notifications(session: Session, *, actor: Actor, unread_only: bool=…, event_type: str | None=…, cursor: str | None=…, limit: int=…) -> NotificationListResponse`
+- `async mark_notification_read(session: Session, *, actor: Actor, notification_id: UUID) -> NotificationRead`
+- `async mark_all_notifications_read(session: Session, *, actor: Actor) -> MarkAllReadResponse`
 ### `projects/service.py`
 - `load_template(template_type: str) -> dict[str, Any]`
 - `to_project_context(project: Project) -> ProjectContext`
@@ -90,6 +96,7 @@
 - `tickets.collaboration_router` -> `/api/v1` tags=['tickets']
 - `tickets.search_router` -> `/api/v1` tags=['search']
 - `attachments.router` -> `/api/v1` tags=['attachments']
+- `notifications.router` -> `/api/v1/notifications` tags=['notifications']
 
 ## 4. Module Boundaries (`pyproject.toml` `import-linter`)
 - `shared` !-> `identity, rbac, audit, projects, workflows, sprints, tickets, attachments, notifications, reports, imports`

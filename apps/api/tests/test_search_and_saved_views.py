@@ -505,7 +505,8 @@ def test_my_work_sections_and_membership_revocation_isolation(client: TestClient
     assert mw["summary"]["assigned_active_count"] == 3
     assert mw["summary"]["overdue_count"] == 1
     assert mw["summary"]["unread_mentions_count"] == 1
-    assert mw["summary"]["unread_notifications_count"] == 2
+    # 4 auto-emitted assignments + 1 watched cancel + 2 seeded in ALPHA (SECRET excluded)
+    assert mw["summary"]["unread_notifications_count"] == 7
     assert date.fromisoformat(t_overdue["due_date"]) < datetime.now(UTC).date()
 
     # Remove dev's project membership -> My Work immediately returns empty sections & 0 notifications

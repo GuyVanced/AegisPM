@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from aegispm.audit.models import AuditEvent
 from aegispm.audit.service import record_audit_event
 from aegispm.identity.models import User
+from aegispm.notifications.service import notify_ticket_event
 from aegispm.projects.models import Project
 from aegispm.projects.service import get_membership_role, to_project_context
 from aegispm.rbac.models import ProjectMembership
@@ -702,6 +703,36 @@ async def create_ticket_comment(
             "mentioned_user_ids": mentioned_str,
         },
     )
+    if mentioned_ids:
+        await notify_ticket_event(
+            session,
+            project_id=project.id,
+            ticket_id=ticket.id,
+            actor_id=actor.user_id,
+            event_type="mention",
+            recipient_ids=mentioned_ids,
+            title=f"Mentioned in {ticket.key}",
+            body=f"{actor.display_name} mentioned you on {ticket.key}: {ticket.title}",
+        )
+    mentioned_set = set(mentioned_ids)
+    watcher_ids = [
+        uid
+        for uid in (
+            await session.scalars(select(TicketWatcher.user_id).where(TicketWatcher.ticket_id == ticket.id))
+        ).all()
+        if uid not in mentioned_set
+    ]
+    if watcher_ids:
+        await notify_ticket_event(
+            session,
+            project_id=project.id,
+            ticket_id=ticket.id,
+            actor_id=actor.user_id,
+            event_type="watched_update",
+            recipient_ids=watcher_ids,
+            title=f"New comment on {ticket.key}",
+            body=f"{actor.display_name} commented on {ticket.key}: {ticket.title}",
+        )
     await session.commit()
     await session.refresh(comment)
     author = await session.scalar(select(User).where(User.id == actor.user_id))
