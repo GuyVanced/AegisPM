@@ -12,6 +12,7 @@ import { ProjectOverviewPage } from "./features/projects/ProjectOverviewPage";
 import { CommandPalette } from "./features/search/CommandPalette";
 import { GlobalSearchPage } from "./features/search/GlobalSearchPage";
 import { SetupWizardPage } from "./features/setup/SetupWizardPage";
+import { BacklogPage } from "./features/tickets/BacklogPage";
 import { QuickCreateModal } from "./features/tickets/QuickCreateModal";
 import { apiFetch, setCsrfToken } from "./shared/apiClient";
 import { AppShell, NavProject, NavUser } from "./shared/AppShell";
@@ -166,6 +167,16 @@ export function App() {
     if (projectMatch) {
       const pKey = projectMatch[1] ?? "";
       const sub = projectMatch[2] ?? "overview";
+      if (sub === "backlog") {
+        return (
+          <BacklogPage
+            projectKey={pKey}
+            searchQueryString={search}
+            onNavigate={navigate}
+            onOpenQuickCreate={() => setQuickCreateOpen(true)}
+          />
+        );
+      }
       if (sub === "settings/general") {
         return <ProjectGeneralSettingsPage projectKey={pKey} onProjectMutated={() => void loadProjects()} />;
       }

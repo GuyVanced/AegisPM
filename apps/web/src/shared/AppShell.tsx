@@ -3,6 +3,7 @@ import {
   FolderKanban,
   Home,
   LayoutGrid,
+  ListTodo,
   LogOut,
   Moon,
   PanelLeftClose,
@@ -182,37 +183,25 @@ export function AppShell({
 
             {activeProject && (
               <div className="space-y-1">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/p/${activeProject.key}/overview`)}
-                  className={linkClass(`/p/${activeProject.key}/overview`)}
-                >
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/overview`)} className={linkClass(`/p/${activeProject.key}/overview`)}>
                   <LayoutGrid className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Overview</span>}
                 </button>
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/backlog`)} className={linkClass(`/p/${activeProject.key}/backlog`)}>
+                  <ListTodo className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Backlog</span>}
+                </button>
                 {activeProject.sprints_enabled && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(`/p/${activeProject.key}/overview`)}
-                    className={linkClass(`/p/${activeProject.key}/sprints`)}
-                  >
+                  <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/overview`)} className={linkClass(`/p/${activeProject.key}/sprints`)}>
                     <ClipboardList className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     {!collapsed && <span>Sprint Planning</span>}
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/p/${activeProject.key}/settings/general`)}
-                  className={linkClass(`/p/${activeProject.key}/settings/general`)}
-                >
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/settings/general`)} className={linkClass(`/p/${activeProject.key}/settings/general`)}>
                   <Settings className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Project Settings</span>}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/p/${activeProject.key}/settings/members`)}
-                  className={linkClass(`/p/${activeProject.key}/settings/members`)}
-                >
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/settings/members`)} className={linkClass(`/p/${activeProject.key}/settings/members`)}>
                   <Users className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Members & Roles</span>}
                 </button>
