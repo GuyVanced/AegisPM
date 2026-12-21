@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { FolderKanban } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { AdminProjectsPage } from "./features/admin/AdminProjectsPage";
@@ -9,19 +9,34 @@ import { ProfileSettingsPage } from "./features/profile/ProfileSettingsPage";
 import { ProjectGeneralSettingsPage } from "./features/projects/ProjectGeneralSettingsPage";
 import { ProjectMembersPage } from "./features/projects/ProjectMembersPage";
 import { ProjectOverviewPage } from "./features/projects/ProjectOverviewPage";
+import { CommandPalette } from "./features/search/CommandPalette";
+import { GlobalSearchPage } from "./features/search/GlobalSearchPage";
 import { SetupWizardPage } from "./features/setup/SetupWizardPage";
+import { QuickCreateModal } from "./features/tickets/QuickCreateModal";
 import { apiFetch, setCsrfToken } from "./shared/apiClient";
 import { AppShell, NavProject, NavUser } from "./shared/AppShell";
+import { createAppQueryClient, isEditableTarget } from "./shared/queryKeys";
 import { applyTheme, getInitialTheme, ThemeMode } from "./shared/theme";
 
-const queryClient = new QueryClient();
+const queryClient = createAppQueryClient();
+
+function readLocationUrl(): string {
+  const pathname = window.location.pathname || "/my-work";
+  return `${pathname}${window.location.search || ""}`;
+}
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
   const [user, setUser] = useState<NavUser | null>(null);
   const [projects, setProjects] = useState<NavProject[]>([]);
   const [initialized, setInitialized] = useState<boolean | null>(null);
-  const [path, setPath] = useState<string>(() => window.location.pathname || "/my-work");
+  const [locationUrl, setLocationUrl] = useState<string>(() => readLocationUrl());
+  const [quickCreateOpen, setQuickCreateOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
+  const qIdx = locationUrl.indexOf("?");
+  const path = qIdx >= 0 ? locationUrl.slice(0, qIdx) : locationUrl;
+  const search = qIdx >= 0 ? locationUrl.slice(qIdx) : "";
 
   useEffect(() => {
     applyTheme(theme);
@@ -29,14 +44,39 @@ export function App() {
 
   const navigate = useCallback((nextPath: string) => {
     window.history.pushState({}, "", nextPath);
-    setPath(nextPath);
+    setLocationUrl(nextPath);
   }, []);
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname || "/my-work");
+    const onPop = () => setLocationUrl(readLocationUrl());
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setQuickCreateOpen(false);
+        setCommandPaletteOpen((prev) => !prev);
+        return;
+      }
+      if (isEditableTarget(e.target) || e.metaKey || e.ctrlKey || e.altKey) {
+        return;
+      }
+      if (e.key.toLowerCase() === "c") {
+        e.preventDefault();
+        setCommandPaletteOpen(false);
+        setQuickCreateOpen(true);
+      } else if (e.key === "/" && path !== "/search") {
+        e.preventDefault();
+        navigate("/search");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [user, path, navigate]);
 
   const loadProjects = useCallback(async () => {
     const list = await apiFetch<NavProject[]>("/api/v1/projects");
@@ -108,6 +148,9 @@ export function App() {
   const activeProjectKey = projectMatch?.[1] ?? projects[0]?.key ?? null;
 
   const renderContent = () => {
+    if (path === "/search") {
+      return <GlobalSearchPage searchQueryString={search} projects={projects} onNavigate={navigate} />;
+    }
     if (path === "/settings/profile") {
       return <ProfileSettingsPage user={user} onUserUpdated={setUser} />;
     }
@@ -180,16 +223,37 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onNavigate={navigate}
+        onOpenQuickCreate={() => setQuickCreateOpen(true)}
+        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onLogout={async () => {
           await apiFetch("/api/v1/auth/logout", { method: "POST" }).catch(() => undefined);
           setCsrfToken(null);
           setUser(null);
           setProjects([]);
+          setQuickCreateOpen(false);
+          setCommandPaletteOpen(false);
           navigate("/login");
         }}
       >
         {renderContent()}
       </AppShell>
+      <QuickCreateModal
+        open={quickCreateOpen}
+        projects={projects}
+        defaultProjectKey={activeProjectKey}
+        onClose={() => setQuickCreateOpen(false)}
+        onNavigate={navigate}
+      />
+      <CommandPalette
+        open={commandPaletteOpen}
+        projects={projects}
+        activeProjectKey={activeProjectKey}
+        theme={theme}
+        onClose={() => setCommandPaletteOpen(false)}
+        onNavigate={navigate}
+        onOpenQuickCreate={() => setQuickCreateOpen(true)}
+        onToggleTheme={toggleTheme}
+      />
     </QueryClientProvider>
   );
 }

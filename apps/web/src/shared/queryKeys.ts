@@ -1,0 +1,73 @@
+import { QueryClient } from "@tanstack/react-query";
+
+export interface TicketFilterParams {
+  status?: string[];
+  priority?: string[];
+  type?: string[];
+  assignee_id?: string;
+  unassigned?: boolean;
+  label_id?: string;
+  epic_id?: string;
+  parent_ticket_id?: string;
+  top_level_only?: boolean;
+  q?: string;
+  sort?: string;
+  order?: string;
+  cursor?: string;
+  limit?: number;
+}
+
+export interface SearchQueryParams {
+  q: string;
+  project_key?: string;
+  status?: string[];
+  priority?: string[];
+  type?: string[];
+  cursor?: string;
+  limit?: number;
+}
+
+export const queryKeys = {
+  me: ["me"] as const,
+  projects: {
+    all: ["projects"] as const,
+    detail: (projectKey: string) => ["projects", projectKey] as const,
+    members: (projectKey: string) => ["projects", projectKey, "members"] as const,
+    savedViews: (projectKey: string) => ["projects", projectKey, "saved-views"] as const,
+  },
+  tickets: {
+    allForProject: (projectKey: string) => ["projects", projectKey, "tickets"] as const,
+    list: (projectKey: string, filters: TicketFilterParams) =>
+      ["projects", projectKey, "tickets", "list", filters] as const,
+    detail: (projectKey: string, ticketKey: string) =>
+      ["projects", projectKey, "tickets", "detail", ticketKey] as const,
+  },
+  search: {
+    query: (params: SearchQueryParams) => ["search", params] as const,
+  },
+  myWork: ["my-work"] as const,
+  notifications: {
+    inbox: ["notifications", "inbox"] as const,
+  },
+};
+
+export function createAppQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 15_000,
+        gcTime: 5 * 60_000,
+        refetchOnWindowFocus: true,
+        retry: 1,
+      },
+    },
+  });
+}
+
+export function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) {
+    return false;
+  }
+  const tag = target.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+}

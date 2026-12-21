@@ -7,7 +7,9 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
+  Plus,
   ScrollText,
+  Search,
   Settings,
   Shield,
   Sliders,
@@ -16,6 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import { ReactNode, useEffect, useState } from "react";
+import { isEditableTarget } from "./queryKeys";
 import { ThemeMode } from "./theme";
 
 export interface NavUser {
@@ -45,6 +48,8 @@ interface AppShellProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onNavigate: (path: string) => void;
+  onOpenQuickCreate?: () => void;
+  onOpenCommandPalette?: () => void;
   onLogout: () => void;
   children: ReactNode;
 }
@@ -57,6 +62,8 @@ export function AppShell({
   theme,
   onToggleTheme,
   onNavigate,
+  onOpenQuickCreate,
+  onOpenCommandPalette,
   onLogout,
   children,
 }: AppShellProps) {
@@ -64,10 +71,7 @@ export function AppShell({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const inInput =
-        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.tagName === "SELECT";
-      if (!inInput && e.key === "[") {
+      if (!isEditableTarget(e.target) && e.key === "[") {
         e.preventDefault();
         setCollapsed((prev) => !prev);
       }
@@ -121,9 +125,37 @@ export function AppShell({
           </div>
 
           <nav className="space-y-1">
+            {onOpenQuickCreate && (
+              <button
+                type="button"
+                onClick={onOpenQuickCreate}
+                className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-sm font-medium bg-accent-primary text-ink-inverse hover:bg-accent-primary-hover"
+              >
+                <span className="flex items-center gap-2">
+                  <Plus className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>New Ticket</span>}
+                </span>
+                {!collapsed && <kbd className="text-xs font-mono opacity-80">C</kbd>}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => (onOpenCommandPalette ? onOpenCommandPalette() : onNavigate("/search"))}
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-sm text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
+            >
+              <span className="flex items-center gap-2">
+                <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {!collapsed && <span>Command Palette</span>}
+              </span>
+              {!collapsed && <kbd className="text-xs font-mono text-ink-muted">Ctrl+K</kbd>}
+            </button>
             <button type="button" onClick={() => onNavigate("/my-work")} className={linkClass("/my-work")}>
               <Home className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               {!collapsed && <span>My Work</span>}
+            </button>
+            <button type="button" onClick={() => onNavigate("/search")} className={linkClass("/search")}>
+              <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              {!collapsed && <span>Search</span>}
             </button>
           </nav>
 
