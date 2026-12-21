@@ -31,3 +31,22 @@ def test_seed_idempotency_and_arjun_isolation(client: TestClient) -> None:
     assert login.status_code == 200
     assert client.get("/api/v1/projects/CORE").status_code == 200
     assert client.get("/api/v1/projects/DES").status_code == 404
+
+    # Verify M2 deterministic seed tickets, subtasks, links, comments, My Work & Notifications
+    core_tickets = client.get("/api/v1/projects/CORE/tickets")
+    assert core_tickets.status_code == 200
+    assert core_tickets.json()["total_count"] == 4
+
+    # Cross-project ticket isolation: DES-1 must return 404 for dev.arjun
+    assert client.get("/api/v1/tickets/DES-1").status_code == 404
+
+    my_work = client.get("/api/v1/my-work")
+    assert my_work.status_code == 200
+    mw_data = my_work.json()
+    assert len(mw_data["urgent_or_blocked"]) >= 1
+    assert len(mw_data["assigned_active"]) >= 1
+    assert len(mw_data["watched"]) >= 1
+
+    inbox = client.get("/api/v1/notifications")
+    assert inbox.status_code == 200
+    assert inbox.json()["unread_count"] >= 1

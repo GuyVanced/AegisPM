@@ -1,10 +1,11 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { FolderKanban } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { AdminProjectsPage } from "./features/admin/AdminProjectsPage";
 import { AdminUsersPage } from "./features/admin/AdminUsersPage";
 import { AuditLogPage } from "./features/admin/AuditLogPage";
 import { LoginPage } from "./features/auth/LoginPage";
+import { InboxPage } from "./features/inbox/InboxPage";
+import { MyWorkPage } from "./features/my-work/MyWorkPage";
 import { ProfileSettingsPage } from "./features/profile/ProfileSettingsPage";
 import { ProjectGeneralSettingsPage } from "./features/projects/ProjectGeneralSettingsPage";
 import { ProjectMembersPage } from "./features/projects/ProjectMembersPage";
@@ -163,6 +164,9 @@ export function App() {
     if (path === "/search") {
       return <GlobalSearchPage searchQueryString={search} projects={projects} onNavigate={navigate} />;
     }
+    if (path === "/inbox") {
+      return <InboxPage onNavigate={navigate} />;
+    }
     if (path === "/settings/profile") {
       return <ProfileSettingsPage user={user} onUserUpdated={setUser} />;
     }
@@ -208,40 +212,12 @@ export function App() {
     }
 
     return (
-      <div className="max-w-4xl space-y-6">
-        <div>
-          <h1 className="text-xl font-semibold">My Work</h1>
-          <p className="text-sm text-ink-secondary">
-            Authorized projects for {user.display_name}. Ticket workspaces unlock in Milestone 2.
-          </p>
-        </div>
-        {projects.length === 0 ? (
-          <div className="bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
-            <h2 className="text-sm font-semibold">No project memberships yet</h2>
-            <p className="text-xs text-ink-secondary">
-              Ask a Project Admin or ORG_ADMIN to add you to a project.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {projects.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => navigate(`/p/${p.key}/overview`)}
-                className="text-left bg-surface-1 border border-border-hairline hover:border-border-strong rounded-md p-4 space-y-1.5"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-2">{p.key}</span>
-                  <FolderKanban className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />
-                </div>
-                <div className="font-medium text-sm">{p.name}</div>
-                <div className="text-xs text-ink-muted">{p.template_type}</div>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      <MyWorkPage
+        user={user}
+        projects={projects}
+        onNavigate={navigate}
+        onOpenQuickCreate={() => setQuickCreateOpen(true)}
+      />
     );
   };
 

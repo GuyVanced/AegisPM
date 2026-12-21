@@ -46,6 +46,24 @@ describe("App keyboard shortcuts", () => {
           { status: 200 }
         );
       }
+      if (url.endsWith("/api/v1/my-work")) {
+        return new Response(
+          JSON.stringify({
+            urgent_or_blocked: [],
+            assigned_active: [],
+            watched: [],
+            summary: {
+              urgent_or_blocked_count: 0,
+              assigned_active_count: 0,
+              watched_count: 0,
+              overdue_count: 0,
+              unread_mentions_count: 0,
+              unread_notifications_count: 0,
+            },
+          }),
+          { status: 200 }
+        );
+      }
       return new Response(JSON.stringify({}), { status: 200 });
     });
   }

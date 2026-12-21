@@ -2,6 +2,7 @@ import {
   ClipboardList,
   FolderKanban,
   Home,
+  Inbox,
   LayoutGrid,
   ListTodo,
   LogOut,
@@ -153,6 +154,10 @@ export function AppShell({
             <button type="button" onClick={() => onNavigate("/my-work")} className={linkClass("/my-work")}>
               <Home className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               {!collapsed && <span>My Work</span>}
+            </button>
+            <button type="button" onClick={() => onNavigate("/inbox")} className={linkClass("/inbox")}>
+              <Inbox className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              {!collapsed && <span>Inbox</span>}
             </button>
             <button type="button" onClick={() => onNavigate("/search")} className={linkClass("/search")}>
               <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
