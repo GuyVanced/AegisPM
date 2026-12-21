@@ -10,9 +10,9 @@
 - **Code Files:**
   - `apps/web/src/shared/queryKeys.ts`
   - `apps/web/src/App.tsx`
-- **Blueprint Line Ranges (from `docs/state/BLUEPRINT_MAP.yaml`):**
-  - `06_3_2_optimistic_updates_rollback_nfr_003`: `docs/blueprint/06-state-and-workflows.md` (`L118-L122`)
-  - `09_3_complete_screen_inventory_16_key_screens_flows`: `docs/blueprint/09-ux-ia-and-design-system.md` (`L57-L79`)
+- **Blueprint Line Ranges (direct — do not open `BLUEPRINT_MAP.yaml`):**
+  - Optimistic updates & rollback: `docs/blueprint/06-state-and-workflows.md:118-122`
+  - Screen inventory: `docs/blueprint/09-ux-ia-and-design-system.md:57-79`
 
 ## Scope (Exact Files Expected)
 - `apps/web/src/features/tickets/BacklogPage.tsx`

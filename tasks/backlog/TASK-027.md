@@ -8,10 +8,11 @@
 
 ## Context Read Manifest (L2/L3 Budget <= 2.5k tokens)
 - **Code Files:**
+  - `docs/state/CODE_MAP.md`
   - `apps/api/src/aegispm/cli.py`
   - `apps/web/src/shared/AppShell.tsx`
-- **Blueprint Line Ranges (from `docs/state/BLUEPRINT_MAP.yaml`):**
-  - `09_3_complete_screen_inventory_16_key_screens_flows`: `docs/blueprint/09-ux-ia-and-design-system.md` (`L57-L79`)
+- **Blueprint Line Ranges (direct — do not open `BLUEPRINT_MAP.yaml`):**
+  - Screen inventory: `docs/blueprint/09-ux-ia-and-design-system.md:57-79`
 
 ## Scope (Exact Files Expected)
 - `apps/web/src/features/my-work/MyWorkPage.tsx`

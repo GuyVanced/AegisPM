@@ -10,9 +10,9 @@
 - **Code Files:**
   - `apps/web/src/shared/AppShell.tsx`
   - `apps/web/src/shared/apiClient.ts`
-- **Blueprint Line Ranges (from `docs/state/BLUEPRINT_MAP.yaml`):**
-  - `06_3_1_query_key_taxonomy_invalidation_discipline`: `docs/blueprint/06-state-and-workflows.md` (`L92-L117`)
-  - `09_4_1_keyboard_first_shortcuts_active_when_focus_i`: `docs/blueprint/09-ux-ia-and-design-system.md` (`L82-L96`)
+- **Blueprint Line Ranges (direct — do not open `BLUEPRINT_MAP.yaml`):**
+  - Query key taxonomy & invalidation: `docs/blueprint/06-state-and-workflows.md:92-117`
+  - Keyboard-first shortcuts: `docs/blueprint/09-ux-ia-and-design-system.md:82-96`
 
 ## Scope (Exact Files Expected)
 - `contracts/openapi.json`

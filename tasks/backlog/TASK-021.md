@@ -8,10 +8,11 @@
 
 ## Context Read Manifest (L2/L3 Budget <= 2.5k tokens)
 - **Code Files:**
+  - `docs/state/CODE_MAP.md`
   - `apps/api/src/aegispm/attachments/models.py`
   - `apps/api/src/aegispm/shared/config.py`
-- **Blueprint Line Ranges (from `docs/state/BLUEPRINT_MAP.yaml`):**
-  - `11_4_file_upload_security_architecture_req_037_asm_`: `docs/blueprint/11-security.md` (`L52-L63`)
+- **Blueprint Line Ranges (direct — do not open `BLUEPRINT_MAP.yaml`):**
+  - File upload security: `docs/blueprint/11-security.md:52-63`
 
 ## Scope (Exact Files Expected)
 - `apps/api/src/aegispm/attachments/blob_store.py`

@@ -8,10 +8,11 @@
 
 ## Context Read Manifest (L2/L3 Budget <= 2.5k tokens)
 - **Code Files:**
+  - `docs/state/CODE_MAP.md`
   - `apps/api/src/aegispm/tickets/models.py`
   - `apps/api/src/aegispm/rbac/dependencies.py`
-- **Blueprint Line Ranges (from `docs/state/BLUEPRINT_MAP.yaml`):**
-  - `04_3_5_full_text_search_indexing_req_066_nfr_001`: `docs/blueprint/04-domain-and-data.md` (`L127-L143`)
+- **Blueprint Line Ranges (direct — do not open `BLUEPRINT_MAP.yaml`):**
+  - Full-text search indexing: `docs/blueprint/04-domain-and-data.md:127-143`
 
 ## Scope (Exact Files Expected)
 - `apps/api/src/aegispm/tickets/search_service.py`

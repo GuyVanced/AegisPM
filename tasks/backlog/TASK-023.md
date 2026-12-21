@@ -8,10 +8,11 @@
 
 ## Context Read Manifest (L2/L3 Budget <= 2.5k tokens)
 - **Code Files:**
+  - `docs/state/CODE_MAP.md`
   - `apps/api/src/aegispm/notifications/models.py`
   - `apps/api/src/aegispm/rbac/dependencies.py`
-- **Blueprint Line Ranges (from `docs/state/BLUEPRINT_MAP.yaml`):**
-  - `06_3_3_real_time_updates_via_project_scoped_sse_req`: `docs/blueprint/06-state-and-workflows.md` (`L123-L131`)
+- **Blueprint Line Ranges (direct — do not open `BLUEPRINT_MAP.yaml`):**
+  - Real-time SSE updates: `docs/blueprint/06-state-and-workflows.md:123-131`
 
 ## Scope (Exact Files Expected)
 - `apps/api/src/aegispm/notifications/service.py`

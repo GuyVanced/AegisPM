@@ -41,6 +41,7 @@ pnpm --dir apps/web exec tsc --noEmit
 pnpm --dir apps/web run lint
 uv run --directory apps/api python ../../scripts/check_design_system.py
 uv run --directory apps/api python ../../scripts/check_traceability.py --init
+uv run --directory apps/api python ../../scripts/gen_code_map.py --check
 
 echo "=== CI STAGE: stage:contracts ==="
 mkdir -p .cache

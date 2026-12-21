@@ -61,6 +61,8 @@ Invoke-Stage "stage:lint (frontend tsc, eslint, design-system, traceability)" {
     uv run --directory apps/api python ../../scripts/check_design_system.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     uv run --directory apps/api python ../../scripts/check_traceability.py --init
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    uv run --directory apps/api python ../../scripts/gen_code_map.py --check
 }
 
 Invoke-Stage "stage:contracts (OpenAPI + TS types)" {
