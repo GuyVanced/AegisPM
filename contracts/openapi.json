@@ -6319,6 +6319,74 @@
         ]
       }
     },
+    "/api/v1/projects/{key}/events/stream": {
+      "get": {
+        "operationId": "stream_project_events_route_api_v1_projects__key__events_stream_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "override",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Override",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_events",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Events"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Stream Project Events Route",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
     "/api/v1/projects/{key}/labels": {
       "get": {
         "operationId": "get_labels_route_api_v1_projects__key__labels_get",

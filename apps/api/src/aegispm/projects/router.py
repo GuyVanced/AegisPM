@@ -6,10 +6,12 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
+from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.projects.events import stream_project_events
 from aegispm.projects.models import Label, Project
 from aegispm.projects.schemas import (
     LabelCreateRequest,
@@ -348,3 +350,47 @@ async def delete_label_route(
         )
     await session.delete(lb)
     await session.commit()
+
+
+@router.get("/projects/{key}/events/stream")
+async def stream_project_events_route(
+    key: str,
+    request: Request,
+    actor: Annotated[Actor, Depends(require_project_policy("project:read"))],
+    session: Annotated[AsyncSession, Depends(get_db_session)],
+    override: bool = Query(default=False),
+    max_events: Annotated[int | None, Query(ge=0, le=100)] = None,
+) -> StreamingResponse:
+    proj, _role, used_override = await _load_and_authorize(
+        session, actor, key, "project:read", override=override
+    )
+    if used_override:
+        await record_audit_event(
+            session,
+            org_id=actor.org_id,
+            project_id=proj.id,
+            actor_id=actor.user_id,
+            actor_ip=request.client.host if request.client else None,
+            request_id=getattr(request.state, "request_id", None),
+            override_flag=True,
+            action="project.override_events_stream",
+            resource_type="project",
+            resource_id=str(proj.id),
+        )
+        await session.commit()
+    return StreamingResponse(
+        stream_project_events(
+            actor=actor,
+            project_id=proj.id,
+            project_key=proj.key,
+            override=used_override,
+            is_disconnected=request.is_disconnected,
+            max_events=max_events,
+        ),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )

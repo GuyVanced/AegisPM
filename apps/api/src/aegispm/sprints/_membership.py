@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.reports.models import SprintReportSnapshot
@@ -134,6 +135,16 @@ async def assign_tickets_to_sprint(
             resource_id=str(sprint.id),
             after_json={"sprint_id": str(sprint.id), "ticket_keys": moved_keys},
         )
+        await emit_project_event(
+            session,
+            project_id=project.id,
+            event="sprint.changed",
+            action="tickets_assigned",
+            project_key=project.key,
+            sprint_id=sprint.id,
+            ticket_keys=moved_keys,
+            actor_id=actor.user_id,
+        )
         await session.commit()
 
     terminal_keys = await get_terminal_status_keys(session, project.id)
@@ -196,6 +207,16 @@ async def remove_ticket_from_sprint(
         resource_type="sprint",
         resource_id=str(sprint.id),
         after_json={"sprint_id": str(sprint.id), "ticket_key": ticket.key},
+    )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="sprint.changed",
+        action="ticket_removed",
+        project_key=project.key,
+        sprint_id=sprint.id,
+        ticket_key=ticket.key,
+        actor_id=actor.user_id,
     )
     await session.commit()
 

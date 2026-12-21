@@ -8,6 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.service import get_membership_role, get_project_by_key, to_project_context
 from aegispm.rbac.dependencies import require_project_policy
 from aegispm.rbac.membership_service import (
@@ -123,3 +124,12 @@ async def remove_project_member(
         actor_ip=request.client.host if request.client else None,
         request_id=getattr(request.state, "request_id", None),
     )
+    await emit_project_event(
+        session,
+        project_id=proj.id,
+        event="membership.revoked",
+        project_key=proj.key,
+        actor_id=actor.user_id,
+        target_user_id=user_id,
+    )
+    await session.commit()

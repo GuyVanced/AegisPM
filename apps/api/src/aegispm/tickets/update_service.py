@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
 from aegispm.notifications.service import notify_ticket_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.shared.errors import AegisError
@@ -318,6 +319,16 @@ async def update_ticket(
         resource_id=str(ticket.id),
         before_json=before_diff or None,
         after_json=after_diff or {"version": expected_version + 1},
+    )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="ticket.changed",
+        action="updated",
+        project_key=project.key,
+        ticket_key=ticket_key,
+        version=expected_version + 1,
+        actor_id=actor.user_id,
     )
     await session.commit()
 

@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
 from aegispm.notifications.service import notify_ticket_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.projects.service import to_project_context
 from aegispm.rbac.pdp import authorize_project
@@ -322,6 +323,7 @@ async def bulk_mutate_tickets(
 
     now = datetime.now(UTC)
     succeeded_ids: list[uuid.UUID] = []
+    succeeded_keys: list[str] = []
     failures: list[BulkTicketFailure] = []
 
     for key in normalized_keys:
@@ -357,6 +359,7 @@ async def bulk_mutate_tickets(
                 request_id=request_id,
             )
             succeeded_ids.append(ticket_id)
+            succeeded_keys.append(key)
         except AegisError as exc:
             failures.append(
                 BulkTicketFailure(
@@ -369,6 +372,15 @@ async def bulk_mutate_tickets(
 
     hydrated_succeeded = []
     if succeeded_ids:
+        await emit_project_event(
+            session,
+            project_id=project.id,
+            event="ticket.changed",
+            action="bulk_mutated",
+            project_key=project.key,
+            ticket_keys=succeeded_keys,
+            actor_id=actor.user_id,
+        )
         await session.commit()
         refreshed_rows = list(
             (

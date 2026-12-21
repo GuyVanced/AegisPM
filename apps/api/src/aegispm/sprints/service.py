@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.shared.errors import AegisError
@@ -117,6 +118,16 @@ async def create_sprint(
             "capacity_points": sprint.capacity_points,
         },
     )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="sprint.changed",
+        action="created",
+        project_key=project.key,
+        sprint_id=sprint.id,
+        version=sprint.version,
+        actor_id=actor.user_id,
+    )
     await session.commit()
     terminal_keys = await get_terminal_status_keys(session, project.id)
     return await build_sprint_read(session, sprint, terminal_keys)
@@ -178,6 +189,16 @@ async def update_sprint(
         resource_id=str(sprint.id),
         before_json=before,
         after_json={"name": sprint.name, "goal": sprint.goal, "capacity_points": sprint.capacity_points},
+    )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="sprint.changed",
+        action="updated",
+        project_key=project.key,
+        sprint_id=sprint.id,
+        version=sprint.version,
+        actor_id=actor.user_id,
     )
     await session.commit()
     terminal_keys = await get_terminal_status_keys(session, project.id)

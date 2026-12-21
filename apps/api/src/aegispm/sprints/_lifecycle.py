@@ -10,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.shared.errors import AegisError
@@ -128,6 +129,16 @@ async def start_sprint(
             "end_date": end_date.isoformat(),
         },
     )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="sprint.changed",
+        action="started",
+        project_key=project.key,
+        sprint_id=sprint.id,
+        version=sprint.version,
+        actor_id=actor.user_id,
+    )
     try:
         await session.commit()
     except IntegrityError as exc:
@@ -194,6 +205,16 @@ async def cancel_planned_sprint(
         before_json={"status": "PLANNED"},
         after_json={"status": "ARCHIVED", "returned_to_backlog": len(tickets)},
     )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="sprint.changed",
+        action="cancelled",
+        project_key=project.key,
+        sprint_id=sprint.id,
+        version=sprint.version,
+        actor_id=actor.user_id,
+    )
     await session.commit()
     terminal_keys = await get_terminal_status_keys(session, project.id)
     return await build_sprint_read(session, sprint, terminal_keys)
@@ -241,6 +262,16 @@ async def archive_sprint(
         resource_id=str(sprint.id),
         before_json={"status": "COMPLETED"},
         after_json={"status": "ARCHIVED"},
+    )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="sprint.changed",
+        action="archived",
+        project_key=project.key,
+        sprint_id=sprint.id,
+        version=sprint.version,
+        actor_id=actor.user_id,
     )
     await session.commit()
     terminal_keys = await get_terminal_status_keys(session, project.id)

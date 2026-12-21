@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.reports.models import SprintReportSnapshot
@@ -143,6 +144,16 @@ async def complete_sprint(
             "rollover_destination": payload.rollover_destination,
             "target_sprint_id": str(target_id) if target_id else None,
         },
+    )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="sprint.changed",
+        action="completed",
+        project_key=project.key,
+        sprint_id=sprint.id,
+        version=sprint.version,
+        actor_id=actor.user_id,
     )
     await session.commit()
     sprint_read = await build_sprint_read(session, sprint, terminal_keys)

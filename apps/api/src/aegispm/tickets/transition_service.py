@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
 from aegispm.notifications.service import notify_ticket_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.schemas import Actor
 from aegispm.shared.idempotency import resolve_expected_version
@@ -246,6 +247,16 @@ async def transition_ticket(
             title=f"{ticket_key} moved to {nxt.status_key}",
             body=f"{actor.display_name} moved {ticket_key} to {nxt.status_key}",
         )
+    await emit_project_event(
+        session,
+        project_id=project_id,
+        event="ticket.changed",
+        action="transitioned",
+        project_key=project_key,
+        ticket_key=ticket_key,
+        version=expected_version + 1,
+        actor_id=actor.user_id,
+    )
     await session.commit()
 
     refreshed = await session.scalar(

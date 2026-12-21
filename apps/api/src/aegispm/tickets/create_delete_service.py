@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from aegispm.audit.service import record_audit_event
 from aegispm.identity.models import User
 from aegispm.notifications.service import notify_ticket_event
+from aegispm.projects.events import emit_project_event
 from aegispm.projects.models import Project
 from aegispm.rbac.models import ProjectMembership
 from aegispm.rbac.schemas import Actor
@@ -197,6 +198,16 @@ async def create_ticket(
             title=f"Assigned to {ticket.key}",
             body=f"{actor.display_name} assigned you to {ticket.key}: {ticket.title}",
         )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="ticket.changed",
+        action="created",
+        project_key=project.key,
+        ticket_key=ticket.key,
+        version=ticket.version,
+        actor_id=actor.user_id,
+    )
     await session.flush()
     await session.refresh(ticket)
     return await hydrate_ticket_detail(
@@ -275,5 +286,15 @@ async def soft_delete_ticket(
         resource_id=str(ticket.id),
         before_json={"key": ticket.key, "status_key": ticket.status_key},
         after_json={"deleted_at": now.isoformat()},
+    )
+    await emit_project_event(
+        session,
+        project_id=project.id,
+        event="ticket.changed",
+        action="deleted",
+        project_key=project_key,
+        ticket_key=ticket.key,
+        version=(expected_version + 1) if expected_version is not None else (ticket.version + 1),
+        actor_id=actor.user_id,
     )
     await session.commit()
