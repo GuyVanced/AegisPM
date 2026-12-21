@@ -1,17 +1,19 @@
-"""Background worker entrypoint (heartbeat, outbox loop placeholder, Slack Socket probe)."""
+"""Background worker entrypoint (heartbeat, transactional outbox worker, Slack Socket Mode)."""
 
 from __future__ import annotations
 
 import asyncio
 import contextlib
 import pathlib
+import selectors
 import signal
+import sys
 import tempfile
 import time
 
-import httpx
 import structlog
 
+from aegispm.notifications.outbox_worker import OutboxWorker
 from aegispm.shared.config import get_settings
 from aegispm.shared.logging import configure_logging
 
@@ -22,6 +24,13 @@ HEARTBEAT_PATH = pathlib.Path(tempfile.gettempdir()) / "aegis_worker_heartbeat"
 
 def _write_heartbeat() -> None:
     HEARTBEAT_PATH.write_text(str(time.time()), encoding="utf-8")
+
+
+async def _heartbeat_loop(stop_event: asyncio.Event) -> None:
+    while not stop_event.is_set():
+        await asyncio.to_thread(_write_heartbeat)
+        with contextlib.suppress(TimeoutError):
+            await asyncio.wait_for(stop_event.wait(), timeout=5.0)
 
 
 async def _run_worker() -> None:
@@ -36,27 +45,23 @@ async def _run_worker() -> None:
         with contextlib.suppress(NotImplementedError):
             loop.add_signal_handler(sig, _handle_signal)
 
+    worker = OutboxWorker()
     log.info("worker_started", slack_mode=settings.slack_mode)
-    while not stop_event.is_set():
-        await asyncio.to_thread(_write_heartbeat)
-        if settings.slack_mode == "fake":
-            try:
-                async with httpx.AsyncClient(timeout=3.0) as client:
-                    resp = await client.get(f"{settings.slack_api_base_url}/auth.test")
-                    if resp.status_code != 200:
-                        log.warning("fake_slack_probe_non_200", status_code=resp.status_code)
-            except Exception as exc:
-                log.warning("fake_slack_probe_failed", error=str(exc))
-        try:
-            await asyncio.wait_for(stop_event.wait(), timeout=5.0)
-        except TimeoutError:
-            continue
-
+    await asyncio.gather(
+        _heartbeat_loop(stop_event),
+        worker.run_forever(stop_event),
+    )
     log.info("worker_stopped")
 
 
 def main() -> None:
-    asyncio.run(_run_worker())
+    if sys.platform == "win32":
+        asyncio.run(
+            _run_worker(),
+            loop_factory=lambda: asyncio.SelectorEventLoop(selectors.SelectSelector()),
+        )
+    else:
+        asyncio.run(_run_worker())
 
 
 if __name__ == "__main__":
