@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel
 from sqlalchemy import text
 
+from aegispm.attachments.router import router as attachments_router
 from aegispm.audit.router import router as audit_router
 from aegispm.identity.admin_router import router as admin_users_router
 from aegispm.identity.router import router as auth_router
@@ -48,6 +49,7 @@ app.include_router(feature_flags_router)
 app.include_router(audit_router)
 app.include_router(tickets_router)
 app.include_router(ticket_collaboration_router)
+app.include_router(attachments_router)
 
 
 class HealthResponse(BaseModel):

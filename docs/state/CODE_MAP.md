@@ -2,6 +2,11 @@
 <!-- Regenerate: uv run --directory apps/api python ../../scripts/gen_code_map.py -->
 
 ## 1. Public Service & PDP Signatures
+### `attachments/service.py`
+- `async list_ticket_attachments(session: Session, *, ticket: Ticket) -> AttachmentListResponse`
+- `async upload_ticket_attachment(session: Session, *, ticket: Ticket, project: Project, actor: Actor, filename: str, data: bytes, comment_id: UUID | None=…, actor_ip: str | None=…, request_id: str | None=…) -> AttachmentRead`
+- `async load_and_authorize_attachment(session: Session, *, actor: Actor, attachment_id: UUID, action: str) -> tuple[Attachment, FileBlob, Project]`
+- `async delete_attachment(session: Session, *, attachment: Attachment, blob: FileBlob, project: Project, actor: Actor, actor_ip: str | None=…, request_id: str | None=…) -> None`
 ### `audit/service.py`
 - `async record_audit_event(session: Session, *, org_id: UUID, action: str, resource_type: str, resource_id: str, actor_id: UUID | None=…, project_id: UUID | None=…, actor_ip: str | None=…, request_id: str | None=…, override_flag: bool=…, before_json: dict[str, Any] | None=…, after_json: dict[str, Any] | None=…) -> AuditEvent`
 ### `identity/service.py`
@@ -83,6 +88,7 @@
 - `audit.router` -> `/api/v1/admin/audit-events` tags=['audit']
 - `tickets.router` -> `/api/v1` tags=['tickets']
 - `tickets.collaboration_router` -> `/api/v1` tags=['tickets']
+- `attachments.router` -> `/api/v1` tags=['attachments']
 
 ## 4. Module Boundaries (`pyproject.toml` `import-linter`)
 - `shared` !-> `identity, rbac, audit, projects, workflows, sprints, tickets, attachments, notifications, reports, imports`

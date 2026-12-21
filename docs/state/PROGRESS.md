@@ -2,7 +2,7 @@
 
 - **ACTIVE_MILESTONE:** `M2`
 - **FORBIDDEN_HORIZON:** `[M3, M4, M5, v1, Later]`
-- **Current Phase:** Milestone 2 In Progress (`TASK-016`–`TASK-020` complete; next ready: `TASK-021`)
+- **Current Phase:** Milestone 2 In Progress (`TASK-016`–`TASK-021` complete; next ready: `TASK-022`)
 - **Pending Human Gate:** None (`HG-002` signed with cross-platform Windows + Linux deployment override; `HG-003` Slack tokens optional during M2–M3, `SLACK_MODE=fake` active)
 
 ## Milestone Status
