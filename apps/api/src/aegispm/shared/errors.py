@@ -26,6 +26,7 @@ class AegisError(Exception):
         detail: str,
         error_code: str,
         error_type: str = "https://aegispm.local/errors/application",
+        extra: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(detail)
         self.status = status
@@ -33,6 +34,7 @@ class AegisError(Exception):
         self.detail = detail
         self.error_code = error_code
         self.error_type = error_type
+        self.extra = extra
 
 
 def register_exception_handlers(app: FastAPI) -> None:
@@ -47,4 +49,6 @@ def register_exception_handlers(app: FastAPI) -> None:
             error_code=exc.error_code,
             request_id=req_id,
         ).model_dump()
+        if exc.extra:
+            body.update(exc.extra)
         return JSONResponse(status_code=exc.status, content=body, media_type="application/problem+json")

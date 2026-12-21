@@ -469,6 +469,24 @@ export interface paths {
         patch: operations["update_project_settings_api_v1_projects__key__settings_patch"];
         trace?: never;
     };
+    "/api/v1/projects/{key}/tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tickets Route */
+        get: operations["list_tickets_route_api_v1_projects__key__tickets_get"];
+        put?: never;
+        /** Create Ticket Route */
+        post: operations["create_ticket_route_api_v1_projects__key__tickets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{key}/unarchive": {
         parameters: {
             query?: never;
@@ -512,6 +530,200 @@ export interface paths {
         };
         /** Setup Status */
         get: operations["setup_status_api_v1_setup_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Ticket Route */
+        get: operations["get_ticket_route_api_v1_tickets__ticket_key__get"];
+        put?: never;
+        post?: never;
+        /** Soft Delete Ticket Route */
+        delete: operations["soft_delete_ticket_route_api_v1_tickets__ticket_key__delete"];
+        options?: never;
+        head?: never;
+        /** Update Ticket Route */
+        patch: operations["update_ticket_route_api_v1_tickets__ticket_key__patch"];
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Ticket Activity Route */
+        get: operations["list_ticket_activity_route_api_v1_tickets__ticket_key__activity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Ticket Comments Route */
+        get: operations["list_ticket_comments_route_api_v1_tickets__ticket_key__comments_get"];
+        put?: never;
+        /** Create Ticket Comment Route */
+        post: operations["create_ticket_comment_route_api_v1_tickets__ticket_key__comments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/comments/{comment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Soft Delete Ticket Comment Route */
+        delete: operations["soft_delete_ticket_comment_route_api_v1_tickets__ticket_key__comments__comment_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Ticket Comment Route */
+        patch: operations["update_ticket_comment_route_api_v1_tickets__ticket_key__comments__comment_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Ticket Links Route */
+        get: operations["list_ticket_links_route_api_v1_tickets__ticket_key__links_get"];
+        put?: never;
+        /** Create Ticket Link Route */
+        post: operations["create_ticket_link_route_api_v1_tickets__ticket_key__links_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/links/{link_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Ticket Link Route */
+        delete: operations["delete_ticket_link_route_api_v1_tickets__ticket_key__links__link_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/subtasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Subtasks Route */
+        get: operations["list_subtasks_route_api_v1_tickets__ticket_key__subtasks_get"];
+        put?: never;
+        /** Create Subtask Route */
+        post: operations["create_subtask_route_api_v1_tickets__ticket_key__subtasks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Transition Ticket Route */
+        post: operations["transition_ticket_route_api_v1_tickets__ticket_key__transition_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/transitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Ticket Transitions Route */
+        get: operations["list_ticket_transitions_route_api_v1_tickets__ticket_key__transitions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/watch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Watch Ticket Route */
+        post: operations["watch_ticket_route_api_v1_tickets__ticket_key__watch_post"];
+        /** Unwatch Ticket Route */
+        delete: operations["unwatch_ticket_route_api_v1_tickets__ticket_key__watch_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tickets/{ticket_key}/watchers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Ticket Watchers Route */
+        get: operations["list_ticket_watchers_route_api_v1_tickets__ticket_key__watchers_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -637,6 +849,38 @@ export interface components {
             setup_url: string;
             user: components["schemas"]["UserPublic"];
         };
+        /** AllowedTransitionRead */
+        AllowedTransitionRead: {
+            /**
+             * Requires Blocker Reason
+             * @default false
+             */
+            requires_blocker_reason: boolean;
+            /**
+             * Requires Fast Close
+             * @default false
+             */
+            requires_fast_close: boolean;
+            /**
+             * Requires Reason
+             * @default false
+             */
+            requires_reason: boolean;
+            /**
+             * Requires Resolution
+             * @default false
+             */
+            requires_resolution: boolean;
+            /** To Status */
+            to_status: string;
+        };
+        /** AllowedTransitionsResponse */
+        AllowedTransitionsResponse: {
+            /** Current Status */
+            current_status: string;
+            /** Transitions */
+            transitions: components["schemas"]["AllowedTransitionRead"][];
+        };
         /** AuditEventRead */
         AuditEventRead: {
             /** Action */
@@ -674,6 +918,63 @@ export interface components {
             resource_id: string;
             /** Resource Type */
             resource_type: string;
+        };
+        /** CommentCreateRequest */
+        CommentCreateRequest: {
+            /** Body Md */
+            body_md: string;
+        };
+        /** CommentListResponse */
+        CommentListResponse: {
+            /** Items */
+            items: components["schemas"]["CommentRead"][];
+        };
+        /** CommentRead */
+        CommentRead: {
+            /** Author Display Name */
+            author_display_name: string;
+            /** Author Email */
+            author_email: string;
+            /**
+             * Author Id
+             * Format: uuid
+             */
+            author_id: string;
+            /** Body Md */
+            body_md: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Deleted At */
+            deleted_at: string | null;
+            /** Edited At */
+            edited_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Edited */
+            is_edited: boolean;
+            /** Mentioned User Ids */
+            mentioned_user_ids: string[];
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
+        /** CommentUpdateRequest */
+        CommentUpdateRequest: {
+            /** Body Md */
+            body_md: string;
         };
         /** CsrfResponse */
         CsrfResponse: {
@@ -749,6 +1050,26 @@ export interface components {
              * Format: uuid
              */
             project_id: string;
+        };
+        /** LinkedTicketSummary */
+        LinkedTicketSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Priority */
+            priority: string;
+            /** Project Key */
+            project_key: string;
+            /** Status Key */
+            status_key: string;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
         };
         /** LoginRequest */
         LoginRequest: {
@@ -1067,6 +1388,560 @@ export interface components {
             /** Initialized */
             initialized: boolean;
         };
+        /** SubtaskCreateRequest */
+        SubtaskCreateRequest: {
+            /** Assignee Id */
+            assignee_id?: string | null;
+            /**
+             * Description Md
+             * @default
+             */
+            description_md: string;
+            /** Due Date */
+            due_date?: string | null;
+            /** Label Ids */
+            label_ids?: string[];
+            /**
+             * Priority
+             * @default MEDIUM
+             * @enum {string}
+             */
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
+            /** Status Key */
+            status_key?: string | null;
+            /** Story Points */
+            story_points?: number | null;
+            /** Title */
+            title: string;
+            /**
+             * Type
+             * @default TASK
+             * @enum {string}
+             */
+            type: "EPIC" | "STORY" | "TASK" | "BUG" | "DESIGN" | "OPS";
+        };
+        /** SubtaskSummary */
+        SubtaskSummary: {
+            /**
+             * Blocked
+             * @default 0
+             */
+            blocked: number;
+            /**
+             * Completed
+             * @default 0
+             */
+            completed: number;
+            /**
+             * In Progress
+             * @default 0
+             */
+            in_progress: number;
+            /**
+             * Percent Complete
+             * @default 0
+             */
+            percent_complete: number;
+            /**
+             * Total
+             * @default 0
+             */
+            total: number;
+        };
+        /** TicketActivityItem */
+        TicketActivityItem: {
+            /** Action */
+            action: string;
+            /** Actor Display Name */
+            actor_display_name: string | null;
+            /** Actor Id */
+            actor_id: string | null;
+            /** After */
+            after: {
+                [key: string]: unknown;
+            } | null;
+            /** Before */
+            before: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "status_change" | "field_edit" | "comment" | "link" | "lifecycle";
+        };
+        /** TicketActivityListResponse */
+        TicketActivityListResponse: {
+            /** Items */
+            items: components["schemas"]["TicketActivityItem"][];
+            /** Ticket Key */
+            ticket_key: string;
+        };
+        /** TicketCreateRequest */
+        TicketCreateRequest: {
+            /** After Ticket Key */
+            after_ticket_key?: string | null;
+            /** Assignee Id */
+            assignee_id?: string | null;
+            /** Before Ticket Key */
+            before_ticket_key?: string | null;
+            /**
+             * Description Md
+             * @default
+             */
+            description_md: string;
+            /** Due Date */
+            due_date?: string | null;
+            /** Epic Id */
+            epic_id?: string | null;
+            /** Label Ids */
+            label_ids?: string[];
+            /** Parent Ticket Id */
+            parent_ticket_id?: string | null;
+            /**
+             * Priority
+             * @default MEDIUM
+             * @enum {string}
+             */
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
+            /** Status Key */
+            status_key?: string | null;
+            /** Story Points */
+            story_points?: number | null;
+            /** Title */
+            title: string;
+            /**
+             * Type
+             * @default TASK
+             * @enum {string}
+             */
+            type: "EPIC" | "STORY" | "TASK" | "BUG" | "DESIGN" | "OPS";
+        };
+        /** TicketDetailResponse */
+        TicketDetailResponse: {
+            /** Assignee Id */
+            assignee_id: string | null;
+            /** Blocked Duration Sec */
+            blocked_duration_sec: number;
+            /** Blocked Since */
+            blocked_since: string | null;
+            /** Blocker Reason */
+            blocker_reason: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Description Md */
+            description_md: string;
+            /** Due Date */
+            due_date: string | null;
+            /** Epic Id */
+            epic_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Watching */
+            is_watching: boolean;
+            /** Key */
+            key: string;
+            /** Labels */
+            labels: components["schemas"]["LabelRead"][];
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /** Parent Ticket Id */
+            parent_ticket_id: string | null;
+            /** Priority */
+            priority: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Key */
+            project_key: string;
+            /** Rank */
+            rank: string;
+            /**
+             * Reporter Id
+             * Format: uuid
+             */
+            reporter_id: string;
+            /** Resolution */
+            resolution: string | null;
+            /** Started At */
+            started_at: string | null;
+            /** Status Key */
+            status_key: string;
+            /** Story Points */
+            story_points: number | null;
+            subtask_summary: components["schemas"]["SubtaskSummary"];
+            /** Subtasks */
+            subtasks: components["schemas"]["TicketSummaryRead"][];
+            /** Ticket Number */
+            ticket_number: number;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+            /** Watcher Count */
+            watcher_count: number;
+        };
+        /** TicketLinkCreateRequest */
+        TicketLinkCreateRequest: {
+            /**
+             * Link Type
+             * @enum {string}
+             */
+            link_type: "BLOCKS" | "BLOCKED_BY" | "RELATES_TO" | "DUPLICATES";
+            /** Target Ticket Key */
+            target_ticket_key: string;
+        };
+        /** TicketLinkListResponse */
+        TicketLinkListResponse: {
+            /** Items */
+            items: components["schemas"]["TicketLinkRead"][];
+        };
+        /** TicketLinkRead */
+        TicketLinkRead: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "OUTGOING" | "INCOMING";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Link Type
+             * @enum {string}
+             */
+            link_type: "BLOCKS" | "BLOCKED_BY" | "RELATES_TO" | "DUPLICATES" | "DUPLICATED_BY";
+            ticket: components["schemas"]["LinkedTicketSummary"];
+        };
+        /** TicketListResponse */
+        TicketListResponse: {
+            /** Items */
+            items: components["schemas"]["TicketRead"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+            /** Total Count */
+            total_count: number;
+            /** Total Estimate */
+            total_estimate: number;
+        };
+        /** TicketRead */
+        TicketRead: {
+            /** Assignee Id */
+            assignee_id: string | null;
+            /** Blocked Duration Sec */
+            blocked_duration_sec: number;
+            /** Blocked Since */
+            blocked_since: string | null;
+            /** Blocker Reason */
+            blocker_reason: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Description Md */
+            description_md: string;
+            /** Due Date */
+            due_date: string | null;
+            /** Epic Id */
+            epic_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Watching */
+            is_watching: boolean;
+            /** Key */
+            key: string;
+            /** Labels */
+            labels: components["schemas"]["LabelRead"][];
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /** Parent Ticket Id */
+            parent_ticket_id: string | null;
+            /** Priority */
+            priority: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Key */
+            project_key: string;
+            /** Rank */
+            rank: string;
+            /**
+             * Reporter Id
+             * Format: uuid
+             */
+            reporter_id: string;
+            /** Resolution */
+            resolution: string | null;
+            /** Started At */
+            started_at: string | null;
+            /** Status Key */
+            status_key: string;
+            /** Story Points */
+            story_points: number | null;
+            subtask_summary: components["schemas"]["SubtaskSummary"];
+            /** Ticket Number */
+            ticket_number: number;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+            /** Watcher Count */
+            watcher_count: number;
+        };
+        /** TicketSummaryRead */
+        TicketSummaryRead: {
+            /** Assignee Id */
+            assignee_id: string | null;
+            /** Due Date */
+            due_date: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Priority */
+            priority: string;
+            /** Rank */
+            rank: string;
+            /** Status Key */
+            status_key: string;
+            /** Story Points */
+            story_points: number | null;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
+            /** Version */
+            version: number;
+        };
+        /** TicketTransitionRequest */
+        TicketTransitionRequest: {
+            /** Blocker Reason */
+            blocker_reason?: string | null;
+            /**
+             * Fast Close
+             * @default false
+             */
+            fast_close: boolean;
+            /**
+             * Override Unfinished Subtasks
+             * @default false
+             */
+            override_unfinished_subtasks: boolean;
+            /** Reason */
+            reason?: string | null;
+            /** Resolution */
+            resolution?: string | null;
+            /** To Status */
+            to_status: string;
+            /** Version */
+            version?: number | null;
+        };
+        /** TicketTransitionResponse */
+        TicketTransitionResponse: {
+            /** Assignee Id */
+            assignee_id: string | null;
+            /** Blocked Duration Sec */
+            blocked_duration_sec: number;
+            /** Blocked Since */
+            blocked_since: string | null;
+            /** Blocker Reason */
+            blocker_reason: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Description Md */
+            description_md: string;
+            /** Due Date */
+            due_date: string | null;
+            /** Epic Id */
+            epic_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Watching */
+            is_watching: boolean;
+            /** Key */
+            key: string;
+            /** Labels */
+            labels: components["schemas"]["LabelRead"][];
+            /**
+             * Org Id
+             * Format: uuid
+             */
+            org_id: string;
+            /** Parent Ticket Id */
+            parent_ticket_id: string | null;
+            /** Priority */
+            priority: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Key */
+            project_key: string;
+            /** Rank */
+            rank: string;
+            /**
+             * Reporter Id
+             * Format: uuid
+             */
+            reporter_id: string;
+            /** Resolution */
+            resolution: string | null;
+            /** Started At */
+            started_at: string | null;
+            /** Status Key */
+            status_key: string;
+            /** Story Points */
+            story_points: number | null;
+            subtask_summary: components["schemas"]["SubtaskSummary"];
+            /** Subtasks */
+            subtasks: components["schemas"]["TicketSummaryRead"][];
+            /** Ticket Number */
+            ticket_number: number;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+            /** Warnings */
+            warnings?: string[];
+            /** Watcher Count */
+            watcher_count: number;
+        };
+        /** TicketUpdateRequest */
+        TicketUpdateRequest: {
+            /** After Ticket Key */
+            after_ticket_key?: string | null;
+            /** Assignee Id */
+            assignee_id?: string | null;
+            /** Before Ticket Key */
+            before_ticket_key?: string | null;
+            /** Description Md */
+            description_md?: string | null;
+            /** Due Date */
+            due_date?: string | null;
+            /** Epic Id */
+            epic_id?: string | null;
+            /** Label Ids */
+            label_ids?: string[] | null;
+            /** Parent Ticket Id */
+            parent_ticket_id?: string | null;
+            /** Priority */
+            priority?: ("URGENT" | "HIGH" | "MEDIUM" | "LOW") | null;
+            /** Story Points */
+            story_points?: number | null;
+            /** Title */
+            title?: string | null;
+            /** Type */
+            type?: ("EPIC" | "STORY" | "TASK" | "BUG" | "DESIGN" | "OPS") | null;
+            /** Version */
+            version?: number | null;
+        };
+        /** TicketWatcherListResponse */
+        TicketWatcherListResponse: {
+            /** Is Watching */
+            is_watching: boolean;
+            /** Items */
+            items: components["schemas"]["TicketWatcherRead"][];
+            /** Ticket Key */
+            ticket_key: string;
+            /** Watcher Count */
+            watcher_count: number;
+        };
+        /** TicketWatcherRead */
+        TicketWatcherRead: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Display Name */
+            display_name: string;
+            /** Email */
+            email: string;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
         /** UpdateGlobalRoleRequest */
         UpdateGlobalRoleRequest: {
             /**
@@ -1121,6 +1996,15 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** WatchToggleResponse */
+        WatchToggleResponse: {
+            /** Is Watching */
+            is_watching: boolean;
+            /** Ticket Key */
+            ticket_key: string;
+            /** Watcher Count */
+            watcher_count: number;
         };
         /** WorkflowStatusRead */
         WorkflowStatusRead: {
@@ -2130,6 +3014,89 @@ export interface operations {
             };
         };
     };
+    list_tickets_route_api_v1_projects__key__tickets_get: {
+        parameters: {
+            query?: {
+                status?: string[] | null;
+                priority?: string[] | null;
+                type?: string[] | null;
+                assignee_id?: string | null;
+                unassigned?: boolean;
+                label_id?: string | null;
+                epic_id?: string | null;
+                parent_ticket_id?: string | null;
+                top_level_only?: boolean;
+                q?: string | null;
+                sort?: "rank" | "created_at" | "updated_at" | "priority" | "due_date" | "ticket_number";
+                order?: "asc" | "desc";
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_ticket_route_api_v1_projects__key__tickets_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     unarchive_project_route_api_v1_projects__key__unarchive_post: {
         parameters: {
             query?: never;
@@ -2210,6 +3177,600 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SetupStatusResponse"];
+                };
+            };
+        };
+    };
+    get_ticket_route_api_v1_tickets__ticket_key__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    soft_delete_ticket_route_api_v1_tickets__ticket_key__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_ticket_route_api_v1_tickets__ticket_key__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_ticket_activity_route_api_v1_tickets__ticket_key__activity_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketActivityListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_ticket_comments_route_api_v1_tickets__ticket_key__comments_get: {
+        parameters: {
+            query?: {
+                include_deleted?: boolean;
+            };
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommentListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_ticket_comment_route_api_v1_tickets__ticket_key__comments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommentCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    soft_delete_ticket_comment_route_api_v1_tickets__ticket_key__comments__comment_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+                comment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_ticket_comment_route_api_v1_tickets__ticket_key__comments__comment_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+                comment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommentUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_ticket_links_route_api_v1_tickets__ticket_key__links_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketLinkListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_ticket_link_route_api_v1_tickets__ticket_key__links_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketLinkCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketLinkRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_ticket_link_route_api_v1_tickets__ticket_key__links__link_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_subtasks_route_api_v1_tickets__ticket_key__subtasks_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_subtask_route_api_v1_tickets__ticket_key__subtasks_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubtaskCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDetailResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transition_ticket_route_api_v1_tickets__ticket_key__transition_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketTransitionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketTransitionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_ticket_transitions_route_api_v1_tickets__ticket_key__transitions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllowedTransitionsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    watch_ticket_route_api_v1_tickets__ticket_key__watch_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchToggleResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unwatch_ticket_route_api_v1_tickets__ticket_key__watch_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchToggleResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_ticket_watchers_route_api_v1_tickets__ticket_key__watchers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketWatcherListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

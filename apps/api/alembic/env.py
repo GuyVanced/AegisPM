@@ -12,7 +12,8 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-# Import all M0+M1 ORM models so Base.metadata is complete for alembic check
+# Import all M0+M1+M2 ORM models so Base.metadata is complete for alembic check
+from aegispm.attachments.models import Attachment, FileBlob  # noqa: F401
 from aegispm.audit.models import AuditEvent  # noqa: F401
 from aegispm.identity.models import (  # noqa: F401
     ApiToken,
@@ -22,10 +23,21 @@ from aegispm.identity.models import (  # noqa: F401
     UserIdentity,
     UserSession,
 )
+from aegispm.notifications.models import InAppNotification  # noqa: F401
 from aegispm.projects.models import FeatureFlag, Label, Project  # noqa: F401
 from aegispm.rbac.models import ProjectMembership  # noqa: F401
 from aegispm.shared.config import get_settings
 from aegispm.shared.db import Base
+from aegispm.shared.models import IdempotencyKey  # noqa: F401
+from aegispm.tickets.models import (  # noqa: F401
+    Comment,
+    ProjectCounter,
+    SavedView,
+    Ticket,
+    TicketLabel,
+    TicketLink,
+    TicketWatcher,
+)
 from aegispm.workflows.models import (  # noqa: F401
     WorkflowConfig,
     WorkflowStatus,

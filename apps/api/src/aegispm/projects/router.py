@@ -282,6 +282,14 @@ async def delete_project_forbidden(
             detail="The requested project does not exist or you do not have access.",
             error_code="PROJECT_NOT_FOUND",
         )
+    role = await get_membership_role(session, proj.id, actor.user_id)
+    if role is None:
+        raise AegisError(
+            status=404,
+            title="Project not found",
+            detail="The requested project does not exist or you do not have access.",
+            error_code="PROJECT_NOT_FOUND",
+        )
     raise AegisError(
         status=409,
         title="Project deletion disabled",

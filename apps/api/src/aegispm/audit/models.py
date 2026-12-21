@@ -19,6 +19,13 @@ class AuditEvent(Base):
     __table_args__ = (
         Index("idx_audit_events_org_created", "org_id", "created_at"),
         Index("idx_audit_events_actor", "actor_id", "created_at"),
+        Index(
+            "idx_audit_events_project_resource",
+            "project_id",
+            "resource_type",
+            "resource_id",
+            "created_at",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=new_uuid7)
