@@ -115,6 +115,13 @@ class Ticket(Base):
             postgresql_ops={"title": "gin_trgm_ops"},
             postgresql_where=text("deleted_at IS NULL"),
         ),
+        Index(
+            "uq_tickets_project_external_ref",
+            "project_id",
+            "external_ref",
+            unique=True,
+            postgresql_where=text("external_ref IS NOT NULL AND deleted_at IS NULL"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=new_uuid7)
@@ -152,6 +159,7 @@ class Ticket(Base):
     rank: Mapped[str] = mapped_column(Text(collation="C"), nullable=False)
     blocker_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     resolution: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    external_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     blocked_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
