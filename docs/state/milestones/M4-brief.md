@@ -1,7 +1,7 @@
 # Milestone 4 Brief — Reports, Importer, Diagnostics, Visual Polish & MVP Pilot Cut
 
 - **Milestone ID:** `M4`
-- **Status:** `IN_PROGRESS`
+- **Status:** `DONE`
 - **Forbidden Horizon (DO NOT implement or add schema for):** `M5`, `v1`, `Later` (no TOTP MFA `REQ-007`, OIDC SSO `REQ-009`, custom templates `REQ-027`, teams `REQ-028`, move ticket with key alias `REQ-041`, time tracking `REQ-044`, custom fields `REQ-045`, Slack slash commands `REQ-065`, full JSON project archive export `REQ-077`, outbound signed webhooks `REQ-084`, or SMTP email channel).
 - **Approved Overrides (`HG-002`):** Cross-platform Windows + Linux deployment parity (`backup.ps1`, `restore-verify.ps1`, `deploy.ps1`, `rollback.ps1` alongside `.sh` scripts).
 

@@ -266,20 +266,20 @@ export function InboxPage({ onNavigate }: InboxPageProps) {
                         <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-2 text-ink-secondary">
                           {item.ticket_key ?? item.project_key}
                         </span>
-                        <span className="text-xs text-ink-muted">{formatEventLabel(item.event_type)}</span>
+                        <span className="text-xs text-ink-secondary">{formatEventLabel(item.event_type)}</span>
                       </div>
                       <div
                         className={`text-sm truncate ${isUnread ? "font-semibold text-ink-primary" : "text-ink-secondary"}`}
                       >
                         {item.title}
                       </div>
-                      <p className="text-xs text-ink-muted line-clamp-2">{item.body}</p>
+                      <p className="text-xs text-ink-secondary line-clamp-2">{item.body}</p>
                     </button>
 
                     {isUnread && (
                       <button
                         type="button"
-                        aria-label={`Mark ${item.title} read`}
+                        aria-label={`Mark read: ${item.title}`}
                         onClick={() => markReadMutation.mutate(item.id)}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs border border-border-strong bg-surface-1 text-ink-primary hover:bg-surface-2 shrink-0"
                       >

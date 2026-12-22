@@ -25,9 +25,7 @@ def _run_async(coro: Coroutine[Any, Any, None]) -> None:
 def register_diagnostics_commands(app: typer.Typer) -> None:
     @app.command("record-maintenance")
     def record_maintenance(
-        run_type: Annotated[
-            str, typer.Option("--type", help="BACKUP | RESTORE_VERIFY | DEPLOY | ROLLBACK")
-        ],
+        run_type: Annotated[str, typer.Option("--type", help="BACKUP | RESTORE_VERIFY | DEPLOY | ROLLBACK")],
         status: Annotated[str, typer.Option("--status", help="RUNNING | SUCCESS | FAILED")],
         label: Annotated[str | None, typer.Option("--label")] = None,
         artifact_path: Annotated[str | None, typer.Option("--artifact-path")] = None,

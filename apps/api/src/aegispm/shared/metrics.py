@@ -89,9 +89,7 @@ def render_prometheus_metrics(
             ]
         )
         for method, total_dur in sorted(_HTTP_DURATION_SUM.items()):
-            lines.append(
-                f'aegis_http_request_duration_seconds_sum{{method="{method}"}} {total_dur:.6f}'
-            )
+            lines.append(f'aegis_http_request_duration_seconds_sum{{method="{method}"}} {total_dur:.6f}')
         lines.extend(
             [
                 "# HELP aegis_http_request_duration_seconds_count Total HTTP requests timed",

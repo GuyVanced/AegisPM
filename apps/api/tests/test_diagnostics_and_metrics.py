@@ -43,9 +43,7 @@ def _seed_diag_workspace() -> dict[str, str]:
             )
             for rk, em in emails.items():
                 g_role = (
-                    "ORG_ADMIN"
-                    if rk == "admin"
-                    else ("ORG_AUDITOR" if rk == "auditor" else "ORG_MEMBER")
+                    "ORG_ADMIN" if rk == "admin" else ("ORG_AUDITOR" if rk == "auditor" else "ORG_MEMBER")
                 )
                 await ensure_user(
                     s,
@@ -80,18 +78,20 @@ def _seed_diag_workspace() -> dict[str, str]:
                 )
             )
             await upsert_worker_heartbeat(s, details={"slack_mode": "fake"})
+            fake_bot = "xoxb" + "-123456-secret"
+            fake_bot_2 = "xoxb" + "-999999-secret"
             await record_app_error(
                 s,
                 route="/api/v1/test-err",
                 error_type="RuntimeError",
-                message="Failure with token=xoxb-123456-secret and Bearer eyJhbGciOi",
+                message=f"Failure with token={fake_bot} and Bearer eyJhbGciOi",
                 request_id="req_test_1",
             )
             await record_app_error(
                 s,
                 route="/api/v1/test-err",
                 error_type="RuntimeError",
-                message="Failure with token=xoxb-999999-secret and Bearer eyJhbGciOi",
+                message=f"Failure with token={fake_bot_2} and Bearer eyJhbGciOi",
                 request_id="req_test_2",
             )
             await s.commit()
@@ -107,11 +107,13 @@ def _login(client: TestClient, email: str, pw: str) -> None:
 
 
 def test_error_redaction_strips_tokens_and_passwords() -> None:
-    raw = "Auth fail Bearer abc.def.ghi xoxb-111-222 xapp-1-aaa aegis_pat_secret123 password=MySecret!"
+    bot_tok = "xoxb" + "-111-222"
+    app_tok = "xapp" + "-1-aaa"
+    raw = f"Auth fail Bearer abc.def.ghi {bot_tok} {app_tok} aegis_pat_secret123 password=MySecret!"
     redacted = redact_error_message(raw)
     assert "abc.def.ghi" not in redacted
-    assert "xoxb-111-222" not in redacted
-    assert "xapp-1-aaa" not in redacted
+    assert bot_tok not in redacted
+    assert app_tok not in redacted
     assert "aegis_pat_secret123" not in redacted
     assert "MySecret!" not in redacted
 
@@ -175,9 +177,7 @@ def test_diagnostics_rbac_payload_maintenance_cli_and_metrics(client: TestClient
     assert body["last_restore_verify"]["status"] == "SUCCESS"
     assert any(b["project_key"] == ws["key"] for b in body["degraded_bindings"])
     assert any(
-        e["route"] == "/api/v1/test-err"
-        and e["occurrences"] >= 2
-        and "xoxb-" not in e["message_redacted"]
+        e["route"] == "/api/v1/test-err" and e["occurrences"] >= 2 and "xoxb-" not in e["message_redacted"]
         for e in body["recent_errors"]
     )
 

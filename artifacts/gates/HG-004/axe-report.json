@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-12-22T06:54:02.938Z",
+  "screens_checked": 32,
+  "results": [
+    {
+      "screen": "01-login",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "01-login",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "02-my-work",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "02-my-work",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "03-inbox",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "03-inbox",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "04-search",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "04-search",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "05-portfolio",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "05-portfolio",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "06-overview",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "06-overview",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "07-board",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "07-board",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "08-backlog",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "08-backlog",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "09-sprints",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "09-sprints",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "10-ticket",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "10-ticket",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "11-reports",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "11-reports",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "12-settings-general",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "12-settings-general",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "13-settings-members",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "13-settings-members",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "14-settings-slack",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "14-settings-slack",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "15-settings-import",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "15-settings-import",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "screen": "16-admin-diagnostics",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "screen": "16-admin-diagnostics",
+      "theme": "dark",
+      "violations": []
+    }
+  ]
+}

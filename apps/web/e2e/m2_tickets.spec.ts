@@ -363,7 +363,7 @@ test.describe("M2 Tickets, Conflict Recovery, My Work & Inbox", () => {
     await expect(page.getByRole("heading", { name: /Inbox/i })).toBeVisible();
     await expect(page.getByText("1 unread")).toBeVisible();
 
-    await page.getByRole("button", { name: "Mark Mentioned on CORE-3 read" }).click();
+    await page.getByRole("button", { name: "Mark read: Mentioned on CORE-3" }).click();
     await expect(page.getByText("0 unread")).toBeVisible();
   });
 });

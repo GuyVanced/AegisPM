@@ -33,9 +33,7 @@ async def get_portfolio_summary(session: AsyncSession, *, actor: Actor) -> Portf
         )
     ).all()
     memberships = (
-        await session.scalars(
-            select(ProjectMembership).where(ProjectMembership.user_id == actor.user_id)
-        )
+        await session.scalars(select(ProjectMembership).where(ProjectMembership.user_id == actor.user_id))
     ).all()
     role_by_project = {m.project_id: m.role for m in memberships}
 

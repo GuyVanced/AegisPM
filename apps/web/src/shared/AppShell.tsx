@@ -146,7 +146,7 @@ export function AppShell({
                   <Plus className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>New Ticket</span>}
                 </span>
-                {!collapsed && <kbd className="text-xs font-mono opacity-80">C</kbd>}
+                {!collapsed && <kbd className="text-xs font-mono">C</kbd>}
               </button>
             )}
             <button
@@ -312,7 +312,8 @@ export function AppShell({
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={collapsed ? (theme === "dark" ? "Switch to light mode" : "Switch to dark mode") : undefined}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
             >
               {theme === "dark" ? (
@@ -325,7 +326,7 @@ export function AppShell({
             <button
               type="button"
               onClick={onLogout}
-              aria-label="Sign out"
+              aria-label={collapsed ? "Sign out" : undefined}
               className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs text-ink-secondary hover:text-signal-danger hover:bg-surface-2"
             >
               <LogOut className="w-4 h-4" strokeWidth={1.75} />

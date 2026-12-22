@@ -26,9 +26,7 @@ async def seed_m4_reports_async(session: AsyncSession, *, org_id: uuid.UUID) -> 
     # 1. Seed 4 historical completed sprints with immutable velocity snapshots if none exist
     existing_snaps = (
         await session.scalar(
-            select(func.count(SprintReportSnapshot.id)).where(
-                SprintReportSnapshot.project_id == core.id
-            )
+            select(func.count(SprintReportSnapshot.id)).where(SprintReportSnapshot.project_id == core.id)
         )
         or 0
     )

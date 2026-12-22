@@ -174,9 +174,9 @@ def test_jira_csv_dry_run_errors_and_idempotent_execute_suppresses_slack(client:
             proj = await s.scalar(select(Project).where(Project.key == ws["key"]))
             assert proj is not None
             c = await s.scalar(
-                select(func.count()).select_from(NotificationOutbox).where(
-                    NotificationOutbox.project_id == proj.id
-                )
+                select(func.count())
+                .select_from(NotificationOutbox)
+                .where(NotificationOutbox.project_id == proj.id)
             )
             return int(c or 0)
 
@@ -239,8 +239,7 @@ def test_trello_json_and_cli_import(client: TestClient, tmp_path: pathlib.Path) 
     # CLI test (`aegis-cli import --dry-run` & `--execute`)
     csv_file = tmp_path / "aegis_import.csv"
     csv_file.write_text(
-        "external_ref,title,type,status,priority,story_points\n"
-        "CLI-1,CLI imported task,TASK,TODO,MEDIUM,2\n",
+        "external_ref,title,type,status,priority,story_points\nCLI-1,CLI imported task,TASK,TODO,MEDIUM,2\n",
         encoding="utf-8",
     )
     runner = CliRunner()

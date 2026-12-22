@@ -126,6 +126,7 @@ export function ProjectGeneralSettingsPage({ projectKey, onProjectMutated }: Pro
             className="flex-1 h-9 px-3 text-sm rounded bg-surface-canvas border border-border-strong"
           />
           <select
+            aria-label="Label color"
             disabled={!canManageLabels}
             value={labelColor}
             onChange={(e) => setLabelColor(e.target.value)}
