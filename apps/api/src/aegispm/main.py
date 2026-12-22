@@ -16,6 +16,8 @@ from sqlalchemy import text
 
 from aegispm.attachments.router import router as attachments_router
 from aegispm.audit.router import router as audit_router
+from aegispm.diagnostics.router import router as diagnostics_router
+from aegispm.diagnostics.service import get_outbox_counts, record_app_error
 from aegispm.identity.admin_router import router as admin_users_router
 from aegispm.identity.router import router as auth_router
 from aegispm.identity.setup_router import router as setup_router
@@ -28,10 +30,11 @@ from aegispm.projects.router import router as projects_router
 from aegispm.reports import models as _reports_models  # noqa: F401
 from aegispm.reports.router import router as reports_router
 from aegispm.shared.config import get_settings
-from aegispm.shared.db import get_engine
+from aegispm.shared.db import get_engine, get_session_factory
 from aegispm.shared.errors import register_exception_handlers
 from aegispm.shared.ids import new_uuid7
 from aegispm.shared.logging import configure_logging
+from aegispm.shared.metrics import record_http_request, render_prometheus_metrics
 from aegispm.sprints.router import router as sprints_router
 from aegispm.tickets.collaboration_router import router as ticket_collaboration_router
 from aegispm.tickets.router import router as tickets_router
@@ -63,6 +66,7 @@ app.include_router(slack_router)
 app.include_router(sprints_router)
 app.include_router(reports_router)
 app.include_router(imports_router)
+app.include_router(diagnostics_router)
 
 
 class HealthResponse(BaseModel):
@@ -93,8 +97,27 @@ async def request_context_middleware(
     start = time.perf_counter()
     structlog.contextvars.clear_contextvars()
     structlog.contextvars.bind_contextvars(request_id=req_id, route=request.url.path, method=request.method)
-    response = await call_next(request)
-    elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
+    try:
+        response = await call_next(request)
+    except Exception as exc:
+        elapsed_sec = time.perf_counter() - start
+        record_http_request(request.method, 500, elapsed_sec)
+        try:
+            async with get_session_factory()() as err_session:
+                await record_app_error(
+                    err_session,
+                    route=request.url.path,
+                    error_type=type(exc).__name__,
+                    message=str(exc),
+                    request_id=req_id,
+                )
+                await err_session.commit()
+        except Exception:
+            log.warning("app_error_capture_failed", request_id=req_id)
+        raise
+    elapsed_sec = time.perf_counter() - start
+    elapsed_ms = round(elapsed_sec * 1000, 2)
+    record_http_request(request.method, response.status_code, elapsed_sec)
     response.headers["X-Request-ID"] = req_id
     log.info("http_request", status_code=response.status_code, duration_ms=elapsed_ms)
     return response
@@ -176,12 +199,20 @@ async def setup_status() -> SetupStatusResponse:
 
 @app.get("/metrics", include_in_schema=False)
 async def metrics() -> PlainTextResponse:
-    body = (
-        "# HELP aegis_up Process up indicator\n"
-        "# TYPE aegis_up gauge\n"
-        "aegis_up 1\n"
-        "# HELP aegis_outbox_queue_depth Current outbox depth\n"
-        "# TYPE aegis_outbox_queue_depth gauge\n"
-        'aegis_outbox_queue_depth{status="pending"} 0\n'
+    settings = get_settings()
+    outbox_counts: dict[str, int] = {}
+    err_count = 0
+    try:
+        async with get_session_factory()() as session:
+            outbox_counts, _ = await get_outbox_counts(session)
+            err_res = await session.execute(text("SELECT count(*) FROM app_errors"))
+            err_count = int(err_res.scalar_one_or_none() or 0)
+    except Exception as exc:
+        log.warning("metrics_db_query_failed", error=str(exc))
+    body = render_prometheus_metrics(
+        app_version=settings.app_version,
+        git_sha=settings.app_git_sha,
+        outbox_counts=outbox_counts,
+        error_count=err_count,
     )
     return PlainTextResponse(content=body, media_type="text/plain; version=0.0.4")

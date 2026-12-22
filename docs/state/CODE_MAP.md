@@ -9,6 +9,12 @@
 - `async delete_attachment(session: Session, *, attachment: Attachment, blob: FileBlob, project: Project, actor: Actor, actor_ip: str | None=…, request_id: str | None=…) -> None`
 ### `audit/service.py`
 - `async record_audit_event(session: Session, *, org_id: UUID, action: str, resource_type: str, resource_id: str, actor_id: UUID | None=…, project_id: UUID | None=…, actor_ip: str | None=…, request_id: str | None=…, override_flag: bool=…, before_json: dict[str, Any] | None=…, after_json: dict[str, Any] | None=…) -> AuditEvent`
+### `diagnostics/service.py`
+- `async record_app_error(session: Session, *, route: str, error_type: str, message: str, request_id: str | None=…) -> AppError`
+- `async upsert_worker_heartbeat(session: Session, *, worker_id: str=…, details: dict[str, Any] | None=…) -> SystemMaintenanceRun`
+- `async record_maintenance_run(session: Session, *, run_type: str, status: str, label: str | None=…, artifact_path: str | None=…, size_bytes: int | None=…, details: dict[str, Any] | None=…) -> SystemMaintenanceRun`
+- `async get_outbox_counts(session: Session) -> tuple[dict[str, int], int]`
+- `async get_admin_diagnostics(session: Session, *, org_id: UUID) -> DiagnosticsResponse`
 ### `identity/service.py`
 - `hash_password(plaintext: str) -> str`
 - `verify_password(password_hash: str, plaintext: str) -> bool`
@@ -23,6 +29,9 @@
 - `async issue_one_time_token(session: Session, *, user_id: UUID, purpose: str, created_by: UUID | None, ttl_hours: int=…) -> tuple[str, OneTimeToken]`
 - `async redeem_one_time_token(session: Session, *, raw_token: str, new_password: str, actor_ip: str | None, request_id: str | None) -> User`
 - `validate_timezone(tz: str) -> str`
+### `imports/service.py`
+- `async dry_run_import(session: Session, *, project: Project, payload: ImportRequest) -> ImportDryRunResponse`
+- `async execute_import(session: Session, *, project: Project, actor: Actor, payload: ImportRequest, actor_ip: str | None=…, request_id: str | None=…) -> ImportExecuteResponse`
 ### `notifications/service.py`
 - `async create_in_app_notification(session: Session, *, recipient_user_id: UUID, project_id: UUID, ticket_id: UUID | None, event_type: str, title: str, body: str, actor_id: UUID | None=…) -> InAppNotification`
 - `async notify_ticket_event(session: Session, *, project_id: UUID, ticket_id: UUID, actor_id: UUID, event_type: str, recipient_ids: Iterable[UUID], title: str, body: str) -> int`
@@ -47,6 +56,14 @@
 - `authorize_global(actor: Actor, action: str, *, target_user_id: UUID | None=…, members_can_create_projects: bool=…) -> None`
 - `authorize_project(actor: Actor, action: str, project: ProjectContext | None, membership_role: str | None, *, override: bool=…) -> bool`
 - `compute_project_permissions(actor: Actor, project: ProjectContext, membership_role: str | None) -> PermissionSummary`
+### `reports/service.py`
+- `async capture_all_active_sprint_burndowns(session: Session) -> int`
+- `async get_cycle_time_report(session: Session, *, project: Project, days: int=…, aging_threshold_days: int=…) -> CycleTimeReportResponse`
+- `async get_portfolio_summary(session: Session, *, actor: Actor) -> PortfolioResponse`
+- `async get_sprint_burndown(session: Session, *, project: Project, sprint_id: UUID | None=…) -> SprintBurndownResponse`
+- `async get_sprint_velocity(session: Session, *, project: Project, limit: int=…) -> SprintVelocityResponse`
+- `async get_workload_report(session: Session, *, project: Project, overload_ticket_threshold: int=…, overload_points_threshold: int=…) -> WorkloadReportResponse`
+- `async record_daily_burndown_snapshot(session: Session, *, sprint: Sprint, point_date: date | None=…) -> DailyBurndownPoint`
 ### `sprints/service.py`
 - `async list_project_sprints(session: Session, *, project: Project, include_archived: bool=…) -> SprintListResponse`
 - `async get_sprint_detail(session: Session, *, project: Project, sprint_id: UUID) -> SprintRead`
@@ -105,6 +122,9 @@
 - `notifications.router` -> `/api/v1/notifications` tags=['notifications']
 - `notifications.slack_router` -> `/api/v1` tags=['slack']
 - `sprints.router` -> `/api/v1` tags=['sprints']
+- `reports.router` -> `/api/v1` tags=['reports']
+- `imports.router` -> `/api/v1` tags=['imports']
+- `diagnostics.router` -> `/api/v1/admin` tags=['diagnostics']
 
 ## 4. Module Boundaries (`pyproject.toml` `import-linter`)
 - `shared` !-> `identity, rbac, audit, projects, workflows, sprints, tickets, attachments, notifications, reports, imports`

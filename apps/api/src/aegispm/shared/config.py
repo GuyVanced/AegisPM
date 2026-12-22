@@ -13,7 +13,8 @@ class Settings(BaseSettings):
 
     app_name: str = "AegisPM"
     app_env: str = "dev"
-    app_version: str = "0.1.0-m0"
+    app_version: str = "0.4.0-m4"
+    app_git_sha: str = "dev"
     app_base_url: str = "https://127.0.0.1:8443"
 
     database_url: str = "postgresql+psycopg://aegis_app:devpass@localhost:54329/aegispm"

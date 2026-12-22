@@ -59,6 +59,62 @@
         "title": "AdminUserCreatedResponse",
         "type": "object"
       },
+      "AgingTicketRead": {
+        "properties": {
+          "assignee_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Name"
+          },
+          "days_in_status": {
+            "title": "Days In Status",
+            "type": "number"
+          },
+          "is_blocked": {
+            "title": "Is Blocked",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "status_key": {
+            "title": "Status Key",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "key",
+          "title",
+          "status_key",
+          "priority",
+          "assignee_name",
+          "days_in_status",
+          "is_blocked"
+        ],
+        "title": "AgingTicketRead",
+        "type": "object"
+      },
       "AllowedTransitionRead": {
         "properties": {
           "requires_blocker_reason": {
@@ -111,6 +167,69 @@
           "transitions"
         ],
         "title": "AllowedTransitionsResponse",
+        "type": "object"
+      },
+      "AppErrorRead": {
+        "properties": {
+          "error_type": {
+            "title": "Error Type",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "first_seen_at": {
+            "format": "date-time",
+            "title": "First Seen At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Request Id"
+          },
+          "last_seen_at": {
+            "format": "date-time",
+            "title": "Last Seen At",
+            "type": "string"
+          },
+          "message_redacted": {
+            "title": "Message Redacted",
+            "type": "string"
+          },
+          "occurrences": {
+            "title": "Occurrences",
+            "type": "integer"
+          },
+          "route": {
+            "title": "Route",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "fingerprint",
+          "route",
+          "error_type",
+          "message_redacted",
+          "occurrences",
+          "last_request_id",
+          "first_seen_at",
+          "last_seen_at"
+        ],
+        "title": "AppErrorRead",
         "type": "object"
       },
       "AttachmentListResponse": {
@@ -373,6 +492,89 @@
         "title": "BulkTicketFailure",
         "type": "object"
       },
+      "BurndownPointRead": {
+        "properties": {
+          "completed_points": {
+            "title": "Completed Points",
+            "type": "integer"
+          },
+          "ideal_points": {
+            "title": "Ideal Points",
+            "type": "number"
+          },
+          "point_date": {
+            "format": "date",
+            "title": "Point Date",
+            "type": "string"
+          },
+          "remaining_points": {
+            "title": "Remaining Points",
+            "type": "integer"
+          },
+          "remaining_tickets": {
+            "title": "Remaining Tickets",
+            "type": "integer"
+          },
+          "scope_added_points": {
+            "title": "Scope Added Points",
+            "type": "integer"
+          },
+          "scope_removed_points": {
+            "title": "Scope Removed Points",
+            "type": "integer"
+          },
+          "total_points": {
+            "title": "Total Points",
+            "type": "integer"
+          },
+          "total_tickets": {
+            "title": "Total Tickets",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "point_date",
+          "ideal_points",
+          "remaining_points",
+          "completed_points",
+          "total_points",
+          "remaining_tickets",
+          "total_tickets",
+          "scope_added_points",
+          "scope_removed_points"
+        ],
+        "title": "BurndownPointRead",
+        "type": "object"
+      },
+      "BurndownScopeMarker": {
+        "properties": {
+          "change_type": {
+            "title": "Change Type",
+            "type": "string"
+          },
+          "event_date": {
+            "format": "date",
+            "title": "Event Date",
+            "type": "string"
+          },
+          "story_points": {
+            "title": "Story Points",
+            "type": "integer"
+          },
+          "ticket_key": {
+            "title": "Ticket Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_date",
+          "change_type",
+          "ticket_key",
+          "story_points"
+        ],
+        "title": "BurndownScopeMarker",
+        "type": "object"
+      },
       "CommentCreateRequest": {
         "additionalProperties": false,
         "properties": {
@@ -527,6 +729,215 @@
         "title": "CsrfResponse",
         "type": "object"
       },
+      "CycleTimeReportResponse": {
+        "properties": {
+          "aging_threshold_days": {
+            "title": "Aging Threshold Days",
+            "type": "integer"
+          },
+          "median_days": {
+            "title": "Median Days",
+            "type": "number"
+          },
+          "p85_days": {
+            "title": "P85 Days",
+            "type": "number"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "sample_size": {
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "status_buckets": {
+            "items": {
+              "$ref": "#/components/schemas/StatusAgingBucket"
+            },
+            "title": "Status Buckets",
+            "type": "array"
+          },
+          "stuck_tickets": {
+            "items": {
+              "$ref": "#/components/schemas/AgingTicketRead"
+            },
+            "title": "Stuck Tickets",
+            "type": "array"
+          },
+          "window_days": {
+            "title": "Window Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "window_days",
+          "aging_threshold_days",
+          "sample_size",
+          "median_days",
+          "p85_days",
+          "status_buckets",
+          "stuck_tickets"
+        ],
+        "title": "CycleTimeReportResponse",
+        "type": "object"
+      },
+      "DegradedBindingRead": {
+        "properties": {
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "slack_channel_id": {
+            "title": "Slack Channel Id",
+            "type": "string"
+          },
+          "slack_channel_name": {
+            "title": "Slack Channel Name",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "project_key",
+          "project_name",
+          "slack_channel_id",
+          "slack_channel_name",
+          "status",
+          "last_error"
+        ],
+        "title": "DegradedBindingRead",
+        "type": "object"
+      },
+      "DiagnosticsResponse": {
+        "properties": {
+          "app_version": {
+            "title": "App Version",
+            "type": "string"
+          },
+          "backup_stale": {
+            "title": "Backup Stale",
+            "type": "boolean"
+          },
+          "db_latency_ms": {
+            "title": "Db Latency Ms",
+            "type": "number"
+          },
+          "db_status": {
+            "title": "Db Status",
+            "type": "string"
+          },
+          "degraded_bindings": {
+            "items": {
+              "$ref": "#/components/schemas/DegradedBindingRead"
+            },
+            "title": "Degraded Bindings",
+            "type": "array"
+          },
+          "git_sha": {
+            "title": "Git Sha",
+            "type": "string"
+          },
+          "last_backup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaintenanceRunRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_restore_verify": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaintenanceRunRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outbox": {
+            "$ref": "#/components/schemas/OutboxQueueHealthRead"
+          },
+          "recent_errors": {
+            "items": {
+              "$ref": "#/components/schemas/AppErrorRead"
+            },
+            "title": "Recent Errors",
+            "type": "array"
+          },
+          "schema_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Revision"
+          },
+          "slack": {
+            "$ref": "#/components/schemas/SlackGlobalHealthRead"
+          },
+          "storage": {
+            "$ref": "#/components/schemas/StorageTelemetryRead"
+          },
+          "uptime_seconds": {
+            "title": "Uptime Seconds",
+            "type": "number"
+          },
+          "worker": {
+            "$ref": "#/components/schemas/WorkerHealthRead"
+          }
+        },
+        "required": [
+          "app_version",
+          "git_sha",
+          "uptime_seconds",
+          "db_status",
+          "db_latency_ms",
+          "schema_revision",
+          "worker",
+          "slack",
+          "outbox",
+          "degraded_bindings",
+          "storage",
+          "last_backup",
+          "last_restore_verify",
+          "backup_stale",
+          "recent_errors"
+        ],
+        "title": "DiagnosticsResponse",
+        "type": "object"
+      },
       "FeatureFlagRead": {
         "properties": {
           "description": {
@@ -636,6 +1047,304 @@
           "version"
         ],
         "title": "HealthResponse",
+        "type": "object"
+      },
+      "ImportDryRunResponse": {
+        "properties": {
+          "duplicate_count": {
+            "title": "Duplicate Count",
+            "type": "integer"
+          },
+          "error_count": {
+            "title": "Error Count",
+            "type": "integer"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ImportRowError"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "format": {
+            "enum": [
+              "aegis-csv",
+              "jira-csv",
+              "trello-json"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "preview": {
+            "items": {
+              "$ref": "#/components/schemas/ImportRowPreview"
+            },
+            "title": "Preview",
+            "type": "array"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "total_rows": {
+            "title": "Total Rows",
+            "type": "integer"
+          },
+          "unmapped_assignees": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unmapped Assignees",
+            "type": "array"
+          },
+          "valid_count": {
+            "title": "Valid Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "format",
+          "total_rows",
+          "valid_count",
+          "duplicate_count",
+          "error_count",
+          "unmapped_assignees",
+          "errors",
+          "preview"
+        ],
+        "title": "ImportDryRunResponse",
+        "type": "object"
+      },
+      "ImportExecuteResponse": {
+        "properties": {
+          "created_count": {
+            "title": "Created Count",
+            "type": "integer"
+          },
+          "created_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Created Keys",
+            "type": "array"
+          },
+          "error_count": {
+            "title": "Error Count",
+            "type": "integer"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ImportRowError"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "format": {
+            "enum": [
+              "aegis-csv",
+              "jira-csv",
+              "trello-json"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "skipped_duplicate_count": {
+            "title": "Skipped Duplicate Count",
+            "type": "integer"
+          },
+          "slack_suppressed": {
+            "default": true,
+            "title": "Slack Suppressed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project_key",
+          "format",
+          "created_count",
+          "skipped_duplicate_count",
+          "error_count",
+          "created_keys",
+          "errors"
+        ],
+        "title": "ImportExecuteResponse",
+        "type": "object"
+      },
+      "ImportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 2000000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "default_type": {
+            "default": "TASK",
+            "enum": [
+              "EPIC",
+              "STORY",
+              "TASK",
+              "BUG",
+              "DESIGN",
+              "OPS"
+            ],
+            "title": "Default Type",
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "aegis-csv",
+              "jira-csv",
+              "trello-json"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "status_map": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Status Map",
+            "type": "object"
+          }
+        },
+        "required": [
+          "format",
+          "content"
+        ],
+        "title": "ImportRequest",
+        "type": "object"
+      },
+      "ImportRowError": {
+        "properties": {
+          "external_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Ref"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "row_number": {
+            "title": "Row Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "row_number",
+          "field",
+          "message"
+        ],
+        "title": "ImportRowError",
+        "type": "object"
+      },
+      "ImportRowPreview": {
+        "properties": {
+          "action": {
+            "enum": [
+              "CREATE",
+              "SKIP_DUPLICATE",
+              "ERROR"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "assignee_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee Email"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "external_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Ref"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string"
+          },
+          "row_number": {
+            "title": "Row Number",
+            "type": "integer"
+          },
+          "status_key": {
+            "title": "Status Key",
+            "type": "string"
+          },
+          "story_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Story Points"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "row_number",
+          "external_ref",
+          "title",
+          "type",
+          "status_key",
+          "priority",
+          "assignee_email",
+          "story_points",
+          "due_date",
+          "action"
+        ],
+        "title": "ImportRowPreview",
         "type": "object"
       },
       "LabelCreateRequest": {
@@ -781,6 +1490,91 @@
           "csrf_token"
         ],
         "title": "LoginResponse",
+        "type": "object"
+      },
+      "MaintenanceRunRead": {
+        "properties": {
+          "artifact_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact Path"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "details_json": {
+            "additionalProperties": true,
+            "title": "Details Json",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "run_type": {
+            "title": "Run Type",
+            "type": "string"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "run_type",
+          "status",
+          "label",
+          "artifact_path",
+          "size_bytes",
+          "started_at",
+          "completed_at",
+          "details_json"
+        ],
+        "title": "MaintenanceRunRead",
         "type": "object"
       },
       "MarkAllReadResponse": {
@@ -1347,6 +2141,39 @@
         "title": "NotificationRulesUpdateRequest",
         "type": "object"
       },
+      "OutboxQueueHealthRead": {
+        "properties": {
+          "config_error": {
+            "title": "Config Error",
+            "type": "integer"
+          },
+          "dlq": {
+            "title": "Dlq",
+            "type": "integer"
+          },
+          "pending": {
+            "title": "Pending",
+            "type": "integer"
+          },
+          "retrying": {
+            "title": "Retrying",
+            "type": "integer"
+          },
+          "sent_last_24h": {
+            "title": "Sent Last 24H",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pending",
+          "retrying",
+          "dlq",
+          "config_error",
+          "sent_last_24h"
+        ],
+        "title": "OutboxQueueHealthRead",
+        "type": "object"
+      },
       "OutboxRetryResponse": {
         "properties": {
           "attempts": {
@@ -1499,6 +2326,140 @@
           "created_at"
         ],
         "title": "PatRead",
+        "type": "object"
+      },
+      "PortfolioProjectSummary": {
+        "properties": {
+          "active_sprint_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Sprint Name"
+          },
+          "active_sprint_progress_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Sprint Progress Pct"
+          },
+          "blocked_count": {
+            "title": "Blocked Count",
+            "type": "integer"
+          },
+          "done_count": {
+            "title": "Done Count",
+            "type": "integer"
+          },
+          "in_progress_count": {
+            "title": "In Progress Count",
+            "type": "integer"
+          },
+          "in_review_count": {
+            "title": "In Review Count",
+            "type": "integer"
+          },
+          "overdue_count": {
+            "title": "Overdue Count",
+            "type": "integer"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "slack_status": {
+            "title": "Slack Status",
+            "type": "string"
+          },
+          "sprints_enabled": {
+            "title": "Sprints Enabled",
+            "type": "boolean"
+          },
+          "template_type": {
+            "title": "Template Type",
+            "type": "string"
+          },
+          "todo_count": {
+            "title": "Todo Count",
+            "type": "integer"
+          },
+          "total_active_tickets": {
+            "title": "Total Active Tickets",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id",
+          "project_key",
+          "project_name",
+          "template_type",
+          "sprints_enabled",
+          "total_active_tickets",
+          "todo_count",
+          "in_progress_count",
+          "blocked_count",
+          "in_review_count",
+          "done_count",
+          "overdue_count",
+          "active_sprint_name",
+          "active_sprint_progress_pct",
+          "slack_status"
+        ],
+        "title": "PortfolioProjectSummary",
+        "type": "object"
+      },
+      "PortfolioResponse": {
+        "properties": {
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioProjectSummary"
+            },
+            "title": "Projects",
+            "type": "array"
+          },
+          "total_active_tickets": {
+            "title": "Total Active Tickets",
+            "type": "integer"
+          },
+          "total_blocked_tickets": {
+            "title": "Total Blocked Tickets",
+            "type": "integer"
+          },
+          "total_overdue_tickets": {
+            "title": "Total Overdue Tickets",
+            "type": "integer"
+          },
+          "total_projects": {
+            "title": "Total Projects",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projects",
+          "total_projects",
+          "total_active_tickets",
+          "total_blocked_tickets",
+          "total_overdue_tickets"
+        ],
+        "title": "PortfolioResponse",
         "type": "object"
       },
       "ProfilePreferencesUpdate": {
@@ -2768,6 +3729,39 @@
         "title": "SlackDeliveryRead",
         "type": "object"
       },
+      "SlackGlobalHealthRead": {
+        "properties": {
+          "active_bindings": {
+            "title": "Active Bindings",
+            "type": "integer"
+          },
+          "app_token_configured": {
+            "title": "App Token Configured",
+            "type": "boolean"
+          },
+          "bot_token_configured": {
+            "title": "Bot Token Configured",
+            "type": "boolean"
+          },
+          "degraded_bindings_count": {
+            "title": "Degraded Bindings Count",
+            "type": "integer"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "bot_token_configured",
+          "app_token_configured",
+          "active_bindings",
+          "degraded_bindings_count"
+        ],
+        "title": "SlackGlobalHealthRead",
+        "type": "object"
+      },
       "SlackTestRequest": {
         "properties": {
           "allow_public_channel": {
@@ -2882,6 +3876,103 @@
           "verified_at"
         ],
         "title": "SlackTestResponse",
+        "type": "object"
+      },
+      "SprintBurndownResponse": {
+        "properties": {
+          "committed_points": {
+            "title": "Committed Points",
+            "type": "integer"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/BurndownPointRead"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "scope_markers": {
+            "items": {
+              "$ref": "#/components/schemas/BurndownScopeMarker"
+            },
+            "title": "Scope Markers",
+            "type": "array"
+          },
+          "sprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Id"
+          },
+          "sprint_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Name"
+          },
+          "sprint_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sprint Status"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          }
+        },
+        "required": [
+          "project_key",
+          "sprint_id",
+          "sprint_name",
+          "sprint_status",
+          "start_date",
+          "end_date",
+          "committed_points",
+          "points",
+          "scope_markers"
+        ],
+        "title": "SprintBurndownResponse",
         "type": "object"
       },
       "SprintCompleteRequest": {
@@ -3499,6 +4590,108 @@
           }
         },
         "title": "SprintUpdateRequest",
+        "type": "object"
+      },
+      "SprintVelocityResponse": {
+        "properties": {
+          "average_committed_points": {
+            "title": "Average Committed Points",
+            "type": "number"
+          },
+          "average_completed_points": {
+            "title": "Average Completed Points",
+            "type": "number"
+          },
+          "completion_rate_pct": {
+            "title": "Completion Rate Pct",
+            "type": "number"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          },
+          "sprints": {
+            "items": {
+              "$ref": "#/components/schemas/VelocitySprintBar"
+            },
+            "title": "Sprints",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project_key",
+          "sprints",
+          "average_committed_points",
+          "average_completed_points",
+          "completion_rate_pct"
+        ],
+        "title": "SprintVelocityResponse",
+        "type": "object"
+      },
+      "StatusAgingBucket": {
+        "properties": {
+          "avg_days": {
+            "title": "Avg Days",
+            "type": "number"
+          },
+          "max_days": {
+            "title": "Max Days",
+            "type": "number"
+          },
+          "status_key": {
+            "title": "Status Key",
+            "type": "string"
+          },
+          "ticket_count": {
+            "title": "Ticket Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status_key",
+          "ticket_count",
+          "avg_days",
+          "max_days"
+        ],
+        "title": "StatusAgingBucket",
+        "type": "object"
+      },
+      "StorageTelemetryRead": {
+        "properties": {
+          "free_bytes": {
+            "title": "Free Bytes",
+            "type": "integer"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "total_bytes": {
+            "title": "Total Bytes",
+            "type": "integer"
+          },
+          "used_bytes": {
+            "title": "Used Bytes",
+            "type": "integer"
+          },
+          "used_pct": {
+            "title": "Used Pct",
+            "type": "number"
+          }
+        },
+        "required": [
+          "path",
+          "total_bytes",
+          "used_bytes",
+          "free_bytes",
+          "used_pct",
+          "status"
+        ],
+        "title": "StorageTelemetryRead",
         "type": "object"
       },
       "SubtaskCreateRequest": {
@@ -5597,6 +6790,56 @@
         "title": "ValidationError",
         "type": "object"
       },
+      "VelocitySprintBar": {
+        "properties": {
+          "committed_points": {
+            "title": "Committed Points",
+            "type": "integer"
+          },
+          "completed_points": {
+            "title": "Completed Points",
+            "type": "integer"
+          },
+          "rollover_count": {
+            "title": "Rollover Count",
+            "type": "integer"
+          },
+          "scope_added_points": {
+            "title": "Scope Added Points",
+            "type": "integer"
+          },
+          "scope_removed_points": {
+            "title": "Scope Removed Points",
+            "type": "integer"
+          },
+          "snapshot_date": {
+            "format": "date",
+            "title": "Snapshot Date",
+            "type": "string"
+          },
+          "sprint_id": {
+            "format": "uuid",
+            "title": "Sprint Id",
+            "type": "string"
+          },
+          "sprint_name": {
+            "title": "Sprint Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sprint_id",
+          "sprint_name",
+          "snapshot_date",
+          "committed_points",
+          "completed_points",
+          "scope_added_points",
+          "scope_removed_points",
+          "rollover_count"
+        ],
+        "title": "VelocitySprintBar",
+        "type": "object"
+      },
       "WatchToggleResponse": {
         "properties": {
           "is_watching": {
@@ -5618,6 +6861,50 @@
           "watcher_count"
         ],
         "title": "WatchToggleResponse",
+        "type": "object"
+      },
+      "WorkerHealthRead": {
+        "properties": {
+          "age_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Seconds"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "last_heartbeat_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Heartbeat At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "last_heartbeat_at",
+          "age_seconds",
+          "details"
+        ],
+        "title": "WorkerHealthRead",
         "type": "object"
       },
       "WorkflowStatusRead": {
@@ -5658,6 +6945,112 @@
           "wip_limit"
         ],
         "title": "WorkflowStatusRead",
+        "type": "object"
+      },
+      "WorkloadMemberRow": {
+        "properties": {
+          "active_tickets": {
+            "title": "Active Tickets",
+            "type": "integer"
+          },
+          "blocked_tickets": {
+            "title": "Blocked Tickets",
+            "type": "integer"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "in_progress_tickets": {
+            "title": "In Progress Tickets",
+            "type": "integer"
+          },
+          "overloaded": {
+            "title": "Overloaded",
+            "type": "boolean"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "story_points": {
+            "title": "Story Points",
+            "type": "integer"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "user_id",
+          "display_name",
+          "email",
+          "role",
+          "active_tickets",
+          "in_progress_tickets",
+          "blocked_tickets",
+          "story_points",
+          "overloaded"
+        ],
+        "title": "WorkloadMemberRow",
+        "type": "object"
+      },
+      "WorkloadReportResponse": {
+        "properties": {
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/WorkloadMemberRow"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "overload_points_threshold": {
+            "title": "Overload Points Threshold",
+            "type": "integer"
+          },
+          "overload_ticket_threshold": {
+            "title": "Overload Ticket Threshold",
+            "type": "integer"
+          },
+          "project_key": {
+            "title": "Project Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_key",
+          "overload_ticket_threshold",
+          "overload_points_threshold",
+          "members"
+        ],
+        "title": "WorkloadReportResponse",
         "type": "object"
       }
     }
@@ -5831,6 +7224,27 @@
         "summary": "Export Audit Events",
         "tags": [
           "audit"
+        ]
+      }
+    },
+    "/api/v1/admin/diagnostics": {
+      "get": {
+        "operationId": "admin_diagnostics_endpoint_api_v1_admin_diagnostics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Admin Diagnostics Endpoint",
+        "tags": [
+          "diagnostics"
         ]
       }
     },
@@ -6757,6 +8171,27 @@
         ]
       }
     },
+    "/api/v1/portfolio": {
+      "get": {
+        "operationId": "portfolio_endpoint_api_v1_portfolio_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Portfolio Endpoint",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
     "/api/v1/projects": {
       "get": {
         "operationId": "list_my_projects_api_v1_projects_get",
@@ -7035,6 +8470,271 @@
         "summary": "Stream Project Events Route",
         "tags": [
           "projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/export/tickets": {
+      "get": {
+        "operationId": "export_tickets_endpoint_api_v1_projects__key__export_tickets_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "enum": [
+                "csv",
+                "json"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "priority",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Priority"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "assignee_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignee Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sprint_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sprint Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Tickets Endpoint",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/imports/dry-run": {
+      "post": {
+        "operationId": "dry_run_import_endpoint_api_v1_projects__key__imports_dry_run_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportDryRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dry Run Import Endpoint",
+        "tags": [
+          "imports"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/imports/execute": {
+      "post": {
+        "operationId": "execute_import_endpoint_api_v1_projects__key__imports_execute_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportExecuteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Execute Import Endpoint",
+        "tags": [
+          "imports"
         ]
       }
     },
@@ -7469,6 +9169,337 @@
         "summary": "Get Project Overview",
         "tags": [
           "projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/reports/burndown": {
+      "get": {
+        "operationId": "sprint_burndown_endpoint_api_v1_projects__key__reports_burndown_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sprint_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sprint Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintBurndownResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sprint Burndown Endpoint",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/reports/cycle-time": {
+      "get": {
+        "operationId": "cycle_time_endpoint_api_v1_projects__key__reports_cycle_time_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 365,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "aging_threshold_days",
+            "required": false,
+            "schema": {
+              "default": 3,
+              "maximum": 90,
+              "minimum": 1,
+              "title": "Aging Threshold Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CycleTimeReportResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cycle Time Endpoint",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/reports/export": {
+      "get": {
+        "operationId": "export_report_endpoint_api_v1_projects__key__reports_export_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "report",
+            "required": true,
+            "schema": {
+              "enum": [
+                "burndown",
+                "velocity",
+                "cycle-time",
+                "workload"
+              ],
+              "title": "Report",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "csv",
+              "enum": [
+                "csv",
+                "json"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sprint_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sprint Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Report Endpoint",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/reports/velocity": {
+      "get": {
+        "operationId": "sprint_velocity_endpoint_api_v1_projects__key__reports_velocity_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 6,
+              "maximum": 24,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintVelocityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sprint Velocity Endpoint",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/v1/projects/{key}/reports/workload": {
+      "get": {
+        "operationId": "workload_endpoint_api_v1_projects__key__reports_workload_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "overload_ticket_threshold",
+            "required": false,
+            "schema": {
+              "default": 5,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Overload Ticket Threshold",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "overload_points_threshold",
+            "required": false,
+            "schema": {
+              "default": 13,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Overload Points Threshold",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkloadReportResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Workload Endpoint",
+        "tags": [
+          "reports"
         ]
       }
     },

@@ -16,6 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from aegispm.audit.service import record_audit_event
+from aegispm.diagnostics.cli_commands import register_diagnostics_commands
 from aegispm.identity.models import Organization, User
 from aegispm.identity.service import ensure_org_and_admin, ensure_user
 from aegispm.imports.cli_commands import register_import_commands
@@ -30,6 +31,7 @@ from aegispm.shared.db import get_session_factory
 
 app = typer.Typer(name="aegis-cli", no_args_is_help=True)
 register_import_commands(app)
+register_diagnostics_commands(app)
 
 
 def _run_async(coro: Coroutine[Any, Any, None]) -> None:

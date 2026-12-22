@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/diagnostics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Diagnostics Endpoint */
+        get: operations["admin_diagnostics_endpoint_api_v1_admin_diagnostics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/feature-flags": {
         parameters: {
             query?: never;
@@ -447,6 +464,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Portfolio Endpoint */
+        get: operations["portfolio_endpoint_api_v1_portfolio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects": {
         parameters: {
             query?: never;
@@ -511,6 +545,57 @@ export interface paths {
         get: operations["stream_project_events_route_api_v1_projects__key__events_stream_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/export/tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Tickets Endpoint */
+        get: operations["export_tickets_endpoint_api_v1_projects__key__export_tickets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/imports/dry-run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dry Run Import Endpoint */
+        post: operations["dry_run_import_endpoint_api_v1_projects__key__imports_dry_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/imports/execute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Execute Import Endpoint */
+        post: operations["execute_import_endpoint_api_v1_projects__key__imports_execute_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -597,6 +682,91 @@ export interface paths {
         };
         /** Get Project Overview */
         get: operations["get_project_overview_api_v1_projects__key__overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/reports/burndown": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sprint Burndown Endpoint */
+        get: operations["sprint_burndown_endpoint_api_v1_projects__key__reports_burndown_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/reports/cycle-time": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cycle Time Endpoint */
+        get: operations["cycle_time_endpoint_api_v1_projects__key__reports_cycle_time_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/reports/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Report Endpoint */
+        get: operations["export_report_endpoint_api_v1_projects__key__reports_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/reports/velocity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sprint Velocity Endpoint */
+        get: operations["sprint_velocity_endpoint_api_v1_projects__key__reports_velocity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{key}/reports/workload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Workload Endpoint */
+        get: operations["workload_endpoint_api_v1_projects__key__reports_workload_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1366,6 +1536,28 @@ export interface components {
             setup_url: string;
             user: components["schemas"]["UserPublic"];
         };
+        /** AgingTicketRead */
+        AgingTicketRead: {
+            /** Assignee Name */
+            assignee_name: string | null;
+            /** Days In Status */
+            days_in_status: number;
+            /** Is Blocked */
+            is_blocked: boolean;
+            /** Key */
+            key: string;
+            /** Priority */
+            priority: string;
+            /** Status Key */
+            status_key: string;
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+            /** Title */
+            title: string;
+        };
         /** AllowedTransitionRead */
         AllowedTransitionRead: {
             /**
@@ -1397,6 +1589,36 @@ export interface components {
             current_status: string;
             /** Transitions */
             transitions: components["schemas"]["AllowedTransitionRead"][];
+        };
+        /** AppErrorRead */
+        AppErrorRead: {
+            /** Error Type */
+            error_type: string;
+            /** Fingerprint */
+            fingerprint: string;
+            /**
+             * First Seen At
+             * Format: date-time
+             */
+            first_seen_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Request Id */
+            last_request_id: string | null;
+            /**
+             * Last Seen At
+             * Format: date-time
+             */
+            last_seen_at: string;
+            /** Message Redacted */
+            message_redacted: string;
+            /** Occurrences */
+            occurrences: number;
+            /** Route */
+            route: string;
         };
         /** AttachmentListResponse */
         AttachmentListResponse: {
@@ -1509,6 +1731,44 @@ export interface components {
             /** Ticket Key */
             ticket_key: string;
         };
+        /** BurndownPointRead */
+        BurndownPointRead: {
+            /** Completed Points */
+            completed_points: number;
+            /** Ideal Points */
+            ideal_points: number;
+            /**
+             * Point Date
+             * Format: date
+             */
+            point_date: string;
+            /** Remaining Points */
+            remaining_points: number;
+            /** Remaining Tickets */
+            remaining_tickets: number;
+            /** Scope Added Points */
+            scope_added_points: number;
+            /** Scope Removed Points */
+            scope_removed_points: number;
+            /** Total Points */
+            total_points: number;
+            /** Total Tickets */
+            total_tickets: number;
+        };
+        /** BurndownScopeMarker */
+        BurndownScopeMarker: {
+            /** Change Type */
+            change_type: string;
+            /**
+             * Event Date
+             * Format: date
+             */
+            event_date: string;
+            /** Story Points */
+            story_points: number;
+            /** Ticket Key */
+            ticket_key: string;
+        };
         /** CommentCreateRequest */
         CommentCreateRequest: {
             /** Body Md */
@@ -1571,6 +1831,72 @@ export interface components {
             /** Csrf Token */
             csrf_token: string;
         };
+        /** CycleTimeReportResponse */
+        CycleTimeReportResponse: {
+            /** Aging Threshold Days */
+            aging_threshold_days: number;
+            /** Median Days */
+            median_days: number;
+            /** P85 Days */
+            p85_days: number;
+            /** Project Key */
+            project_key: string;
+            /** Sample Size */
+            sample_size: number;
+            /** Status Buckets */
+            status_buckets: components["schemas"]["StatusAgingBucket"][];
+            /** Stuck Tickets */
+            stuck_tickets: components["schemas"]["AgingTicketRead"][];
+            /** Window Days */
+            window_days: number;
+        };
+        /** DegradedBindingRead */
+        DegradedBindingRead: {
+            /** Last Error */
+            last_error: string | null;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Key */
+            project_key: string;
+            /** Project Name */
+            project_name: string;
+            /** Slack Channel Id */
+            slack_channel_id: string;
+            /** Slack Channel Name */
+            slack_channel_name: string;
+            /** Status */
+            status: string;
+        };
+        /** DiagnosticsResponse */
+        DiagnosticsResponse: {
+            /** App Version */
+            app_version: string;
+            /** Backup Stale */
+            backup_stale: boolean;
+            /** Db Latency Ms */
+            db_latency_ms: number;
+            /** Db Status */
+            db_status: string;
+            /** Degraded Bindings */
+            degraded_bindings: components["schemas"]["DegradedBindingRead"][];
+            /** Git Sha */
+            git_sha: string;
+            last_backup: components["schemas"]["MaintenanceRunRead"] | null;
+            last_restore_verify: components["schemas"]["MaintenanceRunRead"] | null;
+            outbox: components["schemas"]["OutboxQueueHealthRead"];
+            /** Recent Errors */
+            recent_errors: components["schemas"]["AppErrorRead"][];
+            /** Schema Revision */
+            schema_revision: string | null;
+            slack: components["schemas"]["SlackGlobalHealthRead"];
+            storage: components["schemas"]["StorageTelemetryRead"];
+            /** Uptime Seconds */
+            uptime_seconds: number;
+            worker: components["schemas"]["WorkerHealthRead"];
+        };
         /** FeatureFlagRead */
         FeatureFlagRead: {
             /** Description */
@@ -1607,6 +1933,112 @@ export interface components {
             status: string;
             /** Version */
             version: string;
+        };
+        /** ImportDryRunResponse */
+        ImportDryRunResponse: {
+            /** Duplicate Count */
+            duplicate_count: number;
+            /** Error Count */
+            error_count: number;
+            /** Errors */
+            errors: components["schemas"]["ImportRowError"][];
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "aegis-csv" | "jira-csv" | "trello-json";
+            /** Preview */
+            preview: components["schemas"]["ImportRowPreview"][];
+            /** Project Key */
+            project_key: string;
+            /** Total Rows */
+            total_rows: number;
+            /** Unmapped Assignees */
+            unmapped_assignees: string[];
+            /** Valid Count */
+            valid_count: number;
+        };
+        /** ImportExecuteResponse */
+        ImportExecuteResponse: {
+            /** Created Count */
+            created_count: number;
+            /** Created Keys */
+            created_keys: string[];
+            /** Error Count */
+            error_count: number;
+            /** Errors */
+            errors: components["schemas"]["ImportRowError"][];
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "aegis-csv" | "jira-csv" | "trello-json";
+            /** Project Key */
+            project_key: string;
+            /** Skipped Duplicate Count */
+            skipped_duplicate_count: number;
+            /**
+             * Slack Suppressed
+             * @default true
+             */
+            slack_suppressed: boolean;
+        };
+        /** ImportRequest */
+        ImportRequest: {
+            /** Content */
+            content: string;
+            /**
+             * Default Type
+             * @default TASK
+             * @enum {string}
+             */
+            default_type: "EPIC" | "STORY" | "TASK" | "BUG" | "DESIGN" | "OPS";
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "aegis-csv" | "jira-csv" | "trello-json";
+            /** Status Map */
+            status_map?: {
+                [key: string]: string;
+            };
+        };
+        /** ImportRowError */
+        ImportRowError: {
+            /** External Ref */
+            external_ref?: string | null;
+            /** Field */
+            field: string;
+            /** Message */
+            message: string;
+            /** Row Number */
+            row_number: number;
+        };
+        /** ImportRowPreview */
+        ImportRowPreview: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "CREATE" | "SKIP_DUPLICATE" | "ERROR";
+            /** Assignee Email */
+            assignee_email: string | null;
+            /** Due Date */
+            due_date: string | null;
+            /** External Ref */
+            external_ref: string | null;
+            /** Priority */
+            priority: string;
+            /** Row Number */
+            row_number: number;
+            /** Status Key */
+            status_key: string;
+            /** Story Points */
+            story_points: number | null;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
         };
         /** LabelCreateRequest */
         LabelCreateRequest: {
@@ -1673,6 +2105,35 @@ export interface components {
             /** Csrf Token */
             csrf_token: string;
             user: components["schemas"]["UserPublic"];
+        };
+        /** MaintenanceRunRead */
+        MaintenanceRunRead: {
+            /** Artifact Path */
+            artifact_path: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /** Details Json */
+            details_json: {
+                [key: string]: unknown;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string | null;
+            /** Run Type */
+            run_type: string;
+            /** Size Bytes */
+            size_bytes: number | null;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Status */
+            status: string;
         };
         /** MarkAllReadResponse */
         MarkAllReadResponse: {
@@ -1903,6 +2364,19 @@ export interface components {
             /** Rules */
             rules: components["schemas"]["NotificationRuleItemUpdate"][];
         };
+        /** OutboxQueueHealthRead */
+        OutboxQueueHealthRead: {
+            /** Config Error */
+            config_error: number;
+            /** Dlq */
+            dlq: number;
+            /** Pending */
+            pending: number;
+            /** Retrying */
+            retrying: number;
+            /** Sent Last 24H */
+            sent_last_24h: number;
+        };
         /** OutboxRetryResponse */
         OutboxRetryResponse: {
             /** Attempts */
@@ -1962,6 +2436,55 @@ export interface components {
             scopes_json: string[];
             /** Token Prefix */
             token_prefix: string;
+        };
+        /** PortfolioProjectSummary */
+        PortfolioProjectSummary: {
+            /** Active Sprint Name */
+            active_sprint_name: string | null;
+            /** Active Sprint Progress Pct */
+            active_sprint_progress_pct: number | null;
+            /** Blocked Count */
+            blocked_count: number;
+            /** Done Count */
+            done_count: number;
+            /** In Progress Count */
+            in_progress_count: number;
+            /** In Review Count */
+            in_review_count: number;
+            /** Overdue Count */
+            overdue_count: number;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Project Key */
+            project_key: string;
+            /** Project Name */
+            project_name: string;
+            /** Slack Status */
+            slack_status: string;
+            /** Sprints Enabled */
+            sprints_enabled: boolean;
+            /** Template Type */
+            template_type: string;
+            /** Todo Count */
+            todo_count: number;
+            /** Total Active Tickets */
+            total_active_tickets: number;
+        };
+        /** PortfolioResponse */
+        PortfolioResponse: {
+            /** Projects */
+            projects: components["schemas"]["PortfolioProjectSummary"][];
+            /** Total Active Tickets */
+            total_active_tickets: number;
+            /** Total Blocked Tickets */
+            total_blocked_tickets: number;
+            /** Total Overdue Tickets */
+            total_overdue_tickets: number;
+            /** Total Projects */
+            total_projects: number;
         };
         /** ProfilePreferencesUpdate */
         ProfilePreferencesUpdate: {
@@ -2440,6 +2963,19 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** SlackGlobalHealthRead */
+        SlackGlobalHealthRead: {
+            /** Active Bindings */
+            active_bindings: number;
+            /** App Token Configured */
+            app_token_configured: boolean;
+            /** Bot Token Configured */
+            bot_token_configured: boolean;
+            /** Degraded Bindings Count */
+            degraded_bindings_count: number;
+            /** Mode */
+            mode: string;
+        };
         /** SlackTestRequest */
         SlackTestRequest: {
             /**
@@ -2473,6 +3009,27 @@ export interface components {
              * Format: date-time
              */
             verified_at: string;
+        };
+        /** SprintBurndownResponse */
+        SprintBurndownResponse: {
+            /** Committed Points */
+            committed_points: number;
+            /** End Date */
+            end_date: string | null;
+            /** Points */
+            points: components["schemas"]["BurndownPointRead"][];
+            /** Project Key */
+            project_key: string;
+            /** Scope Markers */
+            scope_markers: components["schemas"]["BurndownScopeMarker"][];
+            /** Sprint Id */
+            sprint_id: string | null;
+            /** Sprint Name */
+            sprint_name: string | null;
+            /** Sprint Status */
+            sprint_status: string | null;
+            /** Start Date */
+            start_date: string | null;
         };
         /** SprintCompleteRequest */
         SprintCompleteRequest: {
@@ -2717,6 +3274,45 @@ export interface components {
             name?: string | null;
             /** Start Date */
             start_date?: string | null;
+        };
+        /** SprintVelocityResponse */
+        SprintVelocityResponse: {
+            /** Average Committed Points */
+            average_committed_points: number;
+            /** Average Completed Points */
+            average_completed_points: number;
+            /** Completion Rate Pct */
+            completion_rate_pct: number;
+            /** Project Key */
+            project_key: string;
+            /** Sprints */
+            sprints: components["schemas"]["VelocitySprintBar"][];
+        };
+        /** StatusAgingBucket */
+        StatusAgingBucket: {
+            /** Avg Days */
+            avg_days: number;
+            /** Max Days */
+            max_days: number;
+            /** Status Key */
+            status_key: string;
+            /** Ticket Count */
+            ticket_count: number;
+        };
+        /** StorageTelemetryRead */
+        StorageTelemetryRead: {
+            /** Free Bytes */
+            free_bytes: number;
+            /** Path */
+            path: string;
+            /** Status */
+            status: string;
+            /** Total Bytes */
+            total_bytes: number;
+            /** Used Bytes */
+            used_bytes: number;
+            /** Used Pct */
+            used_pct: number;
         };
         /** SubtaskCreateRequest */
         SubtaskCreateRequest: {
@@ -3395,6 +3991,31 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** VelocitySprintBar */
+        VelocitySprintBar: {
+            /** Committed Points */
+            committed_points: number;
+            /** Completed Points */
+            completed_points: number;
+            /** Rollover Count */
+            rollover_count: number;
+            /** Scope Added Points */
+            scope_added_points: number;
+            /** Scope Removed Points */
+            scope_removed_points: number;
+            /**
+             * Snapshot Date
+             * Format: date
+             */
+            snapshot_date: string;
+            /**
+             * Sprint Id
+             * Format: uuid
+             */
+            sprint_id: string;
+            /** Sprint Name */
+            sprint_name: string;
+        };
         /** WatchToggleResponse */
         WatchToggleResponse: {
             /** Is Watching */
@@ -3403,6 +4024,19 @@ export interface components {
             ticket_key: string;
             /** Watcher Count */
             watcher_count: number;
+        };
+        /** WorkerHealthRead */
+        WorkerHealthRead: {
+            /** Age Seconds */
+            age_seconds: number | null;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /** Last Heartbeat At */
+            last_heartbeat_at: string | null;
+            /** Status */
+            status: string;
         };
         /** WorkflowStatusRead */
         WorkflowStatusRead: {
@@ -3416,6 +4050,38 @@ export interface components {
             status_key: string;
             /** Wip Limit */
             wip_limit: number | null;
+        };
+        /** WorkloadMemberRow */
+        WorkloadMemberRow: {
+            /** Active Tickets */
+            active_tickets: number;
+            /** Blocked Tickets */
+            blocked_tickets: number;
+            /** Display Name */
+            display_name: string;
+            /** Email */
+            email: string | null;
+            /** In Progress Tickets */
+            in_progress_tickets: number;
+            /** Overloaded */
+            overloaded: boolean;
+            /** Role */
+            role: string | null;
+            /** Story Points */
+            story_points: number;
+            /** User Id */
+            user_id: string | null;
+        };
+        /** WorkloadReportResponse */
+        WorkloadReportResponse: {
+            /** Members */
+            members: components["schemas"]["WorkloadMemberRow"][];
+            /** Overload Points Threshold */
+            overload_points_threshold: number;
+            /** Overload Ticket Threshold */
+            overload_ticket_threshold: number;
+            /** Project Key */
+            project_key: string;
         };
     };
     responses: never;
@@ -3489,6 +4155,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_diagnostics_endpoint_api_v1_admin_diagnostics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiagnosticsResponse"];
                 };
             };
         };
@@ -4178,6 +4864,26 @@ export interface operations {
             };
         };
     };
+    portfolio_endpoint_api_v1_portfolio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioResponse"];
+                };
+            };
+        };
+    };
     list_my_projects_api_v1_projects_get: {
         parameters: {
             query?: {
@@ -4356,6 +5062,115 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_tickets_endpoint_api_v1_projects__key__export_tickets_get: {
+        parameters: {
+            query?: {
+                format?: "csv" | "json";
+                status?: string[] | null;
+                priority?: string[] | null;
+                type?: string[] | null;
+                assignee_id?: string | null;
+                sprint_id?: string | null;
+                q?: string | null;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dry_run_import_endpoint_api_v1_projects__key__imports_dry_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportDryRunResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    execute_import_endpoint_api_v1_projects__key__imports_execute_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportExecuteResponse"];
                 };
             };
             /** @description Validation Error */
@@ -4625,6 +5440,175 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProjectOverviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sprint_burndown_endpoint_api_v1_projects__key__reports_burndown_get: {
+        parameters: {
+            query?: {
+                sprint_id?: string | null;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintBurndownResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cycle_time_endpoint_api_v1_projects__key__reports_cycle_time_get: {
+        parameters: {
+            query?: {
+                days?: number;
+                aging_threshold_days?: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleTimeReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_report_endpoint_api_v1_projects__key__reports_export_get: {
+        parameters: {
+            query: {
+                report: "burndown" | "velocity" | "cycle-time" | "workload";
+                format?: "csv" | "json";
+                sprint_id?: string | null;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sprint_velocity_endpoint_api_v1_projects__key__reports_velocity_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintVelocityResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    workload_endpoint_api_v1_projects__key__reports_workload_get: {
+        parameters: {
+            query?: {
+                overload_ticket_threshold?: number;
+                overload_points_threshold?: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkloadReportResponse"];
                 };
             };
             /** @description Validation Error */
