@@ -1,5 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
+import { AdminDiagnosticsPage } from "./features/admin/AdminDiagnosticsPage";
 import { AdminProjectsPage } from "./features/admin/AdminProjectsPage";
 import { AdminUsersPage } from "./features/admin/AdminUsersPage";
 import { AuditLogPage } from "./features/admin/AuditLogPage";
@@ -25,6 +26,7 @@ import { TicketDetailDrawer } from "./features/tickets/TicketDetailDrawer";
 import { TicketDetailPage } from "./features/tickets/TicketDetailPage";
 import { apiFetch, setCsrfToken } from "./shared/apiClient";
 import { AppShell, NavProject, NavUser } from "./shared/AppShell";
+import { HelpShortcutsModal } from "./shared/HelpShortcutsModal";
 import { createAppQueryClient, isEditableTarget } from "./shared/queryKeys";
 import { applyTheme, getInitialTheme, ThemeMode } from "./shared/theme";
 
@@ -43,6 +45,7 @@ export function App() {
   const [locationUrl, setLocationUrl] = useState<string>(() => readLocationUrl());
   const [quickCreateOpen, setQuickCreateOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   const qIdx = locationUrl.indexOf("?");
   const path = qIdx >= 0 ? locationUrl.slice(0, qIdx) : locationUrl;
@@ -78,7 +81,13 @@ export function App() {
       if (e.key.toLowerCase() === "c") {
         e.preventDefault();
         setCommandPaletteOpen(false);
+        setHelpOpen(false);
         setQuickCreateOpen(true);
+      } else if (e.key === "?") {
+        e.preventDefault();
+        setCommandPaletteOpen(false);
+        setQuickCreateOpen(false);
+        setHelpOpen((prev) => !prev);
       } else if (e.key === "/" && path !== "/search") {
         e.preventDefault();
         navigate("/search");
@@ -188,6 +197,9 @@ export function App() {
     if (path === "/admin/audit") {
       return <AuditLogPage />;
     }
+    if (path === "/admin/diagnostics") {
+      return <AdminDiagnosticsPage onNavigate={navigate} />;
+    }
     if (projectMatch) {
       const pKey = projectMatch[1] ?? "";
       const sub = projectMatch[2] ?? "overview";
@@ -265,6 +277,7 @@ export function App() {
         onNavigate={navigate}
         onOpenQuickCreate={() => setQuickCreateOpen(true)}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        onOpenHelp={() => setHelpOpen(true)}
         onLogout={async () => {
           await apiFetch("/api/v1/auth/logout", { method: "POST" }).catch(() => undefined);
           setCsrfToken(null);
@@ -294,6 +307,7 @@ export function App() {
         onOpenQuickCreate={() => setQuickCreateOpen(true)}
         onToggleTheme={toggleTheme}
       />
+      <HelpShortcutsModal open={helpOpen} onClose={() => setHelpOpen(false)} />
       {drawerTicketKey && drawerTicketKey !== fullPageTicketKey && (
         <TicketDetailDrawer
           ticketKey={drawerTicketKey}
