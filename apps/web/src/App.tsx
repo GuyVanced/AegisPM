@@ -13,6 +13,7 @@ import { ProjectOverviewPage } from "./features/projects/ProjectOverviewPage";
 import { CommandPalette } from "./features/search/CommandPalette";
 import { GlobalSearchPage } from "./features/search/GlobalSearchPage";
 import { SetupWizardPage } from "./features/setup/SetupWizardPage";
+import { SprintPlanningPage } from "./features/sprints/SprintPlanningPage";
 import { BacklogPage } from "./features/tickets/BacklogPage";
 import { QuickCreateModal } from "./features/tickets/QuickCreateModal";
 import { TicketDetailDrawer } from "./features/tickets/TicketDetailDrawer";
@@ -191,6 +192,9 @@ export function App() {
             onOpenQuickCreate={() => setQuickCreateOpen(true)}
           />
         );
+      }
+      if (sub === "sprints") {
+        return <SprintPlanningPage projectKey={pKey} onNavigate={navigate} />;
       }
       if (fullPageTicketKey) {
         return (

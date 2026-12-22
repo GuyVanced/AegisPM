@@ -22,6 +22,7 @@ export interface TicketMetadataRailProps {
   members: ProjectMemberItem[];
   labels: Array<{ id: string; name: string; color_token: string }>;
   watchers?: TicketWatcherListResponse;
+  sprintsEnabled?: boolean;
   canEdit: boolean;
   isUpdating: boolean;
   isTransitioning: boolean;
@@ -41,6 +42,7 @@ export function TicketMetadataRail({
   members,
   labels,
   watchers,
+  sprintsEnabled = true,
   canEdit,
   isUpdating,
   isTransitioning,
@@ -160,27 +162,29 @@ export function TicketMetadataRail({
         </select>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
-        <div className="space-y-1">
-          <label htmlFor="ticket-points-input" className="block text-[11px] font-medium text-ink-muted">
-            Story Points
-          </label>
-          <input
-            id="ticket-points-input"
-            type="number"
-            min={0}
-            max={1000}
-            aria-label="Story points"
-            disabled={!canEdit || isUpdating}
-            value={pointsDraft}
-            onChange={(e) => setPointsDraft(e.target.value)}
-            onBlur={handleCommitPoints}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") handleCommitPoints();
-            }}
-            className={RAIL_INPUT}
-          />
-        </div>
+      <div className={sprintsEnabled ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 gap-2.5"}>
+        {sprintsEnabled && (
+          <div className="space-y-1">
+            <label htmlFor="ticket-points-input" className="block text-[11px] font-medium text-ink-muted">
+              Story Points
+            </label>
+            <input
+              id="ticket-points-input"
+              type="number"
+              min={0}
+              max={1000}
+              aria-label="Story points"
+              disabled={!canEdit || isUpdating}
+              value={pointsDraft}
+              onChange={(e) => setPointsDraft(e.target.value)}
+              onBlur={handleCommitPoints}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleCommitPoints();
+              }}
+              className={RAIL_INPUT}
+            />
+          </div>
+        )}
 
         <div className="space-y-1">
           <label htmlFor="ticket-due-input" className="block text-[11px] font-medium text-ink-muted">

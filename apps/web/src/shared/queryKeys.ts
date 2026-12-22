@@ -9,6 +9,8 @@ export interface TicketFilterParams {
   label_id?: string;
   epic_id?: string;
   parent_ticket_id?: string;
+  sprint_id?: string;
+  backlog_only?: boolean;
   top_level_only?: boolean;
   q?: string;
   sort?: string;
@@ -51,6 +53,17 @@ export const queryKeys = {
   },
   search: {
     query: (params: SearchQueryParams) => ["search", params] as const,
+  },
+  sprints: {
+    allForProject: (projectKey: string) => ["projects", projectKey, "sprints"] as const,
+    list: (projectKey: string, includeArchived = false) =>
+      ["projects", projectKey, "sprints", "list", { includeArchived }] as const,
+    detail: (projectKey: string, sprintId: string) =>
+      ["projects", projectKey, "sprints", "detail", sprintId] as const,
+    scopeEvents: (projectKey: string, sprintId: string) =>
+      ["projects", projectKey, "sprints", sprintId, "scope-events"] as const,
+    snapshot: (projectKey: string, sprintId: string) =>
+      ["projects", projectKey, "sprints", sprintId, "snapshot"] as const,
   },
   myWork: ["my-work"] as const,
   notifications: {

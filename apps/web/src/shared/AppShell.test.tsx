@@ -32,7 +32,8 @@ const designProject: NavProject = {
 };
 
 describe("AppShell adaptive non-dev chrome", () => {
-  it("shows Sprint Planning for Scrum project with sprints_enabled=true", () => {
+  it("shows Sprint Planning for Scrum project with sprints_enabled=true and navigates to /sprints", () => {
+    const onNavigate = vi.fn();
     render(
       <AppShell
         user={baseUser}
@@ -41,13 +42,16 @@ describe("AppShell adaptive non-dev chrome", () => {
         currentPath="/p/CORE/overview"
         theme="light"
         onToggleTheme={vi.fn()}
-        onNavigate={vi.fn()}
+        onNavigate={onNavigate}
         onLogout={vi.fn()}
       >
         <div>Body</div>
       </AppShell>
     );
-    expect(screen.getByRole("button", { name: /sprint planning/i })).toBeInTheDocument();
+    const btn = screen.getByRole("button", { name: /sprint planning/i });
+    expect(btn).toBeInTheDocument();
+    btn.click();
+    expect(onNavigate).toHaveBeenCalledWith("/p/CORE/sprints");
     expect(screen.queryByText(/admin console/i)).not.toBeInTheDocument();
   });
 

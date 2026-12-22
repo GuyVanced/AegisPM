@@ -234,6 +234,7 @@ export function TicketDetailView({
           members={d.membersQuery.data ?? []}
           labels={d.overviewQuery.data?.labels ?? []}
           watchers={d.watchersQuery.data}
+          sprintsEnabled={d.overviewQuery.data?.project.sprints_enabled ?? true}
           canEdit={canEdit}
           isUpdating={d.patchMutation.isPending}
           isTransitioning={d.transitionMutation.isPending}

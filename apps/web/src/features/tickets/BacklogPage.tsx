@@ -124,6 +124,7 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
   const canReorder = sortField === "rank";
   const items = ticketsQuery.data?.items ?? [];
   const statuses = overviewQuery.data?.statuses.length ? overviewQuery.data.statuses : FALLBACK_STATUSES;
+  const sprintsEnabled = overviewQuery.data?.project.sprints_enabled ?? true;
   const members = membersQuery.data ?? [];
   const canEditTickets = overviewQuery.data ? overviewQuery.data.permissions.can_create_ticket !== false : true;
 
@@ -170,7 +171,9 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
           <h1 className="text-xl font-semibold text-ink-primary">{projectKey} Backlog</h1>
           <p className="text-xs text-ink-secondary">
             {ticketsQuery.data
-              ? `${ticketsQuery.data.total_count} tickets · ${ticketsQuery.data.total_estimate} pts · ${
+              ? `${ticketsQuery.data.total_count} tickets · ${
+                  sprintsEnabled ? `${ticketsQuery.data.total_estimate} pts · ` : ""
+                }${
                   canReorder ? "Focus row and press Alt+Up / Alt+Down to reorder" : "Sort by Rank to reorder"
                 }`
               : "Loading backlog..."}
@@ -227,7 +230,7 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
                 <th className="py-2 px-2 w-32">Status</th>
                 <th className="py-2 px-2 w-28">Priority</th>
                 <th className="py-2 px-2 w-40">Assignee</th>
-                <th className="py-2 px-2 w-14 text-right">Pts</th>
+                {sprintsEnabled && <th className="py-2 px-2 w-14 text-right">Pts</th>}
                 <th className="py-2 px-2 w-24">Due</th>
               </tr>
             </thead>
@@ -268,7 +271,9 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
                       {members.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}
                     </select>
                   </td>
-                  <td className="py-1.5 px-2 text-right font-mono text-ink-secondary">{ticket.story_points ?? "—"}</td>
+                  {sprintsEnabled && (
+                    <td className="py-1.5 px-2 text-right font-mono text-ink-secondary">{ticket.story_points ?? "—"}</td>
+                  )}
                   <td className="py-1.5 px-2 font-mono text-ink-muted">{ticket.due_date ?? "—"}</td>
                 </tr>
               ))}

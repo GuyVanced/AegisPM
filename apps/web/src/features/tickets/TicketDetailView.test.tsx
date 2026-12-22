@@ -453,4 +453,31 @@ describe("TicketDetailView", () => {
     fireEvent.click(screen.getByRole("button", { name: /Close ticket drawer/i }));
     expect(onClose).toHaveBeenCalledTimes(2);
   });
+
+  it("hides Story Points input when sprints_enabled=false", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.endsWith("/projects/CORE/overview")) {
+        return jsonResp({ ...OVERVIEW, project: { ...OVERVIEW.project, sprints_enabled: false } });
+      }
+      if (url.endsWith("/projects/CORE/members")) return jsonResp(MEMBERS);
+      if (url.endsWith("/tickets/CORE-142/transitions")) return jsonResp(TRANSITIONS);
+      if (url.endsWith("/tickets/CORE-142/links")) return jsonResp(LINKS);
+      if (url.endsWith("/tickets/CORE-142/watchers")) return jsonResp(WATCHERS);
+      if (url.endsWith("/tickets/CORE-142/comments")) return jsonResp(COMMENTS);
+      if (url.endsWith("/tickets/CORE-142/activity")) return jsonResp(ACTIVITY);
+      if (url.endsWith("/tickets/CORE-142/attachments")) return jsonResp(ATTACHMENTS);
+      if (url.endsWith("/tickets/CORE-142")) return jsonResp(makeTicket());
+      return jsonResp({ title: "Not found", status: 404, detail: url }, 404);
+    });
+
+    render(
+      <QueryClientProvider client={createAppQueryClient()}>
+        <TicketDetailView ticketKey="CORE-142" projectKey="CORE" currentUserId="u1" onNavigate={vi.fn()} />
+      </QueryClientProvider>
+    );
+
+    await screen.findByText("CORE-142");
+    expect(screen.queryByLabelText("Story points")).not.toBeInTheDocument();
+  });
 });

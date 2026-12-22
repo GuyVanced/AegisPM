@@ -197,7 +197,7 @@ export function AppShell({
                   {!collapsed && <span>Backlog</span>}
                 </button>
                 {activeProject.sprints_enabled && (
-                  <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/overview`)} className={linkClass(`/p/${activeProject.key}/sprints`)}>
+                  <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/sprints`)} className={linkClass(`/p/${activeProject.key}/sprints`)}>
                     <ClipboardList className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     {!collapsed && <span>Sprint Planning</span>}
                   </button>

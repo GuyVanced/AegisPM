@@ -301,4 +301,26 @@ describe("BacklogPage", () => {
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/Rank write failed/i));
     expect(getOrder()).toEqual(["CORE-1", "CORE-2"]);
   });
+
+  it("hides Pts column and point estimate summary when sprints_enabled=false", async () => {
+    setupBaseFetch((url) => {
+      if (url === "/api/v1/projects/CORE/overview") {
+        return jsonResp({
+          ...OVERVIEW,
+          project: { ...OVERVIEW.project, sprints_enabled: false },
+        });
+      }
+      return null;
+    });
+
+    render(
+      <QueryClientProvider client={createAppQueryClient()}>
+        <BacklogPage projectKey="CORE" searchQueryString="" onNavigate={vi.fn()} />
+      </QueryClientProvider>
+    );
+
+    await screen.findByText("CORE-1");
+    expect(screen.queryByRole("columnheader", { name: "Pts" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/\d+\s+pts/i)).not.toBeInTheDocument();
+  });
 });
