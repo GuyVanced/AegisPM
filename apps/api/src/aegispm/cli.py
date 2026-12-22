@@ -26,6 +26,7 @@ from aegispm.projects.service import create_project, get_project_by_key
 from aegispm.rbac.models import ProjectMembership
 from aegispm.seed_m2 import seed_m2_tickets_async
 from aegispm.seed_m3 import seed_m3_sprints_async
+from aegispm.seed_m4 import seed_m4_reports_async
 from aegispm.shared.config import get_settings
 from aegispm.shared.db import get_session_factory
 
@@ -220,6 +221,7 @@ async def seed_profile_async(session: AsyncSession, profile: str = "dev") -> tup
 
     await seed_m2_tickets_async(session, org_id=org_id, user_by_email=user_by_email)
     await seed_m3_sprints_async(session, org_id=org_id, user_by_email=user_by_email)
+    await seed_m4_reports_async(session, org_id=org_id)
     await session.commit()
     return users_created, projects_created
 

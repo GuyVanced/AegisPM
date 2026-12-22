@@ -51,15 +51,24 @@ def test_seed_idempotency_and_arjun_isolation(client: TestClient) -> None:
     assert inbox.status_code == 200
     assert inbox.json()["unread_count"] >= 1
 
-    # Verify M3 demo sprints for CORE (1 ACTIVE + 1 PLANNED)
+    # Verify M3+M4 demo sprints for CORE (1 ACTIVE + 1 PLANNED + 4 COMPLETED velocity history)
     core_sprints = client.get("/api/v1/projects/CORE/sprints")
     assert core_sprints.status_code == 200
     sprint_items = core_sprints.json()["items"]
-    assert len(sprint_items) == 2
-    statuses = {s["status"] for s in sprint_items}
-    assert statuses == {"ACTIVE", "PLANNED"}
+    assert len(sprint_items) == 6
+    assert sum(1 for s in sprint_items if s["status"] == "ACTIVE") == 1
+    assert sum(1 for s in sprint_items if s["status"] == "PLANNED") == 1
+    assert sum(1 for s in sprint_items if s["status"] == "COMPLETED") == 4
     active_sprint = next(s for s in sprint_items if s["status"] == "ACTIVE")
     assert active_sprint["metrics"]["total_tickets"] == 2
+
+    # Verify M4 velocity snapshots & burndown points seeded idempotently
+    vel = client.get("/api/v1/projects/CORE/reports/velocity")
+    assert vel.status_code == 200
+    assert len(vel.json()["sprints"]) == 4
+    burn = client.get("/api/v1/projects/CORE/reports/burndown")
+    assert burn.status_code == 200
+    assert len(burn.json()["points"]) >= 4
 
     # Verify DES Kanban mode (sprints_enabled=False, REQ-054) as pm.sara (member of DES)
     login_sara = client.post("/api/v1/auth/login", json={"email": "pm.sara@office.local", "password": pw})
