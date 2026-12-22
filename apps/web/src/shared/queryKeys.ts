@@ -69,6 +69,14 @@ export const queryKeys = {
   notifications: {
     inbox: ["notifications", "inbox"] as const,
   },
+  slack: {
+    allForProject: (projectKey: string) => ["projects", projectKey, "slack"] as const,
+    bindings: (projectKey: string) => ["projects", projectKey, "slack", "bindings"] as const,
+    rules: (projectKey: string, bindingId: string | null) =>
+      ["projects", projectKey, "slack", "rules", bindingId] as const,
+    deliveries: (projectKey: string, filters: { status?: string; eventType?: string; limit?: number }) =>
+      ["projects", projectKey, "slack", "deliveries", filters] as const,
+  },
 };
 
 export function createAppQueryClient(): QueryClient {

@@ -50,3 +50,27 @@ def test_seed_idempotency_and_arjun_isolation(client: TestClient) -> None:
     inbox = client.get("/api/v1/notifications")
     assert inbox.status_code == 200
     assert inbox.json()["unread_count"] >= 1
+
+    # Verify M3 demo sprints for CORE (1 ACTIVE + 1 PLANNED)
+    core_sprints = client.get("/api/v1/projects/CORE/sprints")
+    assert core_sprints.status_code == 200
+    sprint_items = core_sprints.json()["items"]
+    assert len(sprint_items) == 2
+    statuses = {s["status"] for s in sprint_items}
+    assert statuses == {"ACTIVE", "PLANNED"}
+    active_sprint = next(s for s in sprint_items if s["status"] == "ACTIVE")
+    assert active_sprint["metrics"]["total_tickets"] == 2
+
+    # Verify DES Kanban mode (sprints_enabled=False, REQ-054) as pm.sara (member of DES)
+    login_sara = client.post("/api/v1/auth/login", json={"email": "pm.sara@office.local", "password": pw})
+    assert login_sara.status_code == 200
+    des_proj = client.get("/api/v1/projects/DES")
+    assert des_proj.status_code == 200
+    assert des_proj.json()["sprints_enabled"] is False
+    des_create_sprint = client.post(
+        "/api/v1/projects/DES/sprints",
+        json={"name": "Invalid Sprint"},
+        headers={"X-CSRF-Token": client.get("/api/v1/auth/csrf").json()["csrf_token"]},
+    )
+    assert des_create_sprint.status_code == 409
+    assert des_create_sprint.json()["error_code"] == "SPRINTS_DISABLED"

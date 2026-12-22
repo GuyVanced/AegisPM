@@ -7,6 +7,7 @@ import {
   LayoutGrid,
   ListTodo,
   LogOut,
+  MessageSquare,
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
@@ -214,6 +215,10 @@ export function AppShell({
                 <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/settings/members`)} className={linkClass(`/p/${activeProject.key}/settings/members`)}>
                   <Users className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Members & Roles</span>}
+                </button>
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/settings/slack`)} className={linkClass(`/p/${activeProject.key}/settings/slack`)}>
+                  <MessageSquare className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Slack Integrations</span>}
                 </button>
               </div>
             )}

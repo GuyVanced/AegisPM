@@ -14,6 +14,7 @@ import { ProjectOverviewPage } from "./features/projects/ProjectOverviewPage";
 import { CommandPalette } from "./features/search/CommandPalette";
 import { GlobalSearchPage } from "./features/search/GlobalSearchPage";
 import { SetupWizardPage } from "./features/setup/SetupWizardPage";
+import { ProjectSlackSettingsPage } from "./features/slack/ProjectSlackSettingsPage";
 import { SprintPlanningPage } from "./features/sprints/SprintPlanningPage";
 import { BacklogPage } from "./features/tickets/BacklogPage";
 import { QuickCreateModal } from "./features/tickets/QuickCreateModal";
@@ -223,6 +224,9 @@ export function App() {
       }
       if (sub === "settings/members") {
         return <ProjectMembersPage projectKey={pKey} />;
+      }
+      if (sub === "settings/slack") {
+        return <ProjectSlackSettingsPage projectKey={pKey} onNavigate={navigate} />;
       }
       return <ProjectOverviewPage projectKey={pKey} onNavigate={navigate} />;
     }

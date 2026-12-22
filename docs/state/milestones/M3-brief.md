@@ -1,7 +1,7 @@
 # Milestone 3 Brief — Sprints, Real-Time Board, Bulk Actions & Isolated Slack
 
 - **Milestone ID:** `M3`
-- **Status:** `IN_PROGRESS`
+- **Status:** `DONE`
 - **Forbidden Horizon (DO NOT implement or add schema for):** `M4`, `M5`, `v1`, `Later` (no `daily_burndown_points`, `custom_field_definitions`, `custom_fields_json`, `ticket_key_aliases`, `teams`, `team_memberships`, multi-sprint parallel execution `REQ-055`, Slack slash commands `REQ-065`, Reports/Velocity/Burndown charts UI, CSV/JSON/Jira importer, Admin Diagnostics UI, OIDC, TOTP MFA, or time logging).
 
 ## 1. Requirements Covered in M3
