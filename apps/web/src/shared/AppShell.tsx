@@ -96,7 +96,7 @@ export function AppShell({
 
   const linkClass = (path: string) => {
     const active = currentPath === path;
-    return `w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded text-sm transition-colors ${
+    return `w-full flex items-center gap-2.5 px-2.5 py-1 leading-5 rounded text-sm transition-colors ${
       active
         ? "bg-accent-primary-soft text-accent-primary font-medium"
         : "text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
@@ -104,61 +104,64 @@ export function AppShell({
   };
 
   return (
-    <div className="min-h-screen bg-surface-canvas text-ink-primary flex">
+    <div className="h-screen overflow-hidden bg-surface-canvas text-ink-primary flex">
       <aside
         aria-label="Primary navigation"
         className={`${
           collapsed ? "w-14" : "w-56"
-        } shrink-0 bg-surface-1 border-r border-border-hairline flex flex-col justify-between transition-all`}
+        } h-full shrink-0 bg-surface-1 border-r border-border-hairline flex flex-col overflow-hidden transition-all`}
       >
-        <div className="p-3 space-y-4">
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => onNavigate("/my-work")}
-              className="flex items-center gap-2 text-left"
-            >
-              <Shield className="w-5 h-5 text-accent-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              {!collapsed && <span className="font-semibold text-sm tracking-tight">AegisPM</span>}
-            </button>
-            <button
-              type="button"
-              onClick={() => setCollapsed((c) => !c)}
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="p-1 rounded text-ink-muted hover:text-ink-primary hover:bg-surface-2"
-            >
-              {collapsed ? (
-                <PanelLeftOpen className="w-4 h-4" strokeWidth={1.75} />
-              ) : (
-                <PanelLeftClose className="w-4 h-4" strokeWidth={1.75} />
-              )}
-            </button>
-          </div>
+        <div className="shrink-0 px-3 py-2.5 border-b border-border-hairline flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => onNavigate("/my-work")}
+            className="flex items-center gap-2 text-left"
+          >
+            <Shield className="w-5 h-5 text-accent-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            {!collapsed && <span className="font-semibold text-sm tracking-tight">AegisPM</span>}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCollapsed((c) => !c)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="p-1 rounded text-ink-muted hover:text-ink-primary hover:bg-surface-2"
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="w-4 h-4" strokeWidth={1.75} />
+            ) : (
+              <PanelLeftClose className="w-4 h-4" strokeWidth={1.75} />
+            )}
+          </button>
+        </div>
 
-          <nav className="space-y-1">
+        <div className="flex-1 min-h-0 overflow-y-auto px-2.5 py-2 space-y-2.5">
+          <nav className="space-y-0.5">
             {onOpenQuickCreate && (
               <button
                 type="button"
                 onClick={onOpenQuickCreate}
-                className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-sm font-medium bg-accent-primary text-ink-inverse hover:bg-accent-primary-hover"
+                aria-label={collapsed ? "New Ticket" : undefined}
+                className="w-full flex items-center justify-between gap-2 px-2.5 py-1 leading-5 rounded text-sm font-medium bg-accent-primary text-ink-inverse hover:bg-accent-primary-hover"
               >
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2 min-w-0">
                   <Plus className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  {!collapsed && <span>New Ticket</span>}
+                  {!collapsed && <span className="truncate">New Ticket</span>}
                 </span>
-                {!collapsed && <kbd className="text-xs font-mono">C</kbd>}
+                {!collapsed && <kbd className="text-xs font-mono shrink-0">C</kbd>}
               </button>
             )}
             <button
               type="button"
               onClick={() => (onOpenCommandPalette ? onOpenCommandPalette() : onNavigate("/search"))}
-              className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-sm text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
+              title="Open Command Palette (Ctrl+K)"
+              aria-label={collapsed ? "Commands" : undefined}
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1 leading-5 rounded text-sm text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
             >
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-2 min-w-0">
                 <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                {!collapsed && <span>Command Palette</span>}
+                {!collapsed && <span className="truncate">Commands</span>}
               </span>
-              {!collapsed && <kbd className="text-xs font-mono text-ink-muted">Ctrl+K</kbd>}
+              {!collapsed && <kbd className="text-xs font-mono text-ink-muted shrink-0">Ctrl+K</kbd>}
             </button>
             <button type="button" onClick={() => onNavigate("/my-work")} className={linkClass("/my-work")}>
               <Home className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -178,7 +181,7 @@ export function AppShell({
             </button>
           </nav>
 
-          <div className="pt-2 border-t border-border-hairline space-y-2">
+          <div className="pt-2 border-t border-border-hairline space-y-1.5">
             {!collapsed && (
               <div className="px-2 text-xs font-medium uppercase tracking-wider text-ink-muted">
                 Projects
@@ -189,7 +192,7 @@ export function AppShell({
                 aria-label="Active project switcher"
                 value={activeProject?.key ?? ""}
                 onChange={(e) => onNavigate(`/p/${e.target.value}/overview`)}
-                className="w-full h-8 px-2 text-xs rounded bg-surface-canvas border border-border-strong text-ink-primary font-mono"
+                className="w-full h-7 px-2 text-xs rounded bg-surface-canvas border border-border-strong text-ink-primary font-mono"
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.key}>
@@ -200,7 +203,7 @@ export function AppShell({
             )}
 
             {activeProject && (
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/overview`)} className={linkClass(`/p/${activeProject.key}/overview`)}>
                   <LayoutGrid className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Overview</span>}
@@ -244,7 +247,7 @@ export function AppShell({
           </div>
 
           {isAdminOrAuditor && (
-            <div className="pt-2 border-t border-border-hairline space-y-1">
+            <div className="pt-2 border-t border-border-hairline space-y-0.5">
               {!collapsed && (
                 <div className="px-2 text-xs font-medium uppercase tracking-wider text-ink-muted">
                   Admin Console
@@ -286,10 +289,11 @@ export function AppShell({
           )}
         </div>
 
-        <div className="p-3 border-t border-border-hairline space-y-1">
+        <div className="shrink-0 px-2.5 py-2 border-t border-border-hairline space-y-0.5">
           <button
             type="button"
             onClick={() => onNavigate("/settings/profile")}
+            aria-label={collapsed ? user.display_name : undefined}
             className={linkClass("/settings/profile")}
           >
             <Sliders className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -299,13 +303,14 @@ export function AppShell({
             <button
               type="button"
               onClick={onOpenHelp}
-              className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
+              aria-label={collapsed ? "Shortcuts & Help" : undefined}
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1 leading-5 rounded text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
             >
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-2 min-w-0">
                 <HelpCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                {!collapsed && <span>Shortcuts &amp; Help</span>}
+                {!collapsed && <span className="truncate">Shortcuts &amp; Help</span>}
               </span>
-              {!collapsed && <kbd className="font-mono text-ink-muted">?</kbd>}
+              {!collapsed && <kbd className="font-mono text-ink-muted shrink-0">?</kbd>}
             </button>
           )}
           <div className="flex items-center gap-1">
@@ -314,7 +319,7 @@ export function AppShell({
               onClick={onToggleTheme}
               aria-label={collapsed ? (theme === "dark" ? "Switch to light mode" : "Switch to dark mode") : undefined}
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
+              className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1 rounded text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
             >
               {theme === "dark" ? (
                 <Sun className="w-4 h-4" strokeWidth={1.75} />
@@ -327,7 +332,7 @@ export function AppShell({
               type="button"
               onClick={onLogout}
               aria-label={collapsed ? "Sign out" : undefined}
-              className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs text-ink-secondary hover:text-signal-danger hover:bg-surface-2"
+              className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1 rounded text-xs text-ink-secondary hover:text-signal-danger hover:bg-surface-2"
             >
               <LogOut className="w-4 h-4" strokeWidth={1.75} />
               {!collapsed && <span>Sign out</span>}
@@ -336,7 +341,7 @@ export function AppShell({
         </div>
       </aside>
 
-      <main className="flex-1 min-w-0 p-6">{children}</main>
+      <main className="flex-1 min-w-0 h-full overflow-y-auto p-6">{children}</main>
     </div>
   );
 }

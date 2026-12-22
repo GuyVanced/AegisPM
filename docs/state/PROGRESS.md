@@ -1,9 +1,9 @@
 # AegisPM Progress Board
 
-- **ACTIVE_MILESTONE:** `M4` (`DONE` — awaiting Human Gates `HG-004` Visual Sign-Off, `HG-005` Prod Deploy, and `HG-006` Pilot UAT before unlocking `M5`)
+- **ACTIVE_MILESTONE:** `M4` (`DONE` — `HG-004` `APPROVED`; awaiting Human Gates `HG-005` Prod Deploy and `HG-006` Pilot UAT before unlocking `M5`)
 - **FORBIDDEN_HORIZON:** `[M5, v1, Later]`
-- **Current Phase:** Milestone 4 Complete (`TASK-038`–`TASK-047` done); 100% MVP requirements & NFRs (`M0`–`M4`) implemented and CI-verified; ready for Human Gate `HG-004` inspection (`artifacts/gates/HG-004/gallery.html`).
-- **Pending Human Gate:** `HG-004` (UX/Visual Polish Sign-Off — pre-prepared in `artifacts/gates/HG-004/`), followed by `HG-005` (LAN Production Deploy — `artifacts/gates/HG-005/`) and `HG-006` (Pilot UAT Go-Live — `artifacts/gates/HG-006/`). (`HG-003` real Slack tokens remain optional until prod pilot cutover; `SLACK_MODE=fake` active locally.)
+- **Current Phase:** Milestone 4 Complete (`TASK-038`–`TASK-047` done); `HG-004` UX/Visual Sign-Off approved with single-word `"Commands"` sidebar label refinement; ready for `HG-005` (Production Deploy — `artifacts/gates/HG-005/README.md`).
+- **Pending Human Gate:** `HG-005` (LAN Production Deploy — `artifacts/gates/HG-005/`), followed by `HG-006` (Pilot UAT Go-Live — `artifacts/gates/HG-006/`). (`HG-003` real Slack tokens remain optional until prod pilot cutover; `SLACK_MODE=fake` active locally.)
 
 ## Milestone Status
 - [x] **M0** — Harness, Infrastructure & Walking Skeleton (`DONE`, commit `b20fc36`)

@@ -77,4 +77,44 @@ describe("AppShell adaptive non-dev chrome", () => {
     expect(screen.getByRole("button", { name: /^board$/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /sprint planning/i })).not.toBeInTheDocument();
   });
+
+  it("locks shell to viewport, pins sidebar footer, and renders single-word Commands label", () => {
+    const { container } = render(
+      <AppShell
+        user={{ ...baseUser, global_role: "ORG_ADMIN" }}
+        projects={[scrumProject]}
+        activeProjectKey="CORE"
+        currentPath="/p/CORE/overview"
+        theme="light"
+        onToggleTheme={vi.fn()}
+        onNavigate={vi.fn()}
+        onOpenCommandPalette={vi.fn()}
+        onOpenHelp={vi.fn()}
+        onLogout={vi.fn()}
+      >
+        <div>Body</div>
+      </AppShell>
+    );
+
+    const shell = container.firstElementChild as HTMLElement;
+    expect(shell.className).toContain("h-screen");
+    expect(shell.className).toContain("overflow-hidden");
+
+    const main = screen.getByRole("main");
+    expect(main.className).toContain("overflow-y-auto");
+    expect(main.className).toContain("h-full");
+
+    const nav = screen.getByRole("navigation");
+    const scrollArea = nav.parentElement as HTMLElement;
+    expect(scrollArea.className).toContain("overflow-y-auto");
+    expect(scrollArea.className).toContain("min-h-0");
+
+    const footer = screen.getByRole("button", { name: /shortcuts & help/i }).parentElement as HTMLElement;
+    expect(footer.className).toContain("shrink-0");
+    expect(screen.getByRole("button", { name: /theme/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /sign out/i })).toBeInTheDocument();
+
+    expect(screen.getByRole("button", { name: /commands/i })).toBeInTheDocument();
+    expect(screen.queryByText("Command Palette")).not.toBeInTheDocument();
+  });
 });
