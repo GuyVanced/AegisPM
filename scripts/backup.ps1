@@ -36,7 +36,9 @@ $WorkDir = Join-Path ([System.IO.Path]::GetTempPath()) "aegispm-backup-$Stamp"
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
 
 $ComposeArgs = @("--env-file", ".env", "--env-file", ".env.secrets", "-f", "infra/docker-compose.yml")
-if (Test-Path "infra/docker-compose.dev.yml") {
+if ((Test-Path "infra/docker-compose.prod.yml") -and ($env:APP_ENV -eq "prod")) {
+    $ComposeArgs += @("-f", "infra/docker-compose.prod.yml")
+} elseif (Test-Path "infra/docker-compose.dev.yml") {
     $ComposeArgs += @("-f", "infra/docker-compose.dev.yml")
 }
 
@@ -94,9 +96,8 @@ try {
     Get-ChildItem -Path $BackupDir -Filter "aegispm-*" | Where-Object { $_.LastWriteTime -lt $Cutoff } | Remove-Item -Force
 
     $SizeBytes = (Get-Item $FinalArtifact).Length
-    $PgPort = if ($env:AEGIS_PG_PORT) { $env:AEGIS_PG_PORT } else { "54329" }
-    $env:DATABASE_URL = "postgresql+psycopg://${PgUser}:$($env:DB_PASSWORD)@127.0.0.1:${PgPort}/${PgDb}"
-    & uv run --directory apps/api aegis-cli record-maintenance --type BACKUP --status SUCCESS --label $Label --artifact-path $FinalArtifact --size-bytes $SizeBytes --details "{`"encrypted`":$(if ($FinalArtifact.EndsWith('.age')) {'true'} else {'false'}),`"sha256`":`"$Hash`"}"
+    $DetailsJson = "{`"encrypted`":$(if ($FinalArtifact.EndsWith('.age')) {'true'} else {'false'}),`"sha256`":`"$Hash`"}"
+    & docker compose @ComposeArgs exec -T api uv run aegis-cli record-maintenance --type BACKUP --status SUCCESS --label $Label --artifact-path $FinalArtifact --size-bytes $SizeBytes --details $DetailsJson
 
     Write-Host "BACKUP_OK artifact=$FinalArtifact size_bytes=$SizeBytes sha256=$Hash"
 } catch {

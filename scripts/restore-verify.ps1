@@ -94,10 +94,14 @@ try {
         throw "Integrity check failed: rev=$Rev triggers=$Triggers"
     }
 
-    $PgPort = if ($env:AEGIS_PG_PORT) { $env:AEGIS_PG_PORT } else { "54329" }
-    $env:DATABASE_URL = "postgresql+psycopg://${PgUser}:$($env:DB_PASSWORD)@127.0.0.1:${PgPort}/${PgDb}"
+    $ComposeArgs = @("--env-file", ".env", "--env-file", ".env.secrets", "-f", "infra/docker-compose.yml")
+    if ((Test-Path "infra/docker-compose.prod.yml") -and ($env:APP_ENV -eq "prod")) {
+        $ComposeArgs += @("-f", "infra/docker-compose.prod.yml")
+    } elseif (Test-Path "infra/docker-compose.dev.yml") {
+        $ComposeArgs += @("-f", "infra/docker-compose.dev.yml")
+    }
     $DetailsJson = "{`"alembic_rev`":`"$Rev`",`"users`":$Users,`"projects`":$Projects,`"tickets`":$Tickets,`"audit_events`":$Audits,`"audit_triggers`":$Triggers}"
-    & uv run --directory apps/api aegis-cli record-maintenance --type RESTORE_VERIFY --status SUCCESS --label "ephemeral-drill" --artifact-path $BackupFile --details $DetailsJson
+    & docker compose @ComposeArgs exec -T api uv run aegis-cli record-maintenance --type RESTORE_VERIFY --status SUCCESS --label "ephemeral-drill" --artifact-path $BackupFile --details $DetailsJson
 
     Write-Host "RESTORE_VERIFY_OK rev=$Rev users=$Users projects=$Projects tickets=$Tickets audit_events=$Audits triggers=$Triggers"
 } catch {

@@ -6,7 +6,7 @@ param(
     [string]$Tag = "latest",
     [switch]$FirstRun,
     [switch]$VerifyOnly,
-    [string]$ReadyUrl = "https://127.0.0.1:8443/readyz",
+    [string]$ReadyUrl = "https://127.0.0.1/readyz",
     [switch]$AllowUnencryptedDev
 )
 
