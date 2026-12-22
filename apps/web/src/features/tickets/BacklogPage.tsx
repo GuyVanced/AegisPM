@@ -1,19 +1,24 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, ArrowDown, ArrowUp, Plus, ShieldAlert } from "lucide-react";
+import { AlertCircle, Plus, ShieldAlert } from "lucide-react";
 import { KeyboardEvent, useMemo, useState } from "react";
 import { ApiError, apiFetch } from "../../shared/apiClient";
 import { queryKeys, TicketFilterParams } from "../../shared/queryKeys";
+import { useProjectEvents } from "../../shared/useProjectEvents";
 import {
+  BacklogSprintListResponse,
   buildBacklogUrl, buildTicketsApiUrl, computeReorderPayload, DEFAULT_ORDER, DEFAULT_SORT,
   FALLBACK_STATUSES, filtersToSavedViewParams, formatMutationError, parseBacklogFilters,
   ProjectMemberItem, ProjectOverviewSummary, reorderItems, SavedViewItem, SavedViewListResponse,
-  savedViewParamsToFilters, TICKET_PRIORITIES, TicketItem, TicketListResponse, TicketUpdatePayload,
+  savedViewParamsToFilters, TicketItem, TicketListResponse, TicketUpdatePayload,
 } from "./backlogFilters";
+import { BacklogRow } from "./BacklogRow";
+import { BulkActionBar } from "./BulkActionBar";
 import { TicketFiltersBar } from "./TicketFiltersBar";
 
 export interface BacklogPageProps {
   projectKey: string;
   searchQueryString: string;
+  currentUserId?: string | null;
   onNavigate: (path: string) => void;
   onOpenQuickCreate?: () => void;
 }
@@ -25,11 +30,16 @@ interface PatchVars {
   reorder?: { fromIndex: number; toIndex: number };
 }
 
-const CELL_SELECT = "w-full h-7 px-1.5 text-xs rounded bg-surface-canvas border border-border-strong text-ink-primary";
-
-export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQuickCreate }: BacklogPageProps) {
+export function BacklogPage({
+  projectKey,
+  searchQueryString,
+  currentUserId = null,
+  onNavigate,
+  onOpenQuickCreate,
+}: BacklogPageProps) {
   const queryClient = useQueryClient();
   const [mutationError, setMutationError] = useState<string | null>(null);
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   const encKey = encodeURIComponent(projectKey);
 
   const filters = useMemo(() => parseBacklogFilters(searchQueryString), [searchQueryString]);
@@ -47,9 +57,20 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
     queryKey: queryKeys.projects.savedViews(projectKey),
     queryFn: () => apiFetch<SavedViewListResponse>(`/api/v1/projects/${encKey}/saved-views`),
   });
+  const sprintsQuery = useQuery({
+    queryKey: queryKeys.sprints.list(projectKey, false),
+    queryFn: () => apiFetch<BacklogSprintListResponse>(`/api/v1/projects/${encKey}/sprints`),
+    enabled: Boolean(overviewQuery.data?.project.sprints_enabled),
+  });
   const ticketsQuery = useQuery({
     queryKey: listQueryKey,
     queryFn: () => apiFetch<TicketListResponse>(buildTicketsApiUrl(projectKey, filters)),
+  });
+
+  useProjectEvents({
+    projectKey,
+    currentUserId,
+    enabled: !overviewQuery.isError,
   });
 
   const invalidateSavedViews = () => {
@@ -122,11 +143,17 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
   const sortField = filters.sort ?? DEFAULT_SORT;
   const sortOrder = filters.order ?? DEFAULT_ORDER;
   const canReorder = sortField === "rank";
-  const items = ticketsQuery.data?.items ?? [];
+  const items = useMemo(() => ticketsQuery.data?.items ?? [], [ticketsQuery.data?.items]);
   const statuses = overviewQuery.data?.statuses.length ? overviewQuery.data.statuses : FALLBACK_STATUSES;
   const sprintsEnabled = overviewQuery.data?.project.sprints_enabled ?? true;
   const members = membersQuery.data ?? [];
   const canEditTickets = overviewQuery.data ? overviewQuery.data.permissions.can_create_ticket !== false : true;
+
+  const visibleKeySet = useMemo(() => new Set(items.map((it) => it.key)), [items]);
+  const activeSelectedKeys = useMemo(() => selectedKeys.filter((k) => visibleKeySet.has(k)), [selectedKeys, visibleKeySet]);
+  const allVisibleSelected = items.length > 0 && activeSelectedKeys.length === items.length;
+  const toggleSelectKey = (k: string) => setSelectedKeys((prev) => (prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k]));
+  const toggleSelectAll = () => setSelectedKeys(allVisibleSelected ? [] : items.map((it) => it.key));
 
   const handleChangeFilters = (next: TicketFilterParams) => onNavigate(buildBacklogUrl(projectKey, next));
   const handleApplySavedView = (view: SavedViewItem) =>
@@ -208,6 +235,19 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
         onDeleteSavedView={(viewId) => deleteSavedViewMutation.mutate(viewId)}
       />
 
+      <BulkActionBar
+        projectKey={projectKey}
+        selectedKeys={activeSelectedKeys}
+        statuses={statuses}
+        members={members}
+        labels={overviewQuery.data?.labels ?? []}
+        sprints={sprintsQuery.data?.items ?? []}
+        sprintsEnabled={sprintsEnabled}
+        disabled={!canEditTickets}
+        onClearSelection={() => setSelectedKeys([])}
+        onSelectionUpdated={setSelectedKeys}
+      />
+
       {ticketsQuery.isLoading ? (
         <div aria-busy="true" className="space-y-2">
           <div className="h-10 rounded bg-surface-2 animate-pulse" />
@@ -223,6 +263,9 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-border-hairline text-ink-muted uppercase tracking-wider">
+                <th className="py-2 px-2 w-8">
+                  <input type="checkbox" aria-label="Select all visible tickets" checked={allVisibleSelected} onChange={toggleSelectAll} className="rounded border-border-strong" />
+                </th>
                 <th className="py-2 px-2 w-16">Rank</th>
                 <th className="py-2 px-2 w-24">Key</th>
                 <th className="py-2 px-2 w-20">Type</th>
@@ -236,46 +279,14 @@ export function BacklogPage({ projectKey, searchQueryString, onNavigate, onOpenQ
             </thead>
             <tbody className="divide-y divide-border-hairline">
               {items.map((ticket, index) => (
-                <tr key={ticket.id} tabIndex={0} data-ticket-key={ticket.key} onKeyDown={(e) => handleRowKeyDown(e, index)} className="hover:bg-surface-2 focus:outline-none focus:bg-surface-2">
-                  <td className="py-1.5 px-2">
-                    <div className="inline-flex items-center gap-0.5">
-                      <button type="button" aria-label={`Move ${ticket.key} up`} disabled={!canReorder || !canEditTickets || index === 0} onClick={() => handleReorder(index, "up")} className="p-1 rounded text-ink-muted hover:text-ink-primary hover:bg-surface-3 disabled:opacity-30">
-                        <ArrowUp className="w-3 h-3" strokeWidth={1.75} />
-                      </button>
-                      <button type="button" aria-label={`Move ${ticket.key} down`} disabled={!canReorder || !canEditTickets || index === items.length - 1} onClick={() => handleReorder(index, "down")} className="p-1 rounded text-ink-muted hover:text-ink-primary hover:bg-surface-3 disabled:opacity-30">
-                        <ArrowDown className="w-3 h-3" strokeWidth={1.75} />
-                      </button>
-                    </div>
-                  </td>
-                  <td className="py-1.5 px-2 font-mono">
-                    <button type="button" onClick={() => onNavigate(`/p/${encKey}/tickets/${encodeURIComponent(ticket.key)}`)} className="text-accent-primary hover:underline">{ticket.key}</button>
-                  </td>
-                  <td className="py-1.5 px-2"><span className="px-1.5 py-0.5 rounded bg-surface-2 font-mono text-[11px] text-ink-secondary">{ticket.type}</span></td>
-                  <td className="py-1.5 px-2">
-                    <button type="button" onClick={() => onNavigate(`/p/${encKey}/tickets/${encodeURIComponent(ticket.key)}`)} className="text-left font-medium text-ink-primary hover:text-accent-primary">{ticket.title}</button>
-                    {ticket.subtask_summary.total > 0 && <span className="ml-2 text-[11px] font-mono text-ink-muted">({ticket.subtask_summary.completed}/{ticket.subtask_summary.total})</span>}
-                  </td>
-                  <td className="py-1.5 px-2">
-                    <select aria-label={`Status for ${ticket.key}`} disabled={!canEditTickets} value={ticket.status_key} onChange={(e) => transitionTicketMutation.mutate({ ticket, toStatus: e.target.value })} className={CELL_SELECT}>
-                      {statuses.map((s) => <option key={s.status_key} value={s.status_key}>{s.display_name}</option>)}
-                    </select>
-                  </td>
-                  <td className="py-1.5 px-2">
-                    <select aria-label={`Priority for ${ticket.key}`} disabled={!canEditTickets} value={ticket.priority} onChange={(e) => { const priority = e.target.value as TicketUpdatePayload["priority"]; if (priority) patchTicketMutation.mutate({ ticket, body: { priority }, optimisticPatch: { priority } }); }} className={CELL_SELECT}>
-                      {TICKET_PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
-                    </select>
-                  </td>
-                  <td className="py-1.5 px-2">
-                    <select aria-label={`Assignee for ${ticket.key}`} disabled={!canEditTickets} value={ticket.assignee_id ?? ""} onChange={(e) => { const assigneeId = e.target.value || null; patchTicketMutation.mutate({ ticket, body: { assignee_id: assigneeId }, optimisticPatch: { assignee_id: assigneeId } }); }} className={CELL_SELECT}>
-                      <option value="">Unassigned</option>
-                      {members.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}
-                    </select>
-                  </td>
-                  {sprintsEnabled && (
-                    <td className="py-1.5 px-2 text-right font-mono text-ink-secondary">{ticket.story_points ?? "—"}</td>
-                  )}
-                  <td className="py-1.5 px-2 font-mono text-ink-muted">{ticket.due_date ?? "—"}</td>
-                </tr>
+                <BacklogRow
+                  key={ticket.id} ticket={ticket} index={index} totalCount={items.length} encKey={encKey}
+                  selected={activeSelectedKeys.includes(ticket.key)} canReorder={canReorder} canEditTickets={canEditTickets}
+                  sprintsEnabled={sprintsEnabled} statuses={statuses} members={members}
+                  onToggleSelect={toggleSelectKey} onReorder={handleReorder} onRowKeyDown={handleRowKeyDown} onNavigate={onNavigate}
+                  onTransition={(t, toStatus) => transitionTicketMutation.mutate({ ticket: t, toStatus })}
+                  onPatch={(t, body, optimisticPatch) => patchTicketMutation.mutate({ ticket: t, body, optimisticPatch })}
+                />
               ))}
             </tbody>
           </table>

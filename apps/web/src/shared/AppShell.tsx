@@ -1,5 +1,6 @@
 import {
   ClipboardList,
+  Columns3,
   FolderKanban,
   Home,
   Inbox,
@@ -191,6 +192,10 @@ export function AppShell({
                 <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/overview`)} className={linkClass(`/p/${activeProject.key}/overview`)}>
                   <LayoutGrid className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Overview</span>}
+                </button>
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/board`)} className={linkClass(`/p/${activeProject.key}/board`)}>
+                  <Columns3 className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Board</span>}
                 </button>
                 <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/backlog`)} className={linkClass(`/p/${activeProject.key}/backlog`)}>
                   <ListTodo className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />

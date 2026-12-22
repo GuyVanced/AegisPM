@@ -4,6 +4,7 @@ import { AdminProjectsPage } from "./features/admin/AdminProjectsPage";
 import { AdminUsersPage } from "./features/admin/AdminUsersPage";
 import { AuditLogPage } from "./features/admin/AuditLogPage";
 import { LoginPage } from "./features/auth/LoginPage";
+import { BoardPage } from "./features/board/BoardPage";
 import { InboxPage } from "./features/inbox/InboxPage";
 import { MyWorkPage } from "./features/my-work/MyWorkPage";
 import { ProfileSettingsPage } from "./features/profile/ProfileSettingsPage";
@@ -188,6 +189,17 @@ export function App() {
           <BacklogPage
             projectKey={pKey}
             searchQueryString={search}
+            currentUserId={user.id}
+            onNavigate={navigate}
+            onOpenQuickCreate={() => setQuickCreateOpen(true)}
+          />
+        );
+      }
+      if (sub === "board") {
+        return (
+          <BoardPage
+            projectKey={pKey}
+            currentUserId={user.id}
             onNavigate={navigate}
             onOpenQuickCreate={() => setQuickCreateOpen(true)}
           />

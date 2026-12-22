@@ -48,6 +48,10 @@ describe("AppShell adaptive non-dev chrome", () => {
         <div>Body</div>
       </AppShell>
     );
+    const boardBtn = screen.getByRole("button", { name: /^board$/i });
+    expect(boardBtn).toBeInTheDocument();
+    boardBtn.click();
+    expect(onNavigate).toHaveBeenCalledWith("/p/CORE/board");
     const btn = screen.getByRole("button", { name: /sprint planning/i });
     expect(btn).toBeInTheDocument();
     btn.click();
@@ -55,7 +59,7 @@ describe("AppShell adaptive non-dev chrome", () => {
     expect(screen.queryByText(/admin console/i)).not.toBeInTheDocument();
   });
 
-  it("hides Sprint Planning for non-dev project with sprints_enabled=false", () => {
+  it("hides Sprint Planning for non-dev project with sprints_enabled=false while keeping Board visible", () => {
     render(
       <AppShell
         user={baseUser}
@@ -70,6 +74,7 @@ describe("AppShell adaptive non-dev chrome", () => {
         <div>Body</div>
       </AppShell>
     );
+    expect(screen.getByRole("button", { name: /^board$/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /sprint planning/i })).not.toBeInTheDocument();
   });
 });

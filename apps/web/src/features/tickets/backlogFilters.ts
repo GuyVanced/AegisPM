@@ -8,6 +8,20 @@ export type SavedViewItem = components["schemas"]["SavedViewRead"];
 export type SavedViewListResponse = components["schemas"]["SavedViewListResponse"];
 export type TicketUpdatePayload = components["schemas"]["TicketUpdateRequest"];
 export type TicketTransitionPayload = components["schemas"]["TicketTransitionRequest"];
+export type TicketBulkMutatePayload = components["schemas"]["TicketBulkMutateRequest"];
+export type TicketBulkMutateResponse = components["schemas"]["TicketBulkMutateResponse"];
+export type BulkTicketFailure = components["schemas"]["BulkTicketFailure"];
+
+export interface BacklogSprintSummary {
+  id: string;
+  name: string;
+  status: "PLANNED" | "ACTIVE" | "COMPLETED" | "ARCHIVED";
+}
+
+export interface BacklogSprintListResponse {
+  items: BacklogSprintSummary[];
+  total: number;
+}
 
 export interface ProjectMemberItem {
   id: string;
