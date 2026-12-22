@@ -2,7 +2,7 @@
 
 - **Date (UTC):** `2026-12-21T10:15:00Z`
 - **Branch:** `main`
-- **Active Milestone:** `M3` (`M2` complete & committed through `950a298`; `TASK-028`–`TASK-037` decomposed)
+- **Active Milestone:** `M3` (`M2` complete & committed through `167f2bf`; `TASK-028`–`TASK-037` decomposed)
 - **Pending Human Gate:** None (`HG-002` signed unlocking `M1`–`M3`; `HG-003` Slack tokens optional during `M3`, `SLACK_MODE=fake` active)
 - **Open Blockers:** None
 

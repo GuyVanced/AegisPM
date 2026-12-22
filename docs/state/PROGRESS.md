@@ -6,10 +6,10 @@
 - **Pending Human Gate:** `HG-005` (LAN Production Deploy — `artifacts/gates/HG-005/`), followed by `HG-006` (Pilot UAT Go-Live — `artifacts/gates/HG-006/`). (`HG-003` real Slack tokens remain optional until prod pilot cutover; `SLACK_MODE=fake` active locally.)
 
 ## Milestone Status
-- [x] **M0** — Harness, Infrastructure & Walking Skeleton (`DONE`, commit `b20fc36`)
-- [x] **M1** — Identity, RBAC PDP, Projects & Audit Spine (`DONE`, `TASK-001`–`TASK-015`, commit `2b0df19`)
-- [x] **M2** — Tickets, FSM, Subtasks, Attachments, Search & My Work (`DONE`, `TASK-016`–`TASK-027`, commit `950a298`)
-- [x] **M3** — Sprints, Real-Time Board, Bulk Actions & Isolated Slack (`DONE`, `TASK-028`–`TASK-037`, commit `02fbdaf`)
+- [x] **M0** — Harness, Infrastructure & Walking Skeleton (`DONE`, commit `7f19244`)
+- [x] **M1** — Identity, RBAC PDP, Projects & Audit Spine (`DONE`, `TASK-001`–`TASK-015`, commit `5ab9bc6`)
+- [x] **M2** — Tickets, FSM, Subtasks, Attachments, Search & My Work (`DONE`, `TASK-016`–`TASK-027`, commit `167f2bf`)
+- [x] **M3** — Sprints, Real-Time Board, Bulk Actions & Isolated Slack (`DONE`, `TASK-028`–`TASK-037`, commit `8bafde1`)
 - [x] **M4** — Reports, Importer, Diagnostics, Visual Polish & MVP Pilot Cut (`DONE`, `TASK-038`–`TASK-047`)
 - [ ] **M5** — Post-Pilot Hardening & v1 Enhancements (`LOCKED` until `HG-004`–`HG-006` signed)
 

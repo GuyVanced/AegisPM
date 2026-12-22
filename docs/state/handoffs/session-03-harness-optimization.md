@@ -2,12 +2,12 @@
 
 - **Date (UTC):** `2026-12-21T06:00:00Z`
 - **Branch:** `main`
-- **Active Milestone:** `M2` (`TASK-016`–`TASK-020` complete & committed in `7367b5b`; next ready: `TASK-021`)
+- **Active Milestone:** `M2` (`TASK-016`–`TASK-020` complete & committed in `70da923`; next ready: `TASK-021`)
 - **Pending Human Gate:** None (`HG-002` signed; `HG-003` Slack tokens optional during M2–M3, `SLACK_MODE=fake` active)
 - **Open Blockers:** None
 
 ## Completed in Session 03
-- **Clean Git Hygiene:** Verified `scripts/ci.ps1` (`CI_ALL_STAGES_PASS`, 367 pytest + 5 vitest) and committed completed M2 work (`TASK-016`–`TASK-020`, including `TASK-020` which was already in `tasks/done/`) as commit `7367b5b`.
+- **Clean Git Hygiene:** Verified `scripts/ci.ps1` (`CI_ALL_STAGES_PASS`, 367 pytest + 5 vitest) and committed completed M2 work (`TASK-016`–`TASK-020`, including `TASK-020` which was already in `tasks/done/`) as commit `70da923`.
 - **Compressed Blueprint Index:** Rewrote `docs/state/BLUEPRINT_MAP.yaml` from 1,451 lines -> **73 lines** (`topic: path:start-end [Milestones]`), and embedded direct `file:start-end` blueprint ranges into all remaining `tasks/backlog/TASK-021.md`..`TASK-027.md` manifests.
 - **Tickets Service Split (<=300-line ceiling):** Refactored `apps/api/src/aegispm/tickets/service.py` (1,550 lines -> 28-line public facade) into 7 cohesive submodules (`_helpers.py`, `_validators.py`, `hydration_service.py`, `query_service.py`, `create_delete_service.py`, `update_service.py`, `transition_service.py`), all strictly `<= 290` lines with zero `import-linter`, `mypy --strict`, or `ruff` regressions.
 - **Compact Codebase Signature Map:** Added `scripts/gen_code_map.py` generating `docs/state/CODE_MAP.md` (**92 lines**, strictly `<150` lines) covering public service/PDP signatures, RBAC actions, FastAPI router prefixes, and `import-linter` boundaries, and wired `--check` into `scripts/ci.ps1` and `scripts/ci.sh`.
