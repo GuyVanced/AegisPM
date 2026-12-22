@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, Plus, ShieldAlert } from "lucide-react";
+import { AlertCircle, Download, Plus, ShieldAlert } from "lucide-react";
 import { KeyboardEvent, useMemo, useState } from "react";
 import { ApiError, apiFetch } from "../../shared/apiClient";
 import { queryKeys, TicketFilterParams } from "../../shared/queryKeys";
@@ -206,12 +206,30 @@ export function BacklogPage({
               : "Loading backlog..."}
           </p>
         </div>
-        {onOpenQuickCreate && canEditTickets && (
-          <button type="button" onClick={onOpenQuickCreate} className="h-8 px-3 rounded text-xs font-medium bg-accent-primary text-ink-inverse hover:bg-accent-primary-hover inline-flex items-center gap-1.5">
-            <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>New Ticket</span>
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          <a
+            href={`/api/v1/projects/${encKey}/export/tickets?format=csv${searchQueryString ? `&${searchQueryString.replace(/^\?/, "")}` : ""}`}
+            download
+            className="h-8 px-2.5 rounded text-xs font-medium bg-surface-1 border border-border-strong text-ink-primary hover:bg-surface-2 inline-flex items-center gap-1"
+          >
+            <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span>CSV</span>
+          </a>
+          <a
+            href={`/api/v1/projects/${encKey}/export/tickets?format=json${searchQueryString ? `&${searchQueryString.replace(/^\?/, "")}` : ""}`}
+            download
+            className="h-8 px-2.5 rounded text-xs font-medium bg-surface-1 border border-border-strong text-ink-primary hover:bg-surface-2 inline-flex items-center gap-1"
+          >
+            <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span>JSON</span>
+          </a>
+          {onOpenQuickCreate && canEditTickets && (
+            <button type="button" onClick={onOpenQuickCreate} className="h-8 px-3 rounded text-xs font-medium bg-accent-primary text-ink-inverse hover:bg-accent-primary-hover inline-flex items-center gap-1.5">
+              <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>New Ticket</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {(mutationError || ticketsQuery.error) && (

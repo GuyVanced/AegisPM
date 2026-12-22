@@ -1,7 +1,12 @@
 import {
+  Activity,
+  BarChart3,
+  Briefcase,
   ClipboardList,
   Columns3,
+  FileUp,
   FolderKanban,
+  HelpCircle,
   Home,
   Inbox,
   LayoutGrid,
@@ -54,6 +59,7 @@ interface AppShellProps {
   onNavigate: (path: string) => void;
   onOpenQuickCreate?: () => void;
   onOpenCommandPalette?: () => void;
+  onOpenHelp?: () => void;
   onLogout: () => void;
   children: ReactNode;
 }
@@ -68,6 +74,7 @@ export function AppShell({
   onNavigate,
   onOpenQuickCreate,
   onOpenCommandPalette,
+  onOpenHelp,
   onLogout,
   children,
 }: AppShellProps) {
@@ -165,6 +172,10 @@ export function AppShell({
               <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               {!collapsed && <span>Search</span>}
             </button>
+            <button type="button" onClick={() => onNavigate("/portfolio")} className={linkClass("/portfolio")}>
+              <Briefcase className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              {!collapsed && <span>Portfolio</span>}
+            </button>
           </nav>
 
           <div className="pt-2 border-t border-border-hairline space-y-2">
@@ -208,6 +219,10 @@ export function AppShell({
                     {!collapsed && <span>Sprint Planning</span>}
                   </button>
                 )}
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/reports`)} className={linkClass(`/p/${activeProject.key}/reports`)}>
+                  <BarChart3 className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Reports</span>}
+                </button>
                 <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/settings/general`)} className={linkClass(`/p/${activeProject.key}/settings/general`)}>
                   <Settings className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Project Settings</span>}
@@ -219,6 +234,10 @@ export function AppShell({
                 <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/settings/slack`)} className={linkClass(`/p/${activeProject.key}/settings/slack`)}>
                   <MessageSquare className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   {!collapsed && <span>Slack Integrations</span>}
+                </button>
+                <button type="button" onClick={() => onNavigate(`/p/${activeProject.key}/settings/import`)} className={linkClass(`/p/${activeProject.key}/settings/import`)}>
+                  <FileUp className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {!collapsed && <span>Import Backlog</span>}
                 </button>
               </div>
             )}
@@ -255,6 +274,14 @@ export function AppShell({
                 <ScrollText className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 {!collapsed && <span>Audit Log</span>}
               </button>
+              <button
+                type="button"
+                onClick={() => onNavigate("/admin/diagnostics")}
+                className={linkClass("/admin/diagnostics")}
+              >
+                <Activity className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {!collapsed && <span>Diagnostics</span>}
+              </button>
             </div>
           )}
         </div>
@@ -268,6 +295,19 @@ export function AppShell({
             <Sliders className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             {!collapsed && <span className="truncate">{user.display_name}</span>}
           </button>
+          {onOpenHelp && (
+            <button
+              type="button"
+              onClick={onOpenHelp}
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2"
+            >
+              <span className="flex items-center gap-2">
+                <HelpCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {!collapsed && <span>Shortcuts &amp; Help</span>}
+              </span>
+              {!collapsed && <kbd className="font-mono text-ink-muted">?</kbd>}
+            </button>
+          )}
           <div className="flex items-center gap-1">
             <button
               type="button"

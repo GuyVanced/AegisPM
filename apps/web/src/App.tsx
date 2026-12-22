@@ -6,11 +6,14 @@ import { AuditLogPage } from "./features/admin/AuditLogPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { BoardPage } from "./features/board/BoardPage";
 import { InboxPage } from "./features/inbox/InboxPage";
+import { ProjectImportPage } from "./features/imports/ProjectImportPage";
 import { MyWorkPage } from "./features/my-work/MyWorkPage";
 import { ProfileSettingsPage } from "./features/profile/ProfileSettingsPage";
 import { ProjectGeneralSettingsPage } from "./features/projects/ProjectGeneralSettingsPage";
 import { ProjectMembersPage } from "./features/projects/ProjectMembersPage";
 import { ProjectOverviewPage } from "./features/projects/ProjectOverviewPage";
+import { PortfolioPage } from "./features/reports/PortfolioPage";
+import { ProjectReportsPage } from "./features/reports/ProjectReportsPage";
 import { CommandPalette } from "./features/search/CommandPalette";
 import { GlobalSearchPage } from "./features/search/GlobalSearchPage";
 import { SetupWizardPage } from "./features/setup/SetupWizardPage";
@@ -170,6 +173,9 @@ export function App() {
     if (path === "/inbox") {
       return <InboxPage onNavigate={navigate} />;
     }
+    if (path === "/portfolio") {
+      return <PortfolioPage onNavigate={navigate} />;
+    }
     if (path === "/settings/profile") {
       return <ProfileSettingsPage user={user} onUserUpdated={setUser} />;
     }
@@ -209,6 +215,9 @@ export function App() {
       if (sub === "sprints") {
         return <SprintPlanningPage projectKey={pKey} onNavigate={navigate} />;
       }
+      if (sub === "reports") {
+        return <ProjectReportsPage projectKey={pKey} onNavigate={navigate} />;
+      }
       if (fullPageTicketKey) {
         return (
           <TicketDetailPage
@@ -227,6 +236,9 @@ export function App() {
       }
       if (sub === "settings/slack") {
         return <ProjectSlackSettingsPage projectKey={pKey} onNavigate={navigate} />;
+      }
+      if (sub === "settings/import") {
+        return <ProjectImportPage projectKey={pKey} onNavigate={navigate} />;
       }
       return <ProjectOverviewPage projectKey={pKey} onNavigate={navigate} />;
     }
