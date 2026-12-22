@@ -25,6 +25,7 @@ from aegispm.projects.feature_flags_router import router as feature_flags_router
 from aegispm.projects.members_router import router as project_members_router
 from aegispm.projects.router import router as projects_router
 from aegispm.reports import models as _reports_models  # noqa: F401
+from aegispm.reports.router import router as reports_router
 from aegispm.shared.config import get_settings
 from aegispm.shared.db import get_engine
 from aegispm.shared.errors import register_exception_handlers
@@ -59,6 +60,7 @@ app.include_router(attachments_router)
 app.include_router(notifications_router)
 app.include_router(slack_router)
 app.include_router(sprints_router)
+app.include_router(reports_router)
 
 
 class HealthResponse(BaseModel):
