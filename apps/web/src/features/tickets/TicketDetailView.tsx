@@ -44,7 +44,7 @@ export function TicketDetailView({
 
   if (d.ticketQuery.error instanceof ApiError && d.ticketQuery.error.status === 404) {
     return (
-      <div className="max-w-lg bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
+      <div className="max-w-lg mx-auto bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
         <div className="flex items-center gap-2 text-ink-primary font-semibold">
           <ShieldAlert className="w-5 h-5 text-signal-blocked" strokeWidth={1.75} />
           <h1>404 — Ticket Not Found</h1>

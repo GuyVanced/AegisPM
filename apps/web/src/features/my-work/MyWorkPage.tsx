@@ -23,7 +23,7 @@ export function MyWorkPage({ user, projects, onNavigate, onOpenQuickCreate }: My
   const summary = myWorkQuery.data?.summary;
 
   return (
-    <div className="max-w-5xl space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-ink-primary">My Work</h1>

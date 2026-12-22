@@ -118,7 +118,7 @@ export function GlobalSearchPage({ searchQueryString, onNavigate }: GlobalSearch
         : null;
 
   return (
-    <div className="max-w-5xl space-y-5">
+    <div className="max-w-5xl mx-auto space-y-5">
       <div className="space-y-1">
         <h1 className="text-xl font-semibold text-ink-primary">Global Search</h1>
         <p className="text-xs text-ink-secondary">Full-text and ticket key search scoped to your authorized projects.</p>

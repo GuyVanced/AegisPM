@@ -39,13 +39,13 @@ export function ProjectSlackSettingsPage({ projectKey, onNavigate }: ProjectSlac
   const mutations = useSlackMutations(projectKey);
 
   if (overviewQuery.isLoading) {
-    return <div aria-busy="true" className="h-48 rounded bg-surface-2 animate-pulse max-w-4xl" />;
+    return <div aria-busy="true" className="h-48 rounded bg-surface-2 animate-pulse max-w-5xl mx-auto" />;
   }
 
   if (overviewQuery.isError || !overview) {
     const err = overviewQuery.error;
     return (
-      <div role="alert" className="p-4 rounded bg-signal-danger-bg text-signal-danger text-sm flex items-center gap-2 max-w-2xl">
+      <div role="alert" className="p-4 rounded bg-signal-danger-bg text-signal-danger text-sm flex items-center gap-2 max-w-5xl mx-auto">
         <AlertCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
         <span>{err instanceof ApiError ? err.detail : "Failed to load project."}</span>
       </div>
@@ -60,7 +60,7 @@ export function ProjectSlackSettingsPage({ projectKey, onNavigate }: ProjectSlac
     mutations.testBinding.isPending;
 
   return (
-    <div className="max-w-5xl space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold">Slack Integrations — {overview.project.key}</h1>
@@ -94,7 +94,7 @@ export function ProjectSlackSettingsPage({ projectKey, onNavigate }: ProjectSlac
       </div>
 
       {forbidden ? (
-        <div className="bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2 max-w-xl">
+        <div className="bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2 max-w-xl mx-auto">
           <div className="flex items-center gap-2 font-semibold text-sm text-ink-primary">
             <ShieldAlert className="w-4 h-4 text-signal-blocked" strokeWidth={1.75} aria-hidden="true" />
             <span>Project Admin or Lead Role Required</span>

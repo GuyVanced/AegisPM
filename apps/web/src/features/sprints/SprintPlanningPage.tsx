@@ -93,7 +93,7 @@ export function SprintPlanningPage({ projectKey, onNavigate }: SprintPlanningPag
 
   if (overviewQuery.error instanceof ApiError && overviewQuery.error.status === 404) {
     return (
-      <div className="max-w-lg bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
+      <div className="max-w-lg mx-auto bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
         <div className="flex items-center gap-2 text-ink-primary font-semibold"><ShieldAlert className="w-5 h-5 text-signal-blocked" strokeWidth={1.75} /><h1>404 — Project Not Found</h1></div>
         <p className="text-sm text-ink-secondary">The requested project does not exist or you do not have access.</p>
       </div>
@@ -106,7 +106,7 @@ export function SprintPlanningPage({ projectKey, onNavigate }: SprintPlanningPag
 
   if (!sprintsEnabled) {
     return (
-      <div className="max-w-xl bg-surface-1 border border-border-hairline rounded-md p-6 space-y-3">
+      <div className="max-w-xl mx-auto bg-surface-1 border border-border-hairline rounded-md p-6 space-y-3">
         <div className="flex items-center gap-2 text-ink-primary font-semibold">
           <LayoutGrid className="w-5 h-5 text-ink-secondary" strokeWidth={1.75} />
           <h1>Sprints are disabled for {projectKey}</h1>

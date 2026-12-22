@@ -70,7 +70,7 @@ export function BoardColumn({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`min-w-64 w-72 shrink-0 flex flex-col rounded-md border transition-colors ${
+      className={`min-w-64 flex-1 flex flex-col rounded-md border transition-colors ${
         isDragOver
           ? "border-accent-primary bg-accent-primary-soft"
           : isWipExceeded

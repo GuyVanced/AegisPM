@@ -30,7 +30,7 @@ export function ProjectGeneralSettingsPage({ projectKey, onProjectMutated }: Pro
   }, [load]);
 
   if (!overview) {
-    return <div aria-busy="true" className="h-40 rounded bg-surface-2 animate-pulse max-w-2xl" />;
+    return <div aria-busy="true" className="h-40 rounded bg-surface-2 animate-pulse max-w-5xl mx-auto" />;
   }
 
   const canEditSettings = Boolean(overview.permissions.can_update_settings);
@@ -68,7 +68,7 @@ export function ProjectGeneralSettingsPage({ projectKey, onProjectMutated }: Pro
   };
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       <h1 className="text-xl font-semibold">Project Settings — {overview.project.key}</h1>
 
       <form onSubmit={handleSave} className="bg-surface-1 border border-border-hairline rounded-md p-5 space-y-4">

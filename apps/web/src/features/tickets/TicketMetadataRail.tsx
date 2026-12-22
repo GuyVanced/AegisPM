@@ -79,8 +79,8 @@ export function TicketMetadataRail({
     onPatch({ label_ids: Array.from(nextIds) });
   };
 
-  const isWatching = watchers ? watchers.is_watching : ticket.is_watching;
-  const watcherCount = watchers ? watchers.watcher_count : ticket.watcher_count;
+  const isWatching = watchers?.is_watching ?? ticket.is_watching;
+  const watcherCount = watchers?.watcher_count ?? ticket.watcher_count;
 
   return (
     <aside className="bg-surface-1 border border-border-hairline rounded-md p-4 space-y-4 lg:sticky lg:top-4 text-xs">
@@ -256,7 +256,7 @@ export function TicketMetadataRail({
             )}
           </button>
         </div>
-        {watchers && watchers.items.length > 0 && (
+        {Array.isArray(watchers?.items) && watchers.items.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {watchers.items.map((w) => (
               <span key={w.user_id} className="px-1.5 py-0.5 rounded bg-surface-2 text-[11px] text-ink-secondary">

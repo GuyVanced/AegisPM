@@ -15,7 +15,7 @@ export function TicketDetailPage({
   onNavigate,
 }: TicketDetailPageProps) {
   return (
-    <div className="max-w-6xl space-y-4">
+    <div className="max-w-6xl mx-auto space-y-4">
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"

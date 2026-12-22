@@ -81,7 +81,7 @@ export function ProfileSettingsPage({ user, onUserUpdated }: ProfileSettingsPage
   };
 
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       <div>
         <h1 className="text-xl font-semibold">Profile & Access Credentials</h1>
         <p className="text-sm text-ink-secondary">Manage timezone, UI density, active sessions, and PATs.</p>

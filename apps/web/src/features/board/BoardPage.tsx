@@ -169,7 +169,7 @@ export function BoardPage({ projectKey, currentUserId = null, onNavigate, onOpen
 
   if (isNotFound) {
     return (
-      <div className="max-w-lg bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
+      <div className="max-w-lg mx-auto bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
         <div className="flex items-center gap-2 text-ink-primary font-semibold">
           <ShieldAlert className="w-5 h-5 text-signal-blocked" strokeWidth={1.75} />
           <h1>404 — Project Not Found</h1>
@@ -208,7 +208,7 @@ export function BoardPage({ projectKey, currentUserId = null, onNavigate, onOpen
       {overviewQuery.isLoading || ticketsQuery.isLoading ? (
         <div aria-busy="true" className="flex gap-3 overflow-x-auto pb-2">
           {statuses.slice(0, 4).map((st) => (
-            <div key={st.status_key} className="min-w-64 w-72 shrink-0 h-80 rounded-md bg-surface-2 animate-pulse" />
+            <div key={st.status_key} className="min-w-64 flex-1 h-80 rounded-md bg-surface-2 animate-pulse" />
           ))}
         </div>
       ) : tickets.length === 0 ? (
@@ -228,7 +228,7 @@ export function BoardPage({ projectKey, currentUserId = null, onNavigate, onOpen
                 const total = columnCounts.get(status.status_key) ?? 0;
                 const exceeded = status.wip_limit !== null && total > status.wip_limit;
                 return (
-                  <div key={status.status_key} className={`min-w-64 w-72 shrink-0 px-3 py-2 rounded-md border flex items-center justify-between gap-2 ${exceeded ? "border-signal-blocked bg-signal-blocked-bg" : "border-border-hairline bg-surface-1"}`}>
+                  <div key={status.status_key} className={`min-w-64 flex-1 px-3 py-2 rounded-md border flex items-center justify-between gap-2 ${exceeded ? "border-signal-blocked bg-signal-blocked-bg" : "border-border-hairline bg-surface-1"}`}>
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-xs font-semibold uppercase tracking-wider text-ink-primary truncate">{status.display_name}</span>
                       <span className="px-1.5 py-0.5 rounded bg-surface-2 font-mono text-[11px] text-ink-secondary">{status.wip_limit !== null ? `${total}/${status.wip_limit}` : total}</span>

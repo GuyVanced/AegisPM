@@ -34,7 +34,7 @@ export function AuditLogPage() {
   }, [load]);
 
   return (
-    <div className="max-w-5xl space-y-4">
+    <div className="max-w-6xl mx-auto space-y-4">
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold">Audit Log</h1>

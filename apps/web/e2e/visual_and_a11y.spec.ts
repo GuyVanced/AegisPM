@@ -169,7 +169,35 @@ async function installMockApi(page: Page, authed: boolean) {
     }
     if (p.endsWith("/tickets")) return json({ items: [SAMPLE_TICKET], next_cursor: null, total_count: 1, total_estimate: 5 });
     if (p === "/api/v1/tickets/CORE-1") return json({ ...SAMPLE_TICKET, subtasks: [] });
-    if (p === "/api/v1/tickets/CORE-1/allowed-transitions") return json({ current_status: "BLOCKED", transitions: [] });
+    if (p === "/api/v1/tickets/CORE-1/transitions") {
+      return json({
+        current_status: "BLOCKED",
+        transitions: [
+          {
+            to_status: "IN_PROGRESS",
+            display_name: "In Progress",
+            requires_blocker_reason: false,
+            requires_resolution: false,
+            requires_qa_role: false,
+          },
+        ],
+      });
+    }
+    if (p === "/api/v1/tickets/CORE-1/watchers") {
+      return json({
+        ticket_key: "CORE-1",
+        is_watching: true,
+        watcher_count: 1,
+        items: [
+          {
+            user_id: "u-admin",
+            display_name: "System Admin",
+            email: "admin@office.local",
+            created_at: "2026-12-17T08:00:00Z",
+          },
+        ],
+      });
+    }
     if (p === "/api/v1/tickets/CORE-1/links") return json({ items: [] });
     if (p === "/api/v1/tickets/CORE-1/comments") return json({ items: [] });
     if (p === "/api/v1/tickets/CORE-1/attachments") return json({ items: [], total_size_bytes: 0 });

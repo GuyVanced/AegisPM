@@ -62,7 +62,7 @@ export function ProjectOverviewPage({ projectKey, onNavigate }: ProjectOverviewP
 
   if (notFound) {
     return (
-      <div className="max-w-lg bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
+      <div className="max-w-lg mx-auto bg-surface-1 border border-border-hairline rounded-md p-6 space-y-2">
         <div className="flex items-center gap-2 text-ink-primary font-semibold">
           <ShieldAlert className="w-5 h-5 text-signal-blocked" strokeWidth={1.75} />
           <h1>404 — Project Not Found</h1>
@@ -83,7 +83,7 @@ export function ProjectOverviewPage({ projectKey, onNavigate }: ProjectOverviewP
 
   if (errorMsg) {
     return (
-      <div role="alert" className="p-4 rounded bg-signal-danger-bg text-signal-danger text-sm flex items-center gap-2">
+      <div role="alert" className="max-w-5xl mx-auto p-4 rounded bg-signal-danger-bg text-signal-danger text-sm flex items-center gap-2">
         <AlertCircle className="w-4 h-4" strokeWidth={1.75} />
         <span>{errorMsg}</span>
       </div>
@@ -92,7 +92,7 @@ export function ProjectOverviewPage({ projectKey, onNavigate }: ProjectOverviewP
 
   if (!data) {
     return (
-      <div aria-busy="true" className="space-y-4">
+      <div aria-busy="true" className="max-w-5xl mx-auto space-y-4">
         <div className="h-8 w-64 rounded bg-surface-2 animate-pulse" />
         <div className="h-32 rounded bg-surface-2 animate-pulse" />
       </div>
@@ -100,7 +100,7 @@ export function ProjectOverviewPage({ projectKey, onNavigate }: ProjectOverviewP
   }
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
